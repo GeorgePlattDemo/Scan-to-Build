@@ -70,6 +70,8 @@ This packet asks whether, for ordinary graded stock already on a rack, that cost
 Wider architecture, citations, and other open questions:  
 https://github.com/GeorgePlattDemo/scan-to-build-review
 
+Current research, engineering and implementation homes: [3D Solutions Program](https://github.com/GeorgePlattDemo/3d-solutions-program).
+
 Open the demo. Hit a gate. Then decide whether the adjacent increment is this cell, a smaller one, or nothing.
 
 ---
