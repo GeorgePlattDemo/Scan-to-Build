@@ -1,0 +1,29 @@
+{
+  "physicalRelease": false,
+  "label": "modeled, not measured",
+  "note": "These are published occupied times of the existing Store model. The twin must derive its own time from the registered motion inputs. The targets are citations, not constants returned by the simulator.",
+  "toleranceSec": 0.5,
+  "cases": [
+    {
+      "job": "brace-16",
+      "citedSeconds": 86.51908661063948,
+      "display": "86.52 s",
+      "sources": [
+        "3d-solutions-program/research/Charlotte-Report-and-Evidence.md brace table: Predicted processing cycle 86.52 seconds for the 16-inch brace.",
+        "store-one evaluateDefinition of 15-dimensional-machine/brace.json on the base catalog returns 86.51908661063948 s and selects SPF-2X4-8.",
+        "store-zero/STORE-ZERO-MASTER.md §8.2 records the same 86.51908661063948 s on STB-ZERO-SPF-2X4-60-001. Parent length differs; the brace ledger does not route the unused parent."
+      ]
+    },
+    {
+      "job": "brace-18",
+      "citedSeconds": 86.46953628299116,
+      "display": "86.47 s",
+      "sources": [
+        "Charlotte-Report-and-Evidence.md brace table: 86.47 seconds for the 18-inch brace.",
+        "The same store-one engine, with length 18 in, spot X 9 in and saw angle 26.387799961243 deg, returns 86.46953628299116 s on SPF-2X4-8.",
+        "STORE-ZERO-MASTER.md §8.2 records 86.46953628299116 s on the 72 in parent.",
+        "Conflict: store-one/C3-FOLLOW-ONE-JOB.md says the 18 in cycle increases to 86.7691 s. The current core.mjs evaluation does not. The executable model wins; C3 is recorded as stale."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,797 @@
+{
+  "physicalRelease": false,
+  "label": "modeled, not measured",
+  "jobId": "brace-18",
+  "seed": 1,
+  "boardsRequested": 1,
+  "variationOn": false,
+  "variationAuthority": null,
+  "fault": null,
+  "nominalJobSeconds": 86.46953628299116,
+  "occupiedSeconds": 86.46953628299116,
+  "boards": [
+    {
+      "boardIndex": 0,
+      "storeSku": "SPF-2X4-8",
+      "parentIn": 96,
+      "partEnvelopeIn": 36,
+      "kerfIn": 0.375,
+      "remnantIn": 59.625,
+      "scrapIn": 0,
+      "seconds": 86.46953628299116,
+      "nominalSeconds": 86.46953628299116,
+      "parts": [
+        {
+          "partId": "PART-1",
+          "nominalLengthIn": 18,
+          "actualLengthIn": 18,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.5,
+          "widthErrorIn": 0,
+          "featureErrorsIn": [
+            {
+              "featureId": "SPOT-1",
+              "alongIn": 0,
+              "acrossIn": 0
+            }
+          ],
+          "conforming": true,
+          "rejectCause": null
+        },
+        {
+          "partId": "PART-2",
+          "nominalLengthIn": 18,
+          "actualLengthIn": 18,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.5,
+          "widthErrorIn": 0,
+          "featureErrorsIn": [
+            {
+              "featureId": "SPOT-2",
+              "alongIn": 0,
+              "acrossIn": 0
+            }
+          ],
+          "conforming": true,
+          "rejectCause": null
+        }
+      ],
+      "stop": null,
+      "datumCInvalidProductions": 0,
+      "oneRollerScreens": 1,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "SPF-2X4-8",
+          "category": "LOAD",
+          "operationId": "op-0001",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "PARENT_END_ANGLE",
+          "seconds": 1.1295933320414333,
+          "category": "INDEX",
+          "axis": "A",
+          "from": 0,
+          "target": 26.387799961243,
+          "velocity": 30,
+          "acceleration": 120,
+          "jerk": null,
+          "operationId": "op-0002",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "ANGLE_SETTLE",
+          "seconds": 0.1,
+          "subject": "SPF-2X4-8",
+          "category": "INDEX",
+          "operationId": "op-0003",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "SPF-2X4-8",
+          "category": "INDEX",
+          "operationId": "op-0004",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.235303927655574,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 5.4070941395600665,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.1511823565933446,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 5.4070941395600665,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0010",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0011",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 3.625,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": 27,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0012",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "SPOT-1",
+          "category": "INDEX",
+          "operationId": "op-0013",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "SPOT-1",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": 27,
+          "remainingLengthIn": 95.875,
+          "rollerContacts": [
+            false,
+            true
+          ],
+          "operationId": "op-0014",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.6875,
+          "category": "SPOT",
+          "axis": "Y",
+          "from": 0,
+          "target": 1.75,
+          "velocity": 4,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0015",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "SPOT_SPINDLE_ON",
+          "seconds": 0,
+          "subject": "SPOT-1",
+          "category": "SPOT",
+          "operationId": "op-0016",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "SPOT_READY_ALLOWANCE",
+          "seconds": 0.5,
+          "subject": "SPOT-1",
+          "category": "SPOT",
+          "operationId": "op-0017",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.25,
+          "category": "SPOT",
+          "axis": "Z",
+          "from": 1.75,
+          "target": 1.5,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0018",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.6345767075845848,
+          "category": "SPOT",
+          "axis": "Z",
+          "from": 1.5,
+          "target": 1.256169316966166,
+          "velocity": 0.4,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0019",
+          "resource": "TOOL-36",
+          "answersFeatureId": "SPOT-1"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.37191534151691696,
+          "category": "SPOT",
+          "axis": "Z",
+          "from": 1.256169316966166,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0020",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "FEATURE_ANSWERED",
+          "seconds": 0,
+          "subject": "SPOT-1",
+          "category": "SPOT",
+          "answersFeatureId": "SPOT-1",
+          "operationId": "op-0021",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-2",
+          "seconds": 2.515625,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 27,
+          "target": 8.875,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0022",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "SPOT-2",
+          "category": "INDEX",
+          "operationId": "op-0023",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "SPOT-2",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": 8.875,
+          "remainingLengthIn": 95.875,
+          "rollerContacts": [
+            true,
+            true
+          ],
+          "operationId": "op-0024",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-2",
+          "seconds": 0,
+          "category": "SPOT",
+          "axis": "Y",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 4,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0025",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-2",
+          "seconds": 0.25,
+          "category": "SPOT",
+          "axis": "Z",
+          "from": 1.75,
+          "target": 1.5,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0026",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-2",
+          "seconds": 0.6345767075845848,
+          "category": "SPOT",
+          "axis": "Z",
+          "from": 1.5,
+          "target": 1.256169316966166,
+          "velocity": 0.4,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0027",
+          "resource": "TOOL-36",
+          "answersFeatureId": "SPOT-2"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-2",
+          "seconds": 0.37191534151691696,
+          "category": "SPOT",
+          "axis": "Z",
+          "from": 1.256169316966166,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0028",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "FEATURE_ANSWERED",
+          "seconds": 0,
+          "subject": "SPOT-2",
+          "category": "SPOT",
+          "answersFeatureId": "SPOT-2",
+          "operationId": "op-0029",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "PART-1",
+          "seconds": 3.609375,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 8.875,
+          "target": -18,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0030",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "PART-1",
+          "category": "INDEX",
+          "operationId": "op-0031",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "PART-1",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -18,
+          "remainingLengthIn": 95.875,
+          "rollerContacts": [
+            true,
+            true
+          ],
+          "operationId": "op-0032",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "PART-1",
+          "category": "SAW",
+          "operationId": "op-0033",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "PART-1",
+          "seconds": 0.5,
+          "category": "SAW",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0034",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "PART-1",
+          "seconds": 1.235303927655574,
+          "category": "SAW",
+          "axis": "S",
+          "from": 1.5,
+          "target": 5.4070941395600665,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0035",
+          "resource": "SAW-0",
+          "separatesPartId": "PART-1"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "PART-1",
+          "seconds": 1.1511823565933446,
+          "category": "SAW",
+          "axis": "S",
+          "from": 5.4070941395600665,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0036",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "PART-1",
+          "category": "SAW",
+          "operationId": "op-0037",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "PART-1",
+          "category": "SAW",
+          "operationId": "op-0038",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "PART-1",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0039",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "PART-2",
+          "seconds": 2.5,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": -18,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0040",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "PART-2",
+          "category": "INDEX",
+          "operationId": "op-0041",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "PART-2",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -18,
+          "remainingLengthIn": 77.75,
+          "rollerContacts": [
+            true,
+            true
+          ],
+          "operationId": "op-0042",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "PART-2",
+          "category": "SAW",
+          "operationId": "op-0043",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "PART-2",
+          "seconds": 0.5,
+          "category": "SAW",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0044",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "PART-2",
+          "seconds": 1.235303927655574,
+          "category": "SAW",
+          "axis": "S",
+          "from": 1.5,
+          "target": 5.4070941395600665,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0045",
+          "resource": "SAW-0",
+          "separatesPartId": "PART-2"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "PART-2",
+          "seconds": 1.1511823565933446,
+          "category": "SAW",
+          "axis": "S",
+          "from": 5.4070941395600665,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0046",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "PART-2",
+          "category": "SAW",
+          "operationId": "op-0047",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "PART-2",
+          "category": "SAW",
+          "operationId": "op-0048",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "PART-2",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0049",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SPOT_SPINDLE_OFF",
+          "seconds": 0,
+          "subject": "PARENT_COMPLETE",
+          "category": "SPOT",
+          "operationId": "op-0050",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "RELEASE_AND_LABEL",
+          "seconds": 24,
+          "subject": "SPF-2X4-8",
+          "category": "RELEASE",
+          "operationId": "op-0051",
+          "resource": "FEED"
+        }
+      ],
+      "status": "COMPLETED",
+      "endPose": {
+        "C": 0,
+        "Y": 1.75,
+        "A": 26.387799961243,
+        "S": 0,
+        "Z": 1.75,
+        "RZ": null
+      },
+      "stockWidthIn": 3.5,
+      "stockThicknessIn": 1.5
+    }
+  ],
+  "resources": [
+    {
+      "id": "FEED",
+      "busySec": 72.72999999999999,
+      "blockedSec": 0,
+      "idleSec": 13.739536282991168,
+      "starvedSec": 0,
+      "note": "Both registered rollers are one feed. A second board cannot enter until this board releases."
+    },
+    {
+      "id": "SAW-0",
+      "busySec": 10.03905218478819,
+      "blockedSec": 0,
+      "idleSec": 76.43048409820297,
+      "starvedSec": 0,
+      "note": "Busy only while this station's axis is moving or its allowance is running."
+    },
+    {
+      "id": "TOOL-36",
+      "busySec": 3.7004840982030034,
+      "blockedSec": 0,
+      "idleSec": 82.76905218478815,
+      "starvedSec": 0,
+      "note": "Busy only while this station's axis is moving or its allowance is running."
+    },
+    {
+      "id": "SAW-1",
+      "busySec": 0,
+      "idleSec": 0,
+      "blockedSec": 0,
+      "starvedSec": 86.46953628299116,
+      "note": "Position is unresolved. No operation is assigned. Starved for the whole makespan."
+    },
+    {
+      "id": "ROUTER-2",
+      "busySec": 0,
+      "idleSec": 0,
+      "blockedSec": 0,
+      "starvedSec": 86.46953628299116,
+      "note": "Position is unresolved. No operation is assigned. Starved for the whole makespan."
+    },
+    {
+      "id": "ROUTER-3",
+      "busySec": 0,
+      "idleSec": 0,
+      "blockedSec": 0,
+      "starvedSec": 86.46953628299116,
+      "note": "Position is unresolved. No operation is assigned. Starved for the whole makespan."
+    },
+    {
+      "id": "WHEEL",
+      "busySec": 0,
+      "idleSec": 0,
+      "blockedSec": 0,
+      "starvedSec": 86.46953628299116,
+      "note": "Historical or non-cutting station. Not an occupancy resource."
+    }
+  ],
+  "shiftSeconds": 28800,
+  "conformingParts": 2,
+  "attemptedParts": 2,
+  "yield": 1,
+  "rejectCauses": {},
+  "scrapIn": 0,
+  "remnantIn": 59.625,
+  "partsPerShift": 666.130552747397,
+  "oneRollerScreens": 1,
+  "conflicts": [
+    "Store One C3-FOLLOW-ONE-JOB.md states an 18 in cycle of 86.7691 s. The current store-one core.mjs evaluation does not. This twin follows the executable model.",
+    "SUPERVISED-LABORATORY-CELL-TRIAL proposes two saws and up to three routers. store-one core.mjs registers one saw at X=0 and one tool station at X=36. Unregistered positions stay unassigned."
+  ],
+  "unknowns": [
+    "Cleanup allowance beyond the reference kerf is null.",
+    "Retained-face versus kerf transform is unregistered.",
+    "Jerk limits are unregistered. Motion is trapezoidal.",
+    "Bow, crook, width and slip magnitudes are unregistered. They run only from an explicit sensitivity file.",
+    "Automatic travel back to the saw after a lost Datum C is unregistered, so the twin rejects instead of inventing that move.",
+    "Saw stroke is the virtual width/cos(theta) benchmark, not a measured slide.",
+    "Wheel X=30 is a historical nominal station, not an adopted timing input."
+  ],
+  "kerfIn": 0.125,
+  "stations": [
+    {
+      "id": "SAW-0",
+      "role": "saw",
+      "xIn": 0,
+      "status": "REGISTERED",
+      "assignable": true
+    },
+    {
+      "id": "SAW-1",
+      "role": "saw",
+      "xIn": null,
+      "status": "UNREGISTERED_POSITION",
+      "assignable": false
+    },
+    {
+      "id": "TOOL-36",
+      "role": "spot-and-router",
+      "xIn": 36,
+      "status": "REGISTERED",
+      "assignable": true
+    },
+    {
+      "id": "ROUTER-2",
+      "role": "router",
+      "xIn": null,
+      "status": "UNREGISTERED_POSITION",
+      "assignable": false
+    },
+    {
+      "id": "ROUTER-3",
+      "role": "router",
+      "xIn": null,
+      "status": "UNREGISTERED_POSITION",
+      "assignable": false
+    },
+    {
+      "id": "ROLLER-24",
+      "role": "roller",
+      "xIn": 24,
+      "status": "REGISTERED",
+      "assignable": true
+    },
+    {
+      "id": "ROLLER-48",
+      "role": "roller",
+      "xIn": 48,
+      "status": "REGISTERED",
+      "assignable": true
+    },
+    {
+      "id": "WHEEL",
+      "role": "measuring-wheel",
+      "xIn": 30,
+      "status": "HISTORICAL_NOMINAL",
+      "assignable": false
+    }
+  ]
+}

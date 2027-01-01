@@ -1,0 +1,71 @@
+{
+  "id": "brace-16-store-zero-parent",
+  "title": "16 in braces forced onto the Store Zero 60 in parent",
+  "physicalRelease": false,
+  "label": "modeled, not measured",
+  "source": "STORE-ZERO-MASTER.md §8.2 selects STB-ZERO-SPF-2X4-60-001. That SKU is not in the Store One catalog. This job is a conflict study, not a Store One stock offer.",
+  "conflictParent": {
+    "authority": "STORE_ZERO_NOT_IN_STORE_ONE",
+    "storeSku": "STB-ZERO-SPF-2X4-60-001",
+    "description": "2x4 x 60 in SPF construction",
+    "species": "spf",
+    "grade": "construction",
+    "form": "board",
+    "nominalT": 2,
+    "nominalW": 4,
+    "actualT": 1.5,
+    "actualW": 3.5,
+    "stockL_in": 60,
+    "sellingPriceUsd": 2.61,
+    "onHand": 60,
+    "offered": true,
+    "cellFamily": ["D-001"],
+    "supportedOps": ["CROSSCUT", "MITER_LIMITED", "SPOT_ON_LOCATION", "DRILL", "MILL_LONGITUDINAL_PROFILE", "MILL_END_PROFILE"],
+    "source": "STORE-ZERO-MASTER.md §4.6 SKU register and §8.2 selected parent, price $2.61, actual 1.5 x 3.5 x 60."
+  },
+  "packages": [
+    {
+      "packageId": "SYO-USER1-XBRACE",
+      "material": { "species": "spf", "form": "board", "nominalT": 2, "nominalW": 4, "grade": "construction" },
+      "endCut": {
+        "angleDeg": 30,
+        "endRelation": "parallel",
+        "lengthDatum": "long-long-outer-edge",
+        "plane": "miter-face"
+      },
+      "minimumParentLengthIn": 60,
+      "singleParent": true,
+      "requiredOps": ["MITER_LIMITED", "SPOT_ON_LOCATION"],
+      "parts": [
+        {
+          "partId": "PART-1",
+          "lengthIn": 16,
+          "spots": [
+            {
+              "featureId": "SPOT-1",
+              "kind": "SPOT_ON_LOCATION",
+              "xIn": 8,
+              "locationRule": "CENTERED_ON_PART",
+              "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
+            }
+          ],
+          "edgeProfiles": []
+        },
+        {
+          "partId": "PART-2",
+          "lengthIn": 16,
+          "spots": [
+            {
+              "featureId": "SPOT-2",
+              "kind": "SPOT_ON_LOCATION",
+              "xIn": 8,
+              "locationRule": "CENTERED_ON_PART",
+              "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
+            }
+          ],
+          "edgeProfiles": []
+        }
+      ]
+    }
+  ]
+}

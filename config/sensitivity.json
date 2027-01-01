@@ -1,0 +1,15 @@
+{
+  "authority": "UNREGISTERED_SENSITIVITY",
+  "physicalRelease": false,
+  "label": "modeled, not measured",
+  "note": "Store One, Store Zero §6.9 and the laboratory trial do not register bow, crook, width or friction distributions. These magnitudes are a sensitivity study so the Monte Carlo can run. They are not calibration and they are not measurements. Variation stays off unless this file is passed explicitly.",
+  "widthSigmaIn": 0.02,
+  "bowSigmaIn": 0.08,
+  "crookSigmaIn": 0.02,
+  "slipInPerInchAtTwoRoller": 0.0008,
+  "slipMultiplierOneRoller": 12,
+  "cuttingSlipMultiplier": 1.5,
+  "contactLossBowIn": 0.05,
+  "correctSubThreshold": true,
+  "reReference": true
+}

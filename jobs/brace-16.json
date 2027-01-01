@@ -1,0 +1,52 @@
+{
+  "id": "brace-16",
+  "title": "Two 16 in SPF braces, parallel 30 degree face miters, centered spots",
+  "physicalRelease": false,
+  "label": "modeled, not measured",
+  "source": "store-one/15-dimensional-machine/brace.json. Angle and spot from SUPERVISED-LABORATORY-CELL-TRIAL paired-specimen table and Charlotte-Report brace table. Span 8 in is the trial's horizontal span; asin(8/16) = 30 deg.",
+  "packages": [
+    {
+      "packageId": "SYO-USER1-XBRACE",
+      "material": { "species": "spf", "form": "board", "nominalT": 2, "nominalW": 4, "grade": "construction" },
+      "endCut": {
+        "angleDeg": 30,
+        "endRelation": "parallel",
+        "lengthDatum": "long-long-outer-edge",
+        "plane": "miter-face"
+      },
+      "minimumParentLengthIn": 60,
+      "singleParent": true,
+      "requiredOps": ["MITER_LIMITED", "SPOT_ON_LOCATION"],
+      "parts": [
+        {
+          "partId": "PART-1",
+          "lengthIn": 16,
+          "spots": [
+            {
+              "featureId": "SPOT-1",
+              "kind": "SPOT_ON_LOCATION",
+              "xIn": 8,
+              "locationRule": "CENTERED_ON_PART",
+              "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
+            }
+          ],
+          "edgeProfiles": []
+        },
+        {
+          "partId": "PART-2",
+          "lengthIn": 16,
+          "spots": [
+            {
+              "featureId": "SPOT-2",
+              "kind": "SPOT_ON_LOCATION",
+              "xIn": 8,
+              "locationRule": "CENTERED_ON_PART",
+              "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
+            }
+          ],
+          "edgeProfiles": []
+        }
+      ]
+    }
+  ]
+}
