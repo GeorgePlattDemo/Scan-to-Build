@@ -1,0 +1,25 @@
+{
+  "name": "d001-laboratory-cell-twin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Modeled, not measured. Discrete-event digital twin of the D-001 laboratory cell. physicalRelease is false.",
+  "bin": {
+    "sim": "./sim"
+  },
+  "scripts": {
+    "sim": "tsx src/cli.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "calibrate": "tsx src/cli.ts calibrate"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "playwright": "^1.49.1",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

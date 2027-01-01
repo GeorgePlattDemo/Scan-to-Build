@@ -1,0 +1,2286 @@
+{
+  "physicalRelease": false,
+  "label": "modeled, not measured",
+  "jobId": "brace-16",
+  "seed": 11,
+  "boardsRequested": 8,
+  "variationOn": true,
+  "variationAuthority": "UNREGISTERED_SENSITIVITY",
+  "fault": null,
+  "allocationAuthority": "STORE_VERIFIED_PLAN",
+  "evidenceClass": "simulated",
+  "inputClass": "REGISTERED_MODEL",
+  "yieldMeaning": "SIMULATED_SENSITIVITY_FRACTION_NOT_PRODUCTION_YIELD",
+  "configuration": {
+    "id": "REGISTERED_D001_BASELINE",
+    "authority": "STORE_ONE_CREATE_MODEL",
+    "adopted": false
+  },
+  "storeComparison": {
+    "storeMachineSec": 86.51908661063948,
+    "derivedSec": 86.51908661063948,
+    "deltaSec": 0,
+    "evidenceClass": "calculated-reproduction-of-store-ledger"
+  },
+  "nominalJobSeconds": 86.51908661063948,
+  "occupiedSeconds": 349.95887060000786,
+  "boards": [
+    {
+      "boardIndex": 0,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
+      "partEnvelopeIn": 0,
+      "kerfIn": 0.125,
+      "remnantIn": 59.875,
+      "scrapIn": 0,
+      "seconds": 44.34452702825643,
+      "nominalSeconds": 86.51908661063948,
+      "parts": [
+        {
+          "partId": "PART-1",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.477252915472546,
+          "widthErrorIn": -0.02274708452745422,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "LOST_REFERENCE"
+        },
+        {
+          "partId": "PART-2",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.477252915472546,
+          "widthErrorIn": -0.02274708452745422,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "LOST_REFERENCE"
+        }
+      ],
+      "stop": {
+        "operationId": "op-0012",
+        "reason": "LOST_REFERENCE",
+        "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
+        "datumCValid": false,
+        "pose": {
+          "C": 28,
+          "Y": 0,
+          "A": 30,
+          "S": 0,
+          "Z": null,
+          "RZ": null
+        },
+        "rollerContacts": null,
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "registered-screen"
+      },
+      "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 0,
+      "oneRollerScreens": 0,
+      "restraintEstablished": false,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "LOAD",
+          "operationId": "op-0001",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "PARENT_END_ANGLE",
+          "seconds": 1.25,
+          "category": "INDEX",
+          "axis": "A",
+          "from": 0,
+          "target": 30,
+          "velocity": 30,
+          "acceleration": 120,
+          "jerk": null,
+          "operationId": "op-0002",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "ANGLE_SETTLE",
+          "seconds": 0.1,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "INDEX",
+          "operationId": "op-0003",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "INDEX",
+          "operationId": "op-0004",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.2653293926602693,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 5.51518581357697,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.1691976355961615,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 5.51518581357697,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0010",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0011",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 3.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0012",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "safe-spindle",
+          "kind": "SPINDLE_OFF",
+          "subject": "SAFE_STOP",
+          "seconds": 0,
+          "category": "FAULT",
+          "resource": "TOOL-36",
+          "blocked": true
+        }
+      ],
+      "status": "STOPPED",
+      "endPose": {
+        "C": 0,
+        "Y": 1.75,
+        "A": 30,
+        "S": 0,
+        "Z": 1.75,
+        "RZ": 1.75
+      },
+      "featureRecords": [],
+      "stockWidthIn": 3.5,
+      "stockThicknessIn": 1.5
+    },
+    {
+      "boardIndex": 1,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
+      "partEnvelopeIn": 0,
+      "kerfIn": 0.125,
+      "remnantIn": 59.875,
+      "scrapIn": 0,
+      "seconds": 43.082552086595996,
+      "nominalSeconds": 85.16908661063948,
+      "parts": [
+        {
+          "partId": "PART-1",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.481004136576373,
+          "widthErrorIn": -0.018995863423627135,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
+        },
+        {
+          "partId": "PART-2",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.481004136576373,
+          "widthErrorIn": -0.018995863423627135,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
+        }
+      ],
+      "stop": {
+        "operationId": "op-0014",
+        "reason": "CANDIDATE_LOST_TRACTION",
+        "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
+        "datumCValid": false,
+        "pose": {
+          "C": 28,
+          "Y": 1.75,
+          "A": 30,
+          "S": 0,
+          "Z": 1.75,
+          "RZ": 1.75
+        },
+        "rollerContacts": [
+          false,
+          true
+        ],
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "candidate-assumption"
+      },
+      "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
+      "oneRollerScreens": 1,
+      "restraintEstablished": false,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "Z",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0001",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "RZ",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0002",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "LOAD",
+          "operationId": "op-0003",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "INDEX",
+          "operationId": "op-0004",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.2665325973903163,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 5.519517350605139,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.1699195584341897,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 5.519517350605139,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0010",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0011",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "op-0012-corr",
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.036099930771501754,
+          "category": "INDEX",
+          "resource": "FEED",
+          "axis": "C",
+          "from": 28,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "details": {
+            "correction": true
+          }
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 3.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0012",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "SPOT-1",
+          "category": "INDEX",
+          "operationId": "op-0013",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "SPOT-1",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": 28,
+          "remainingLengthIn": 59.875,
+          "rollerContacts": [
+            false,
+            true
+          ],
+          "operationId": "op-0014",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "safe-spindle",
+          "kind": "SPINDLE_OFF",
+          "subject": "SAFE_STOP",
+          "seconds": 0,
+          "category": "FAULT",
+          "resource": "TOOL-36",
+          "blocked": true
+        }
+      ],
+      "status": "STOPPED",
+      "endPose": {
+        "C": 0,
+        "Y": 1.75,
+        "A": 30,
+        "S": 0,
+        "Z": 1.75,
+        "RZ": 1.75
+      },
+      "featureRecords": [],
+      "stockWidthIn": 3.5,
+      "stockThicknessIn": 1.5
+    },
+    {
+      "boardIndex": 2,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
+      "partEnvelopeIn": 0,
+      "kerfIn": 0.125,
+      "remnantIn": 59.875,
+      "scrapIn": 0,
+      "seconds": 43.09162153707326,
+      "nominalSeconds": 84.48158661063948,
+      "parts": [
+        {
+          "partId": "PART-1",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.4805125062096405,
+          "widthErrorIn": -0.019487493790359522,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
+        },
+        {
+          "partId": "PART-2",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.4805125062096405,
+          "widthErrorIn": -0.019487493790359522,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
+        }
+      ],
+      "stop": {
+        "operationId": "op-0014",
+        "reason": "CANDIDATE_LOST_TRACTION",
+        "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
+        "datumCValid": false,
+        "pose": {
+          "C": 28,
+          "Y": 1.75,
+          "A": 30,
+          "S": 0,
+          "Z": 1.75,
+          "RZ": 1.75
+        },
+        "rollerContacts": [
+          false,
+          true
+        ],
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "candidate-assumption"
+      },
+      "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
+      "oneRollerScreens": 1,
+      "restraintEstablished": false,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "Z",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0001",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "RZ",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0002",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "LOAD",
+          "operationId": "op-0003",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "INDEX",
+          "operationId": "op-0004",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.2663749068766637,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 5.51894966475599,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.1698249441259985,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 5.51894966475599,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0010",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0011",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "op-0012-corr",
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.04542168607060132,
+          "category": "INDEX",
+          "resource": "FEED",
+          "axis": "C",
+          "from": 28,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "details": {
+            "correction": true
+          }
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 3.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0012",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "SPOT-1",
+          "category": "INDEX",
+          "operationId": "op-0013",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "SPOT-1",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": 28,
+          "remainingLengthIn": 59.875,
+          "rollerContacts": [
+            false,
+            true
+          ],
+          "operationId": "op-0014",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "safe-spindle",
+          "kind": "SPINDLE_OFF",
+          "subject": "SAFE_STOP",
+          "seconds": 0,
+          "category": "FAULT",
+          "resource": "TOOL-36",
+          "blocked": true
+        }
+      ],
+      "status": "STOPPED",
+      "endPose": {
+        "C": 0,
+        "Y": 1.75,
+        "A": 30,
+        "S": 0,
+        "Z": 1.75,
+        "RZ": 1.75
+      },
+      "featureRecords": [],
+      "stockWidthIn": 3.5,
+      "stockThicknessIn": 1.5
+    },
+    {
+      "boardIndex": 3,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
+      "partEnvelopeIn": 0,
+      "kerfIn": 0.125,
+      "remnantIn": 59.875,
+      "scrapIn": 0,
+      "seconds": 43.096473065608336,
+      "nominalSeconds": 84.48158661063948,
+      "parts": [
+        {
+          "partId": "PART-1",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.4783278831848663,
+          "widthErrorIn": -0.021672116815133702,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
+        },
+        {
+          "partId": "PART-2",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.4783278831848663,
+          "widthErrorIn": -0.021672116815133702,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
+        }
+      ],
+      "stop": {
+        "operationId": "op-0014",
+        "reason": "CANDIDATE_LOST_TRACTION",
+        "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
+        "datumCValid": false,
+        "pose": {
+          "C": 28,
+          "Y": 1.75,
+          "A": 30,
+          "S": 0,
+          "Z": 1.75,
+          "RZ": 1.75
+        },
+        "rollerContacts": [
+          false,
+          true
+        ],
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "candidate-assumption"
+      },
+      "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
+      "oneRollerScreens": 1,
+      "restraintEstablished": false,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "Z",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0001",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "RZ",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0002",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "LOAD",
+          "operationId": "op-0003",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "INDEX",
+          "operationId": "op-0004",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.2656741887147573,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 5.516427079373127,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.1694045132288546,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 5.516427079373127,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0010",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0011",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "op-0012-corr",
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.05139436366473346,
+          "category": "INDEX",
+          "resource": "FEED",
+          "axis": "C",
+          "from": 28,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "details": {
+            "correction": true
+          }
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 3.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0012",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "SPOT-1",
+          "category": "INDEX",
+          "operationId": "op-0013",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "SPOT-1",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": 28,
+          "remainingLengthIn": 59.875,
+          "rollerContacts": [
+            false,
+            true
+          ],
+          "operationId": "op-0014",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "safe-spindle",
+          "kind": "SPINDLE_OFF",
+          "subject": "SAFE_STOP",
+          "seconds": 0,
+          "category": "FAULT",
+          "resource": "TOOL-36",
+          "blocked": true
+        }
+      ],
+      "status": "STOPPED",
+      "endPose": {
+        "C": 0,
+        "Y": 1.75,
+        "A": 30,
+        "S": 0,
+        "Z": 1.75,
+        "RZ": 1.75
+      },
+      "featureRecords": [],
+      "stockWidthIn": 3.5,
+      "stockThicknessIn": 1.5
+    },
+    {
+      "boardIndex": 4,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
+      "partEnvelopeIn": 0,
+      "kerfIn": 0.125,
+      "remnantIn": 59.875,
+      "scrapIn": 0,
+      "seconds": 47.130238005557445,
+      "nominalSeconds": 84.48158661063948,
+      "parts": [
+        {
+          "partId": "PART-1",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.4807211130634794,
+          "widthErrorIn": -0.01927888693652058,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "LOST_REFERENCE"
+        },
+        {
+          "partId": "PART-2",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.4807211130634794,
+          "widthErrorIn": -0.01927888693652058,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "LOST_REFERENCE"
+        }
+      ],
+      "stop": {
+        "operationId": "op-0022",
+        "reason": "LOST_REFERENCE",
+        "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
+        "datumCValid": false,
+        "pose": {
+          "C": 11.875,
+          "Y": 1.75,
+          "A": 30,
+          "S": 0,
+          "Z": 1.75,
+          "RZ": 1.75
+        },
+        "rollerContacts": [
+          false,
+          true
+        ],
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "registered-screen"
+      },
+      "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
+      "oneRollerScreens": 1,
+      "restraintEstablished": false,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "Z",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0001",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "RZ",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0002",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "LOAD",
+          "operationId": "op-0003",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "INDEX",
+          "operationId": "op-0004",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.2664418175562295,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 5.519190543202427,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.169865090533738,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 5.519190543202427,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0010",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0011",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "op-0012-corr",
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.061814048365984454,
+          "category": "INDEX",
+          "resource": "FEED",
+          "axis": "C",
+          "from": 28,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "details": {
+            "correction": true
+          }
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 3.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0012",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "SPOT-1",
+          "category": "INDEX",
+          "operationId": "op-0013",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "SPOT-1",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": 28,
+          "remainingLengthIn": 59.875,
+          "rollerContacts": [
+            false,
+            true
+          ],
+          "operationId": "op-0014",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0,
+          "category": "SPOT",
+          "axis": "Y",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 4,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0015",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "SPOT_SPINDLE_ON",
+          "seconds": 0,
+          "subject": "SPOT-1",
+          "category": "SPOT",
+          "operationId": "op-0016",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "SPOT_READY_ALLOWANCE",
+          "seconds": 0.5,
+          "subject": "SPOT-1",
+          "category": "SPOT",
+          "operationId": "op-0017",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.25,
+          "category": "SPOT",
+          "axis": "Z",
+          "from": 1.75,
+          "target": 1.5,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0018",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.6345767075845848,
+          "category": "SPOT",
+          "axis": "Z",
+          "from": 1.5,
+          "target": 1.256169316966166,
+          "velocity": 0.4,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0019",
+          "resource": "TOOL-36",
+          "answersFeatureId": "SPOT-1"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.37191534151691696,
+          "category": "SPOT",
+          "axis": "Z",
+          "from": 1.256169316966166,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0020",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "FEATURE_ANSWERED",
+          "seconds": 0,
+          "subject": "SPOT-1",
+          "category": "SPOT",
+          "answersFeatureId": "SPOT-1",
+          "operationId": "op-0021",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-2",
+          "seconds": 2.265625,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 28,
+          "target": 11.875,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0022",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "safe-spindle",
+          "kind": "SPINDLE_OFF",
+          "subject": "SAFE_STOP",
+          "seconds": 0,
+          "category": "FAULT",
+          "resource": "TOOL-36",
+          "blocked": true
+        }
+      ],
+      "status": "STOPPED",
+      "endPose": {
+        "C": 0,
+        "Y": 1.75,
+        "A": 30,
+        "S": 0,
+        "Z": 1.75,
+        "RZ": 1.75
+      },
+      "featureRecords": [
+        {
+          "featureId": "SPOT-1",
+          "partId": "PART-1",
+          "operationId": "op-0019",
+          "alongIn": -0.00003007756408734963,
+          "acrossIn": 0.004878677361762607
+        }
+      ],
+      "stockWidthIn": 3.5,
+      "stockThicknessIn": 1.5
+    },
+    {
+      "boardIndex": 5,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
+      "partEnvelopeIn": 0,
+      "kerfIn": 0.125,
+      "remnantIn": 59.875,
+      "scrapIn": 0,
+      "seconds": 43.08819621247334,
+      "nominalSeconds": 84.48158661063948,
+      "parts": [
+        {
+          "partId": "PART-1",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.467657695542006,
+          "widthErrorIn": -0.0323423044579938,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
+        },
+        {
+          "partId": "PART-2",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.467657695542006,
+          "widthErrorIn": -0.0323423044579938,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
+        }
+      ],
+      "stop": {
+        "operationId": "op-0014",
+        "reason": "CANDIDATE_LOST_TRACTION",
+        "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
+        "datumCValid": false,
+        "pose": {
+          "C": 28,
+          "Y": 1.75,
+          "A": 30,
+          "S": 0,
+          "Z": 1.75,
+          "RZ": 1.75
+        },
+        "rollerContacts": [
+          false,
+          true
+        ],
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "candidate-assumption"
+      },
+      "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
+      "oneRollerScreens": 1,
+      "restraintEstablished": false,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "Z",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0001",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "RZ",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0002",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "LOAD",
+          "operationId": "op-0003",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "INDEX",
+          "operationId": "op-0004",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.2622517244325857,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 5.504106207957309,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.1673510346595517,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 5.504106207957309,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0010",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0011",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "op-0012-corr",
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.0485934533812059,
+          "category": "INDEX",
+          "resource": "FEED",
+          "axis": "C",
+          "from": 28,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "details": {
+            "correction": true
+          }
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 3.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0012",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "SPOT-1",
+          "category": "INDEX",
+          "operationId": "op-0013",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "SPOT-1",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": 28,
+          "remainingLengthIn": 59.875,
+          "rollerContacts": [
+            false,
+            true
+          ],
+          "operationId": "op-0014",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "safe-spindle",
+          "kind": "SPINDLE_OFF",
+          "subject": "SAFE_STOP",
+          "seconds": 0,
+          "category": "FAULT",
+          "resource": "TOOL-36",
+          "blocked": true
+        }
+      ],
+      "status": "STOPPED",
+      "endPose": {
+        "C": 0,
+        "Y": 1.75,
+        "A": 30,
+        "S": 0,
+        "Z": 1.75,
+        "RZ": 1.75
+      },
+      "featureRecords": [],
+      "stockWidthIn": 3.5,
+      "stockThicknessIn": 1.5
+    },
+    {
+      "boardIndex": 6,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
+      "partEnvelopeIn": 0,
+      "kerfIn": 0.125,
+      "remnantIn": 59.875,
+      "scrapIn": 0,
+      "seconds": 42.99856068347888,
+      "nominalSeconds": 84.48158661063948,
+      "parts": [
+        {
+          "partId": "PART-1",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.4851127232312336,
+          "widthErrorIn": -0.014887276768766444,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "LOST_REFERENCE"
+        },
+        {
+          "partId": "PART-2",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.4851127232312336,
+          "widthErrorIn": -0.014887276768766444,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "LOST_REFERENCE"
+        }
+      ],
+      "stop": {
+        "operationId": "op-0012",
+        "reason": "LOST_REFERENCE",
+        "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
+        "datumCValid": false,
+        "pose": {
+          "C": 28,
+          "Y": 1.75,
+          "A": 30,
+          "S": 0,
+          "Z": 1.75,
+          "RZ": 1.75
+        },
+        "rollerContacts": null,
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "registered-screen"
+      },
+      "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 0,
+      "oneRollerScreens": 0,
+      "restraintEstablished": false,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "Z",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0001",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "RZ",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0002",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "LOAD",
+          "operationId": "op-0003",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "INDEX",
+          "operationId": "op-0004",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.2678504271743012,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 5.524261537827485,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.1707102563045808,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 5.524261537827485,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0010",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0011",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 3.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0012",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "safe-spindle",
+          "kind": "SPINDLE_OFF",
+          "subject": "SAFE_STOP",
+          "seconds": 0,
+          "category": "FAULT",
+          "resource": "TOOL-36",
+          "blocked": true
+        }
+      ],
+      "status": "STOPPED",
+      "endPose": {
+        "C": 0,
+        "Y": 1.75,
+        "A": 30,
+        "S": 0,
+        "Z": 1.75,
+        "RZ": 1.75
+      },
+      "featureRecords": [],
+      "stockWidthIn": 3.5,
+      "stockThicknessIn": 1.5
+    },
+    {
+      "boardIndex": 7,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
+      "partEnvelopeIn": 0,
+      "kerfIn": 0.125,
+      "remnantIn": 59.875,
+      "scrapIn": 0,
+      "seconds": 43.126701980964135,
+      "nominalSeconds": 84.48158661063948,
+      "parts": [
+        {
+          "partId": "PART-1",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.51594290252562,
+          "widthErrorIn": 0.015942902525619917,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
+        },
+        {
+          "partId": "PART-2",
+          "nominalLengthIn": 16,
+          "actualLengthIn": 16,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 3.5,
+          "actualWidthIn": 3.51594290252562,
+          "widthErrorIn": 0.015942902525619917,
+          "featureErrorsIn": [],
+          "conforming": false,
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
+        }
+      ],
+      "stop": {
+        "operationId": "op-0014",
+        "reason": "CANDIDATE_LOST_TRACTION",
+        "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
+        "datumCValid": false,
+        "pose": {
+          "C": 28,
+          "Y": 1.75,
+          "A": 30,
+          "S": 0,
+          "Z": 1.75,
+          "RZ": 1.75
+        },
+        "rollerContacts": [
+          false,
+          true
+        ],
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "candidate-assumption"
+      },
+      "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
+      "oneRollerScreens": 1,
+      "restraintEstablished": false,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "Z",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0001",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "RZ",
+          "from": 1.75,
+          "target": 1.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0002",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "LOAD",
+          "operationId": "op-0003",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "STB-ZERO-SPF-2X4-60-001",
+          "category": "INDEX",
+          "operationId": "op-0004",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.2777392117936224,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 5.559861162457041,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.1766435270761737,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 5.559861162457041,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0010",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0011",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "op-0012-corr",
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 0.062319242094346465,
+          "category": "INDEX",
+          "resource": "FEED",
+          "axis": "C",
+          "from": 28,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "details": {
+            "correction": true
+          }
+        },
+        {
+          "kind": "MOVE",
+          "subject": "SPOT-1",
+          "seconds": 3.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": 28,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0012",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "SPOT-1",
+          "category": "INDEX",
+          "operationId": "op-0013",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "SPOT-1",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": 28,
+          "remainingLengthIn": 59.875,
+          "rollerContacts": [
+            false,
+            true
+          ],
+          "operationId": "op-0014",
+          "resource": "FEED"
+        },
+        {
+          "operationId": "safe-spindle",
+          "kind": "SPINDLE_OFF",
+          "subject": "SAFE_STOP",
+          "seconds": 0,
+          "category": "FAULT",
+          "resource": "TOOL-36",
+          "blocked": true
+        }
+      ],
+      "status": "STOPPED",
+      "endPose": {
+        "C": 28,
+        "Y": 1.75,
+        "A": 30,
+        "S": 0,
+        "Z": 1.75,
+        "RZ": 1.75
+      },
+      "featureRecords": [],
+      "stockWidthIn": 3.5,
+      "stockThicknessIn": 1.5
+    }
+  ],
+  "resources": [
+    {
+      "id": "FEED",
+      "busySec": 322.95126772434844,
+      "blockedSec": 0,
+      "idleSec": 27.00760287565953,
+      "starvedSec": 0,
+      "note": "Both registered rollers are one feed. A second board cannot enter until this board releases."
+    },
+    {
+      "id": "SAW-0",
+      "busySec": 25.251110826558,
+      "blockedSec": 0,
+      "idleSec": 324.70775977345,
+      "starvedSec": 0,
+      "note": "Busy only while this station's axis is moving or its allowance is running."
+    },
+    {
+      "id": "TOOL-36",
+      "busySec": 1.7564920491015017,
+      "blockedSec": 0,
+      "idleSec": 348.2023785509065,
+      "starvedSec": 0,
+      "note": "Busy only while this station's axis is moving or its allowance is running."
+    },
+    {
+      "id": "SAW-1",
+      "busySec": 0,
+      "idleSec": 0,
+      "blockedSec": 0,
+      "starvedSec": 349.95887060000797,
+      "note": "Position is unresolved. No operation is assigned. Starved for the whole makespan."
+    },
+    {
+      "id": "ROUTER-2",
+      "busySec": 0,
+      "idleSec": 0,
+      "blockedSec": 0,
+      "starvedSec": 349.95887060000797,
+      "note": "Position is unresolved. No operation is assigned. Starved for the whole makespan."
+    },
+    {
+      "id": "ROUTER-3",
+      "busySec": 0,
+      "idleSec": 0,
+      "blockedSec": 0,
+      "starvedSec": 349.95887060000797,
+      "note": "Position is unresolved. No operation is assigned. Starved for the whole makespan."
+    },
+    {
+      "id": "WHEEL",
+      "busySec": 0,
+      "idleSec": 0,
+      "blockedSec": 0,
+      "starvedSec": 349.95887060000797,
+      "note": "Historical or non-cutting station. Not an occupancy resource. Geometric position is not restraint."
+    }
+  ],
+  "shiftSeconds": 28800,
+  "conformingParts": 0,
+  "attemptedParts": 16,
+  "yield": 0,
+  "rejectCauses": {
+    "LOST_REFERENCE": 6,
+    "CANDIDATE_LOST_TRACTION": 10
+  },
+  "scrapIn": 0,
+  "remnantIn": 479,
+  "partsPerShift": 0,
+  "geometricOneRollerOverlays": 6,
+  "oneRollerScreens": 6,
+  "restraintEstablished": false,
+  "conflicts": [
+    "The same request on store-one catalog() base selects SPF-2X4-8 (96 in) at modeled Q 10.31. This plan is the reference-catalog answer: STB-ZERO-SPF-2X4-60-001 at modeled Q 8.62. Machine seconds match. The laboratory does not choose between them.",
+    "Store One C3-FOLLOW-ONE-JOB.md states an 18 in cycle of 86.7691 s. The current store-one core.mjs evaluation does not. The executable model wins.",
+    "SUPERVISED-LABORATORY-CELL-TRIAL proposes two saws and up to three routers. store-one core.mjs registers one saw at X=0 and one tool station at X=36. A candidate coordinate does not adopt a second process."
+  ],
+  "unknowns": [
+    "Cleanup allowance beyond the reference kerf is null.",
+    "Retained-face versus kerf transform is unregistered. A coordinate reset is not that transform.",
+    "Jerk limits are unregistered. Motion is trapezoidal unless a finite jerk is passed as a candidate.",
+    "Bow, crook, width and slip magnitudes are unregistered candidate assumptions. A sensitivity fraction is not production yield.",
+    "Geometric overlap of a roller with the board span is not contact, traction, or restraint. Restraint evidence is unresolved.",
+    "Automatic travel back to the saw after a lost Datum C is unregistered, so the twin rejects instead of inventing that move.",
+    "Saw stroke is the virtual width/cos(theta) benchmark, not a measured slide.",
+    "Wheel X=30 is a historical nominal station, not an adopted timing input.",
+    "Agreement with a Store ledger is mathematical reproduction of a model, not a measured cycle and not physical validation."
+  ],
+  "kerfIn": 0.125,
+  "stations": [
+    {
+      "id": "SAW-0",
+      "role": "saw",
+      "xIn": 0,
+      "status": "REGISTERED",
+      "assignable": true
+    },
+    {
+      "id": "SAW-1",
+      "role": "saw",
+      "xIn": null,
+      "status": "UNREGISTERED_POSITION",
+      "assignable": false
+    },
+    {
+      "id": "TOOL-36",
+      "role": "spot-and-router",
+      "xIn": 36,
+      "status": "REGISTERED",
+      "assignable": true
+    },
+    {
+      "id": "ROUTER-2",
+      "role": "router",
+      "xIn": null,
+      "status": "UNREGISTERED_POSITION",
+      "assignable": false
+    },
+    {
+      "id": "ROUTER-3",
+      "role": "router",
+      "xIn": null,
+      "status": "UNREGISTERED_POSITION",
+      "assignable": false
+    },
+    {
+      "id": "ROLLER-24",
+      "role": "roller",
+      "xIn": 24,
+      "status": "REGISTERED",
+      "assignable": true
+    },
+    {
+      "id": "ROLLER-48",
+      "role": "roller",
+      "xIn": 48,
+      "status": "REGISTERED",
+      "assignable": true
+    },
+    {
+      "id": "WHEEL",
+      "role": "measuring-wheel",
+      "xIn": 30,
+      "status": "HISTORICAL_NOMINAL",
+      "assignable": false
+    }
+  ]
+}

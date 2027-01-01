@@ -1,0 +1,364 @@
+{
+  "authority": "STORE_VERIFIED_PLAN",
+  "nonAuthoritative": false,
+  "evidenceClass": "registered-modeled-capability",
+  "measured": false,
+  "physicalRelease": false,
+  "storeRevision": "aa56664fbdd90d3d7bfb3f659caf1361df3a2882",
+  "evaluatedBy": "store-one/14-manufacturing-core/core.mjs evaluateDefinition",
+  "requestId": "MASTER-ALCOVE-ECONOMY",
+  "catalog": "store-one/14-manufacturing-core/catalog.mjs edition SELECT-1",
+  "storeStatus": "SUPPORTABLE",
+  "storeQUsd": 379.04,
+  "storeMachineSec": 1310.909097222219,
+  "storeNote": "Q and machine seconds are Store modeled results. They are not prices charged and not measured cycle times.",
+  "disagreements": [
+    "This SELECT-1 answer is not the reference-catalog verification fixture. Reference returns 1115.5446527777765 s and Q 372.19. SELECT-1 returns a different nesting because the study pine offering is 120 in only. The laboratory replays this plan only when the job names it. It does not replace the reference plan."
+  ],
+  "parents": [
+    {
+      "packageId": "ALCOVE-SHELF-PARENTS-8-TO-6.75",
+      "storeSku": "S1-STUDY-PINE-1X8-120",
+      "partIds": [
+        "ALCOVE-SHELF-01-STRIP-02",
+        "ALCOVE-SHELF-02-STRIP-02"
+      ],
+      "storeSeconds": 255.39284722222226,
+      "remainingLengthIn": 31.625,
+      "stock": {
+        "storeSku": "S1-STUDY-PINE-1X8-120",
+        "description": "pine select 1x8 x 10 ft",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 120,
+        "sellingPriceUsd": 27,
+        "onHand": 13,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "SPOT_ON_LOCATION",
+          "MILL_LONGITUDINAL_PROFILE"
+        ],
+        "edition": "store-one-select-1",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-SHELF-PARENTS-8-TO-6.75",
+      "storeSku": "S1-STUDY-PINE-1X8-120",
+      "partIds": [
+        "ALCOVE-SHELF-03-STRIP-02",
+        "ALCOVE-SHELF-04-STRIP-02"
+      ],
+      "storeSeconds": 253.33034722222226,
+      "remainingLengthIn": 31.625,
+      "stock": {
+        "storeSku": "S1-STUDY-PINE-1X8-120",
+        "description": "pine select 1x8 x 10 ft",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 120,
+        "sellingPriceUsd": 27,
+        "onHand": 13,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "SPOT_ON_LOCATION",
+          "MILL_LONGITUDINAL_PROFILE"
+        ],
+        "edition": "store-one-select-1",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-SHELF-PARENTS-8-TO-6.75",
+      "storeSku": "S1-STUDY-PINE-1X8-120",
+      "partIds": [
+        "ALCOVE-SHELF-05-STRIP-02"
+      ],
+      "storeSeconds": 243.32034722222224,
+      "remainingLengthIn": 75.75,
+      "stock": {
+        "storeSku": "S1-STUDY-PINE-1X8-120",
+        "description": "pine select 1x8 x 10 ft",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 120,
+        "sellingPriceUsd": 27,
+        "onHand": 13,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "SPOT_ON_LOCATION",
+          "MILL_LONGITUDINAL_PROFILE"
+        ],
+        "edition": "store-one-select-1",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "storeSku": "S1-STUDY-PINE-1X8-120",
+      "partIds": [
+        "ALCOVE-UPRIGHT-01"
+      ],
+      "storeSeconds": 78.41444444444444,
+      "remainingLengthIn": 47.75,
+      "stock": {
+        "storeSku": "S1-STUDY-PINE-1X8-120",
+        "description": "pine select 1x8 x 10 ft",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 120,
+        "sellingPriceUsd": 27,
+        "onHand": 13,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "SPOT_ON_LOCATION",
+          "MILL_LONGITUDINAL_PROFILE"
+        ],
+        "edition": "store-one-select-1",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "storeSku": "S1-STUDY-PINE-1X8-120",
+      "partIds": [
+        "ALCOVE-UPRIGHT-02"
+      ],
+      "storeSeconds": 78.41444444444444,
+      "remainingLengthIn": 47.75,
+      "stock": {
+        "storeSku": "S1-STUDY-PINE-1X8-120",
+        "description": "pine select 1x8 x 10 ft",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 120,
+        "sellingPriceUsd": 27,
+        "onHand": 13,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "SPOT_ON_LOCATION",
+          "MILL_LONGITUDINAL_PROFILE"
+        ],
+        "edition": "store-one-select-1",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "storeSku": "S1-STUDY-PINE-1X8-120",
+      "partIds": [
+        "ALCOVE-UPRIGHT-03"
+      ],
+      "storeSeconds": 78.41444444444444,
+      "remainingLengthIn": 47.75,
+      "stock": {
+        "storeSku": "S1-STUDY-PINE-1X8-120",
+        "description": "pine select 1x8 x 10 ft",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 120,
+        "sellingPriceUsd": 27,
+        "onHand": 13,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "SPOT_ON_LOCATION",
+          "MILL_LONGITUDINAL_PROFILE"
+        ],
+        "edition": "store-one-select-1",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "storeSku": "S1-STUDY-PINE-1X8-120",
+      "partIds": [
+        "ALCOVE-UPRIGHT-04"
+      ],
+      "storeSeconds": 78.41444444444444,
+      "remainingLengthIn": 47.75,
+      "stock": {
+        "storeSku": "S1-STUDY-PINE-1X8-120",
+        "description": "pine select 1x8 x 10 ft",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 120,
+        "sellingPriceUsd": 27,
+        "onHand": 13,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "SPOT_ON_LOCATION",
+          "MILL_LONGITUDINAL_PROFILE"
+        ],
+        "edition": "store-one-select-1",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "storeSku": "S1-STUDY-PINE-1X8-120",
+      "partIds": [
+        "ALCOVE-SHELF-01-STRIP-01",
+        "ALCOVE-SHELF-02-STRIP-01"
+      ],
+      "storeSeconds": 85.14666666666666,
+      "remainingLengthIn": 31.625,
+      "stock": {
+        "storeSku": "S1-STUDY-PINE-1X8-120",
+        "description": "pine select 1x8 x 10 ft",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 120,
+        "sellingPriceUsd": 27,
+        "onHand": 13,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "SPOT_ON_LOCATION",
+          "MILL_LONGITUDINAL_PROFILE"
+        ],
+        "edition": "store-one-select-1",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "storeSku": "S1-STUDY-PINE-1X8-120",
+      "partIds": [
+        "ALCOVE-SHELF-03-STRIP-01",
+        "ALCOVE-SHELF-04-STRIP-01"
+      ],
+      "storeSeconds": 85.14666666666666,
+      "remainingLengthIn": 31.625,
+      "stock": {
+        "storeSku": "S1-STUDY-PINE-1X8-120",
+        "description": "pine select 1x8 x 10 ft",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 120,
+        "sellingPriceUsd": 27,
+        "onHand": 13,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "SPOT_ON_LOCATION",
+          "MILL_LONGITUDINAL_PROFILE"
+        ],
+        "edition": "store-one-select-1",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "storeSku": "S1-STUDY-PINE-1X8-120",
+      "partIds": [
+        "ALCOVE-SHELF-05-STRIP-01"
+      ],
+      "storeSeconds": 74.91444444444444,
+      "remainingLengthIn": 75.75,
+      "stock": {
+        "storeSku": "S1-STUDY-PINE-1X8-120",
+        "description": "pine select 1x8 x 10 ft",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 120,
+        "sellingPriceUsd": 27,
+        "onHand": 13,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "SPOT_ON_LOCATION",
+          "MILL_LONGITUDINAL_PROFILE"
+        ],
+        "edition": "store-one-select-1",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    }
+  ]
+}

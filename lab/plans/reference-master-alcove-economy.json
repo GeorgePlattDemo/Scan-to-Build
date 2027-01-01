@@ -1,0 +1,322 @@
+{
+  "authority": "STORE_VERIFIED_PLAN",
+  "nonAuthoritative": false,
+  "evidenceClass": "registered-modeled-capability",
+  "measured": false,
+  "physicalRelease": false,
+  "storeRevision": "aa56664fbdd90d3d7bfb3f659caf1361df3a2882",
+  "evaluatedBy": "store-one/14-manufacturing-core/core.mjs evaluateDefinition",
+  "catalog": "store-one/20-manufacturing-verification/reference.json",
+  "storeStatus": "SUPPORTABLE",
+  "storeQUsd": 372.19,
+  "storeMachineSec": 1115.5446527777765,
+  "storeNote": "Q and machine seconds are Store modeled results. They are not prices charged and not measured cycle times.",
+  "disagreements": [
+    "store-one catalog() base refuses MASTER-ALCOVE-ECONOMY with NO_MATCHING_BOARD_OFFERING.",
+    "store-one catalog() SELECT-1 returns modeled Q 379.04 and 1310.909097222219 s on ten S1-STUDY-PINE-1X8-120 parents. This plan is the reference-catalog answer: modeled Q 372.19 and 1115.5446527777765 s. Both are Store evaluations of the same definition. This replay consumes the reference plan, which is the verification fixture locked by store-one/20-manufacturing-verification/check.test.mjs."
+  ],
+  "parents": [
+    {
+      "packageId": "ALCOVE-SHELF-PARENTS-8-TO-6.75",
+      "storeSku": "STB-ZERO-PINE-1X8-72-001",
+      "partIds": [
+        "ALCOVE-SHELF-01-STRIP-02"
+      ],
+      "storeSeconds": 179.38284722222224,
+      "remainingLengthIn": 27.75,
+      "stock": {
+        "storeSku": "STB-ZERO-PINE-1X8-72-001",
+        "description": "1x8 x 72 in select pine S4S",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 72,
+        "sellingPriceUsd": 20.75,
+        "onHand": 30,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "MITER_LIMITED",
+          "SPOT_ON_LOCATION",
+          "DRILL",
+          "MILL_LONGITUDINAL_PROFILE",
+          "MILL_END_PROFILE"
+        ],
+        "edition": "reference-verification-catalog",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-SHELF-PARENTS-8-TO-6.75",
+      "storeSku": "STB-ZERO-PINE-1X8-120-001",
+      "partIds": [
+        "ALCOVE-SHELF-02-STRIP-02",
+        "ALCOVE-SHELF-03-STRIP-02"
+      ],
+      "storeSeconds": 253.33034722222226,
+      "remainingLengthIn": 31.625,
+      "stock": {
+        "storeSku": "STB-ZERO-PINE-1X8-120-001",
+        "description": "1x8 x 120 in select pine S4S",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 120,
+        "sellingPriceUsd": 34.59,
+        "onHand": 18,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "MITER_LIMITED",
+          "SPOT_ON_LOCATION",
+          "DRILL",
+          "MILL_LONGITUDINAL_PROFILE",
+          "MILL_END_PROFILE"
+        ],
+        "edition": "reference-verification-catalog",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-SHELF-PARENTS-8-TO-6.75",
+      "storeSku": "STB-ZERO-PINE-1X8-120-001",
+      "partIds": [
+        "ALCOVE-SHELF-04-STRIP-02",
+        "ALCOVE-SHELF-05-STRIP-02"
+      ],
+      "storeSeconds": 253.33034722222226,
+      "remainingLengthIn": 31.625,
+      "stock": {
+        "storeSku": "STB-ZERO-PINE-1X8-120-001",
+        "description": "1x8 x 120 in select pine S4S",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 120,
+        "sellingPriceUsd": 34.59,
+        "onHand": 18,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "MITER_LIMITED",
+          "SPOT_ON_LOCATION",
+          "DRILL",
+          "MILL_LONGITUDINAL_PROFILE",
+          "MILL_END_PROFILE"
+        ],
+        "edition": "reference-verification-catalog",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "storeSku": "STB-ZERO-PINE-1X8-144-001",
+      "partIds": [
+        "ALCOVE-UPRIGHT-01",
+        "ALCOVE-SHELF-01-STRIP-01"
+      ],
+      "storeSeconds": 88.64666666666666,
+      "remainingLengthIn": 27.625,
+      "stock": {
+        "storeSku": "STB-ZERO-PINE-1X8-144-001",
+        "description": "1x8 x 144 in select pine S4S",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 144,
+        "sellingPriceUsd": 41.51,
+        "onHand": 10,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "MITER_LIMITED",
+          "SPOT_ON_LOCATION",
+          "DRILL",
+          "MILL_LONGITUDINAL_PROFILE",
+          "MILL_END_PROFILE"
+        ],
+        "edition": "reference-verification-catalog",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "storeSku": "STB-ZERO-PINE-1X8-144-001",
+      "partIds": [
+        "ALCOVE-UPRIGHT-02",
+        "ALCOVE-SHELF-02-STRIP-01"
+      ],
+      "storeSeconds": 88.64666666666666,
+      "remainingLengthIn": 27.625,
+      "stock": {
+        "storeSku": "STB-ZERO-PINE-1X8-144-001",
+        "description": "1x8 x 144 in select pine S4S",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 144,
+        "sellingPriceUsd": 41.51,
+        "onHand": 10,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "MITER_LIMITED",
+          "SPOT_ON_LOCATION",
+          "DRILL",
+          "MILL_LONGITUDINAL_PROFILE",
+          "MILL_END_PROFILE"
+        ],
+        "edition": "reference-verification-catalog",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "storeSku": "STB-ZERO-PINE-1X8-144-001",
+      "partIds": [
+        "ALCOVE-UPRIGHT-03",
+        "ALCOVE-SHELF-03-STRIP-01"
+      ],
+      "storeSeconds": 88.64666666666666,
+      "remainingLengthIn": 27.625,
+      "stock": {
+        "storeSku": "STB-ZERO-PINE-1X8-144-001",
+        "description": "1x8 x 144 in select pine S4S",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 144,
+        "sellingPriceUsd": 41.51,
+        "onHand": 10,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "MITER_LIMITED",
+          "SPOT_ON_LOCATION",
+          "DRILL",
+          "MILL_LONGITUDINAL_PROFILE",
+          "MILL_END_PROFILE"
+        ],
+        "edition": "reference-verification-catalog",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "storeSku": "STB-ZERO-PINE-1X8-144-001",
+      "partIds": [
+        "ALCOVE-UPRIGHT-04",
+        "ALCOVE-SHELF-04-STRIP-01"
+      ],
+      "storeSeconds": 88.64666666666666,
+      "remainingLengthIn": 27.625,
+      "stock": {
+        "storeSku": "STB-ZERO-PINE-1X8-144-001",
+        "description": "1x8 x 144 in select pine S4S",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 144,
+        "sellingPriceUsd": 41.51,
+        "onHand": 10,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "MITER_LIMITED",
+          "SPOT_ON_LOCATION",
+          "DRILL",
+          "MILL_LONGITUDINAL_PROFILE",
+          "MILL_END_PROFILE"
+        ],
+        "edition": "reference-verification-catalog",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    },
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "storeSku": "STB-ZERO-PINE-1X8-72-001",
+      "partIds": [
+        "ALCOVE-SHELF-05-STRIP-01"
+      ],
+      "storeSeconds": 74.91444444444444,
+      "remainingLengthIn": 27.75,
+      "stock": {
+        "storeSku": "STB-ZERO-PINE-1X8-72-001",
+        "description": "1x8 x 72 in select pine S4S",
+        "species": "pine",
+        "grade": "select",
+        "form": "board",
+        "nominalT": 1,
+        "nominalW": 8,
+        "actualT": 0.75,
+        "actualW": 7.25,
+        "stockL_in": 72,
+        "sellingPriceUsd": 20.75,
+        "onHand": 30,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "MITER_LIMITED",
+          "SPOT_ON_LOCATION",
+          "DRILL",
+          "MILL_LONGITUDINAL_PROFILE",
+          "MILL_END_PROFILE"
+        ],
+        "edition": "reference-verification-catalog",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    }
+  ]
+}

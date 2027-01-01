@@ -1,0 +1,182 @@
+{
+  "physicalRelease": false,
+  "label": "modeled, not measured",
+  "modelId": "D001-TWIN-FROM-STORE-ONE-CORE-0.1",
+  "note": "Every numeric value is copied from a cited source. Null means the source left the fact unresolved. This file is not a machine release.",
+  "machineLinearTargetIn": {
+    "value": 0.03125,
+    "source": "store-one/14-manufacturing-core/core.mjs createModel machineLinearTargetIn = 1/32. STORE-ZERO-MASTER.md §6 is the same declared linear target. Not a measured capability."
+  },
+  "handling": {
+    "loadSeatSec": {
+      "value": 36,
+      "source": "store-one core.mjs createModel dimensional.handling.loadSeatSec. STORE-ZERO-MASTER.md §6.2 Handling."
+    },
+    "releaseLabelSec": {
+      "value": 24,
+      "source": "store-one core.mjs createModel dimensional.handling.releaseLabelSec. STORE-ZERO-MASTER.md §6.2 Handling."
+    }
+  },
+  "motion": {
+    "X": {
+      "velocity": { "value": 8, "source": "store-one core.mjs motion.X.velocity. STORE-ZERO-MASTER.md §6.2 Longitudinal X/C 8 in/s." },
+      "acceleration": { "value": 32, "source": "store-one core.mjs motion.X.acceleration. STORE-ZERO-MASTER.md §6.2 32 in/s^2." },
+      "jerk": { "value": null, "source": "STORE-ZERO-MASTER.md §5.6: no jerk limit is established by the adopted motion equation. Null selects the trapezoidal profile. A number is not invented here." }
+    },
+    "Y": {
+      "velocity": { "value": 4, "source": "store-one core.mjs motion.Y.velocity. STORE-ZERO-MASTER.md §6.2." },
+      "acceleration": { "value": 16, "source": "store-one core.mjs motion.Y.acceleration. STORE-ZERO-MASTER.md §6.2." },
+      "jerk": { "value": null, "source": "STORE-ZERO-MASTER.md §5.6. Jerk is unresolved." }
+    },
+    "A": {
+      "velocity": { "value": 30, "source": "store-one core.mjs motion.A.velocity deg/s. STORE-ZERO-MASTER.md §6.2." },
+      "acceleration": { "value": 120, "source": "store-one core.mjs motion.A.acceleration. STORE-ZERO-MASTER.md §6.2." },
+      "jerk": { "value": null, "source": "STORE-ZERO-MASTER.md §5.6. Jerk is unresolved." }
+    },
+    "S": {
+      "velocity": { "value": 6, "source": "store-one core.mjs motion.S.velocity, rapid stroke. STORE-ZERO-MASTER.md §6.2 Saw S rapid 6 in/s." },
+      "acceleration": { "value": 24, "source": "store-one core.mjs motion.S.acceleration. STORE-ZERO-MASTER.md §6.2." },
+      "jerk": { "value": null, "source": "STORE-ZERO-MASTER.md §5.6. Jerk is unresolved." }
+    },
+    "Z": {
+      "velocity": { "value": 2, "source": "store-one core.mjs motion.Z.velocity. STORE-ZERO-MASTER.md §6.2 Spot Z and router RZ rapid 2 in/s." },
+      "acceleration": { "value": 16, "source": "store-one core.mjs motion.Z.acceleration. STORE-ZERO-MASTER.md §6.2." },
+      "jerk": { "value": null, "source": "STORE-ZERO-MASTER.md §5.6. Jerk is unresolved." }
+    }
+  },
+  "allowances": {
+    "angleSettleSec": { "value": 0.1, "source": "store-one core.mjs allowances.angleSettleSec. STORE-ZERO-MASTER.md §6.2." },
+    "clampSec": { "value": 0.25, "source": "store-one core.mjs allowances.clampSec. STORE-ZERO-MASTER.md §6.2." },
+    "sawOffSec": { "value": 0.05, "source": "store-one core.mjs allowances.sawOffSec. STORE-ZERO-MASTER.md §6.2." },
+    "referenceCaptureSec": { "value": 0.01, "source": "store-one core.mjs allowances.referenceCaptureSec. STORE-ZERO-MASTER.md §6.2 datum capture .01 s. This is a declared event, not an inspected face." },
+    "positionVerifySec": { "value": 0.05, "source": "store-one core.mjs allowances.positionVerifySec. STORE-ZERO-MASTER.md §6.2." },
+    "spindleReadySec": { "value": 0.5, "source": "store-one core.mjs allowances.spindleReadySec. STORE-ZERO-MASTER.md §6.2 spot ready .5 s." }
+  },
+  "saw": {
+    "diameterIn": { "value": 20, "source": "store-one core.mjs saw.diameterIn. STORE-ZERO-MASTER.md §6.2." },
+    "rpm": { "value": 1800, "source": "store-one core.mjs saw.rpm. STORE-ZERO-MASTER.md §6.2. §6.9 records a 1755 rpm nameplate on the historical Baldor reference; that nameplate is not substituted." },
+    "teeth": { "value": 80, "source": "store-one core.mjs saw.teeth. STORE-ZERO-MASTER.md §6.2." },
+    "chipLoadIn": { "value": 0.003, "source": "store-one core.mjs saw.chipLoadIn. STORE-ZERO-MASTER.md §6.2." },
+    "finishFactor": { "value": 0.5, "source": "store-one core.mjs saw.finishFactor. STORE-ZERO-MASTER.md §6.2." },
+    "approachIn": { "value": 1.5, "source": "store-one core.mjs saw.approachIn. STORE-ZERO-MASTER.md §6.2." },
+    "kerfIn": { "value": 0.125, "source": "store-one core.mjs saw.kerfIn. STORE-ZERO-MASTER.md §5.4 and §6.2. Longitudinal kerf allowance, not a measured kerf face." },
+    "maxAngleDeg": { "value": 45, "source": "store-one core.mjs saw.maxAngleDeg. STORE-ZERO-MASTER.md §6.2. SUPERVISED-LABORATORY-CELL-TRIAL does not publish a different limit." },
+    "strokeBasis": { "value": "VIRTUAL_WIDTH_OVER_COSINE_BENCHMARK", "source": "store-one core.mjs saw.strokeBasis. STORE-ZERO-MASTER.md §5.7 and §6.2. The stroke length is width/cos(theta), a virtual benchmark." }
+  },
+  "spot": {
+    "diameterIn": { "value": 0.1875, "source": "store-one core.mjs spot.diameterIn. Trial spot station: 3/16 in drill. STORE-ZERO-MASTER.md §6.2." },
+    "rpm": { "value": 3000, "source": "store-one core.mjs spot.rpm. STORE-ZERO-MASTER.md §6.2." },
+    "feedPerRevIn": { "value": 0.008, "source": "store-one core.mjs spot.feedPerRevIn. STORE-ZERO-MASTER.md §6.2, 24 in/min at 3000 rpm." },
+    "pointAngleDeg": { "value": 118, "source": "store-one core.mjs spot.pointAngleDeg. SUPERVISED-LABORATORY-CELL-TRIAL spot station, 118 degree included point." },
+    "fullDiameterDepthIn": { "value": 0.1875, "source": "store-one core.mjs spot.fullDiameterDepthIn. Trial: 3/16 in of full-diameter penetration beyond the point, also the configured maximum." },
+    "maximumFullDiameterDepthIn": { "value": 0.1875, "source": "store-one core.mjs spot.maximumFullDiameterDepthIn. Trial: never deeper in this registered configuration." },
+    "clearanceIn": { "value": 0.25, "source": "store-one core.mjs spot.clearanceIn. STORE-ZERO-MASTER.md §6.2." },
+    "insetsIn": { "value": [1.5, 2], "source": "store-one core.mjs spot.insetsIn. STORE-ZERO-MASTER.md §6.2." }
+  },
+  "router": {
+    "diameterIn": { "value": 1, "source": "store-one core.mjs router.diameterIn default. STORE-ZERO-MASTER.md §6.2." },
+    "axialPassDepthIn": { "value": 0.75, "source": "store-one core.mjs router.axialPassDepthIn default. STORE-ZERO-MASTER.md §6.2." },
+    "longitudinalFeedInPerMin": { "value": 48, "source": "store-one core.mjs longitudinalFeedInPerMin default. STORE-ZERO-MASTER.md §6.2." },
+    "plungeFeedInPerMin": { "value": 24, "source": "store-one core.mjs router.plungeFeedInPerMin. STORE-ZERO-MASTER.md §6.2." },
+    "clearanceIn": { "value": 0.25, "source": "store-one core.mjs router.clearanceIn. STORE-ZERO-MASTER.md §6.2." },
+    "startupSec": { "value": 0.5, "source": "store-one core.mjs router.startupSec. STORE-ZERO-MASTER.md §6.2." },
+    "maxProfileLengthIn": { "value": 60, "source": "store-one core.mjs router.maxProfileLengthIn. STORE-ZERO-MASTER.md §6.2." },
+    "maxRadialRemovalPerSideIn": { "value": 1, "source": "store-one core.mjs router.maxRadialRemovalPerSideIn. STORE-ZERO-MASTER.md §6.2." },
+    "maxTravelYIn": { "value": 14, "source": "store-one core.mjs router.maxTravelYIn. STORE-ZERO-MASTER.md §6.2." }
+  },
+  "stations": [
+    {
+      "id": "SAW-0",
+      "role": "saw",
+      "xIn": { "value": 0, "source": "store-one core.mjs stations.sawXIn. STORE-ZERO-MASTER.md §6.2 Fixed stations, saw X=0." },
+      "status": "REGISTERED",
+      "assignable": true
+    },
+    {
+      "id": "SAW-1",
+      "role": "saw",
+      "xIn": { "value": null, "source": "SUPERVISED-LABORATORY-CELL-TRIAL proposes 2 fixed-location miter saws. STORE-ZERO-MASTER.md §2.3 and §6.9: the laboratory layout has not released the second saw's X. Null is unresolved, not zero." },
+      "status": "UNREGISTERED_POSITION",
+      "assignable": false
+    },
+    {
+      "id": "TOOL-36",
+      "role": "spot-and-router",
+      "xIn": { "value": 36, "source": "store-one core.mjs stations.toolXIn. STORE-ZERO-MASTER.md §6.2 tool X=36. The adopted core uses one tool station for spot and router, not three router coordinates." },
+      "status": "REGISTERED",
+      "assignable": true
+    },
+    {
+      "id": "ROUTER-2",
+      "role": "router",
+      "xIn": { "value": null, "source": "SUPERVISED-LABORATORY-CELL-TRIAL allows up to 3 router stations, each to be qualified separately. No second router X is registered in store-one core.mjs or STORE-ZERO-MASTER.md §6.2." },
+      "status": "UNREGISTERED_POSITION",
+      "assignable": false
+    },
+    {
+      "id": "ROUTER-3",
+      "role": "router",
+      "xIn": { "value": null, "source": "Same as ROUTER-2. The third router position is not registered." },
+      "status": "UNREGISTERED_POSITION",
+      "assignable": false
+    },
+    {
+      "id": "ROLLER-24",
+      "role": "roller",
+      "xIn": { "value": 24, "source": "store-one core.mjs stations.rollersXIn[0]. STORE-ZERO-MASTER.md §6.2 rollers X=24 and 48." },
+      "status": "REGISTERED",
+      "assignable": true
+    },
+    {
+      "id": "ROLLER-48",
+      "role": "roller",
+      "xIn": { "value": 48, "source": "store-one core.mjs stations.rollersXIn[1]. STORE-ZERO-MASTER.md §6.2." },
+      "status": "REGISTERED",
+      "assignable": true
+    },
+    {
+      "id": "WHEEL",
+      "role": "measuring-wheel",
+      "xIn": { "value": 30, "source": "STORE-ZERO-MASTER.md §6.9 SICK MWS120 nominal station X=30. Historical component register, not an adopted-core timing input. Included so wheel-versus-encoder disagreement has a cited station. It adds no occupancy by itself." },
+      "status": "HISTORICAL_NOMINAL",
+      "assignable": false
+    }
+  ],
+  "wheel": {
+    "circumferenceMm": { "value": 200, "source": "STORE-ZERO-MASTER.md §6.9 SICK MWS120, 200 mm circumference." },
+    "stepsPerRevolution": { "value": 3600, "source": "STORE-ZERO-MASTER.md §6.9, 3600 steps/revolution. Resolution is not calibrated accuracy." }
+  },
+  "stock": {
+    "minWidthIn": { "value": 1.5, "source": "store-one core.mjs stock.minWidthIn. STORE-ZERO-MASTER.md §6.2." },
+    "maxWidthIn": { "value": 12, "source": "store-one core.mjs stock.maxWidthIn. STORE-ZERO-MASTER.md §6.2." },
+    "minThicknessIn": { "value": 0.75, "source": "store-one core.mjs stock.minThicknessIn. STORE-ZERO-MASTER.md §6.2." },
+    "maxSawThicknessIn": { "value": 3.5, "source": "store-one core.mjs stock.maxSawThicknessIn. STORE-ZERO-MASTER.md §6.2." },
+    "maxRouterThicknessIn": { "value": 1.5, "source": "store-one core.mjs stock.maxRouterThicknessIn. STORE-ZERO-MASTER.md §6.2." },
+    "minRetainedLengthIn": { "value": 24, "source": "store-one core.mjs stock.minRetainedLengthIn. STORE-ZERO-MASTER.md §5.4 and §6.2. A control-length screen, not proof of two-roller contact." }
+  },
+  "datums": {
+    "A": { "value": "fixed fence, Y=0", "source": "SUPERVISED-LABORATORY-CELL-TRIAL Validate the physical state. STORE-ZERO-MASTER.md §6.4. The motion axis named A is miter angle, not Datum A." },
+    "B": { "value": "fixed support plane, Z=0", "source": "SUPERVISED-LABORATORY-CELL-TRIAL Validate the physical state. STORE-ZERO-MASTER.md §6.4." },
+    "C": { "value": "workpiece lengthwise origin after a reference cleanup cut", "source": "SUPERVISED-LABORATORY-CELL-TRIAL Validate the physical state. STORE-ZERO-MASTER.md §6.4 and §6.5. Valid only after the reference event and invalid after a disturbance that can move the stock." }
+  },
+  "faceConvention": {
+    "value": "NOMINAL_C_REBASE_AFTER_LONGITUDINAL_KERF_ALLOWANCE",
+    "source": "store-one core.mjs dimensional.faceConvention. STORE-ZERO-MASTER.md §6.2 and §6.5. The physical retained-face transform is explicitly unregistered."
+  },
+  "cleanupAllowanceIn": {
+    "value": null,
+    "source": "SUPERVISED-LABORATORY-CELL-TRIAL: Datum C becomes usable only after engineering defines the retained face, cleanup allowance, blade and kerf relationship. No cleanup length beyond the 0.125 in reference kerf is registered. Null stays null."
+  },
+  "disagreementThresholdIn": {
+    "value": 0.03125,
+    "source": "No separate wheel/encoder stop threshold is registered. This twin uses the registered linear target of 1/32 in (core.mjs machineLinearTargetIn) as the declared screen. It is a model policy, not a commissioned interlock."
+  },
+  "shiftSeconds": {
+    "value": 28800,
+    "source": "Study definition for parts-per-shift in this twin: 8 hours. Not Store's productiveHours (600 h/year in createModel), which is an economics utilization, not a shift."
+  },
+  "registeredLengthDatums": {
+    "value": ["long-long-outer-edge", "long-point-to-short-point"],
+    "source": "store-one core.mjs stockEnvelope. long-long uses finished length. long-point-to-short-point uses L + W*tan(theta). Square ends use finished length because the angle is zero. No other datum is interpreted."
+  }
+}

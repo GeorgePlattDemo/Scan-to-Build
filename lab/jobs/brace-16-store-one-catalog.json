@@ -1,0 +1,62 @@
+{
+  "id": "brace-16-store-one-catalog",
+  "title": "16 in brace replay of the store-one base catalog plan",
+  "physicalRelease": false,
+  "label": "modeled, not measured",
+  "source": "Same customer definition as brace-16. Parent assignment is the separate store-one base-catalog answer (SPF-2X4-8, modeled Q 10.31). It does not replace the reference plan.",
+  "storePlan": "plans/store-one-base-syo-16.json",
+  "packages": [
+    {
+      "packageId": "SYO-USER1-XBRACE",
+      "material": {
+        "species": "spf",
+        "form": "board",
+        "nominalT": 2,
+        "nominalW": 4,
+        "grade": "construction"
+      },
+      "endCut": {
+        "angleDeg": 30,
+        "endRelation": "parallel",
+        "lengthDatum": "long-long-outer-edge",
+        "plane": "miter-face"
+      },
+      "minimumParentLengthIn": 60,
+      "singleParent": true,
+      "requiredOps": [
+        "MITER_LIMITED",
+        "SPOT_ON_LOCATION"
+      ],
+      "parts": [
+        {
+          "partId": "PART-1",
+          "lengthIn": 16,
+          "spots": [
+            {
+              "featureId": "SPOT-1",
+              "kind": "SPOT_ON_LOCATION",
+              "xIn": 8,
+              "locationRule": "CENTERED_ON_PART",
+              "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
+            }
+          ],
+          "edgeProfiles": []
+        },
+        {
+          "partId": "PART-2",
+          "lengthIn": 16,
+          "spots": [
+            {
+              "featureId": "SPOT-2",
+              "kind": "SPOT_ON_LOCATION",
+              "xIn": 8,
+              "locationRule": "CENTERED_ON_PART",
+              "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
+            }
+          ],
+          "edgeProfiles": []
+        }
+      ]
+    }
+  ]
+}

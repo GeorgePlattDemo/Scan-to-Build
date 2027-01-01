@@ -1,0 +1,8 @@
+{
+  "authority": "CANDIDATE_ASSUMPTION",
+  "id": "candidate-tool-x-48",
+  "adopted": false,
+  "physicalRelease": false,
+  "provenance": "Laboratory assumption. store-one createModel stations.toolXIn remains 36. This file does not adopt a new station.",
+  "toolXIn": 48
+}

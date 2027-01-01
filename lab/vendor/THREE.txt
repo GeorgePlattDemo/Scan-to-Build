@@ -1,0 +1,1 @@
+three@0.160.0 UMD build. Vendored because the page uses the global THREE object and three 0.170+ no longer publishes three.min.js. The laboratory does not load this from a CDN at runtime.

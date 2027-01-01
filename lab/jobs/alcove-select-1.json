@@ -1,0 +1,204 @@
+{
+  "id": "alcove-select-1",
+  "title": "Economy alcove replay of the SELECT-1 catalog plan",
+  "physicalRelease": false,
+  "label": "modeled, not measured",
+  "source": "Same customer definition as alcove. Parent assignment is the SELECT-1 Store answer, which nests differently because that catalog offers one pine length. It does not replace the reference plan.",
+  "storePlan": "plans/store-one-select-alcove-economy.json",
+  "packages": [
+    {
+      "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",
+      "material": {
+        "species": "pine",
+        "form": "board",
+        "nominalT": 1,
+        "grade": "select",
+        "nominalW": 8
+      },
+      "endCut": {
+        "angleDeg": 0,
+        "endRelation": "parallel",
+        "lengthDatum": "square-end-to-square-end",
+        "plane": "miter-face"
+      },
+      "finishedWidthIn": 7.25,
+      "singleParent": false,
+      "requiredOps": [],
+      "parts": [
+        {
+          "partId": "ALCOVE-UPRIGHT-01",
+          "lengthIn": 72,
+          "spots": [],
+          "edgeProfiles": []
+        },
+        {
+          "partId": "ALCOVE-UPRIGHT-02",
+          "lengthIn": 72,
+          "spots": [],
+          "edgeProfiles": []
+        },
+        {
+          "partId": "ALCOVE-UPRIGHT-03",
+          "lengthIn": 72,
+          "spots": [],
+          "edgeProfiles": []
+        },
+        {
+          "partId": "ALCOVE-UPRIGHT-04",
+          "lengthIn": 72,
+          "spots": [],
+          "edgeProfiles": []
+        }
+      ]
+    },
+    {
+      "packageId": "ALCOVE-SHELF-PARENTS-8-TO-7.25",
+      "material": {
+        "species": "pine",
+        "form": "board",
+        "nominalT": 1,
+        "grade": "select",
+        "nominalW": 8
+      },
+      "endCut": {
+        "angleDeg": 0,
+        "endRelation": "parallel",
+        "lengthDatum": "square-end-to-square-end",
+        "plane": "miter-face"
+      },
+      "finishedWidthIn": 7.25,
+      "singleParent": false,
+      "requiredOps": [],
+      "parts": [
+        {
+          "partId": "ALCOVE-SHELF-01-STRIP-01",
+          "lengthIn": 44,
+          "spots": [],
+          "edgeProfiles": []
+        },
+        {
+          "partId": "ALCOVE-SHELF-02-STRIP-01",
+          "lengthIn": 44,
+          "spots": [],
+          "edgeProfiles": []
+        },
+        {
+          "partId": "ALCOVE-SHELF-03-STRIP-01",
+          "lengthIn": 44,
+          "spots": [],
+          "edgeProfiles": []
+        },
+        {
+          "partId": "ALCOVE-SHELF-04-STRIP-01",
+          "lengthIn": 44,
+          "spots": [],
+          "edgeProfiles": []
+        },
+        {
+          "partId": "ALCOVE-SHELF-05-STRIP-01",
+          "lengthIn": 44,
+          "spots": [],
+          "edgeProfiles": []
+        }
+      ]
+    },
+    {
+      "packageId": "ALCOVE-SHELF-PARENTS-8-TO-6.75",
+      "material": {
+        "species": "pine",
+        "form": "board",
+        "nominalT": 1,
+        "grade": "select",
+        "nominalW": 8
+      },
+      "endCut": {
+        "angleDeg": 0,
+        "endRelation": "parallel",
+        "lengthDatum": "square-end-to-square-end",
+        "plane": "miter-face"
+      },
+      "finishedWidthIn": 6.75,
+      "singleParent": false,
+      "requiredOps": [],
+      "parts": [
+        {
+          "partId": "ALCOVE-SHELF-01-STRIP-02",
+          "lengthIn": 44,
+          "spots": [],
+          "edgeProfiles": [
+            {
+              "featureId": "ALCOVE-SHELF-01-STRIP-02-EDGE",
+              "kind": "MILL_LONGITUDINAL_PROFILE",
+              "pathLengthIn": 44,
+              "yIn": 6.75,
+              "totalDepthIn": 0.75
+            }
+          ]
+        },
+        {
+          "partId": "ALCOVE-SHELF-02-STRIP-02",
+          "lengthIn": 44,
+          "spots": [],
+          "edgeProfiles": [
+            {
+              "featureId": "ALCOVE-SHELF-02-STRIP-02-EDGE",
+              "kind": "MILL_LONGITUDINAL_PROFILE",
+              "pathLengthIn": 44,
+              "yIn": 6.75,
+              "totalDepthIn": 0.75
+            }
+          ]
+        },
+        {
+          "partId": "ALCOVE-SHELF-03-STRIP-02",
+          "lengthIn": 44,
+          "spots": [],
+          "edgeProfiles": [
+            {
+              "featureId": "ALCOVE-SHELF-03-STRIP-02-EDGE",
+              "kind": "MILL_LONGITUDINAL_PROFILE",
+              "pathLengthIn": 44,
+              "yIn": 6.75,
+              "totalDepthIn": 0.75
+            }
+          ]
+        },
+        {
+          "partId": "ALCOVE-SHELF-04-STRIP-02",
+          "lengthIn": 44,
+          "spots": [],
+          "edgeProfiles": [
+            {
+              "featureId": "ALCOVE-SHELF-04-STRIP-02-EDGE",
+              "kind": "MILL_LONGITUDINAL_PROFILE",
+              "pathLengthIn": 44,
+              "yIn": 6.75,
+              "totalDepthIn": 0.75
+            }
+          ]
+        },
+        {
+          "partId": "ALCOVE-SHELF-05-STRIP-02",
+          "lengthIn": 44,
+          "spots": [],
+          "edgeProfiles": [
+            {
+              "featureId": "ALCOVE-SHELF-05-STRIP-02-EDGE",
+              "kind": "MILL_LONGITUDINAL_PROFILE",
+              "pathLengthIn": 44,
+              "yIn": 6.75,
+              "totalDepthIn": 0.75
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "nonCellItems": [
+    {
+      "lineId": "ALCOVE-PINS-AND-SCREWS",
+      "qty": 1,
+      "note": "Hardware kit is not a D-001 cycle. Store One select.json prices it; this twin does not invent a machining time for it."
+    }
+  ]
+}

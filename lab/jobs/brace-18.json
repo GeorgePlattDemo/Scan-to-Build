@@ -1,0 +1,53 @@
+{
+  "id": "brace-18",
+  "title": "Two 18 in SPF braces, parallel face miters, centered spots",
+  "physicalRelease": false,
+  "label": "modeled, not measured",
+  "source": "Customer definition is the 18 in brace: length 18, spot X 9, angle 26.387799961243 deg. Those are declared requirements, not a formula the laboratory applies when another length changes. Parent assignment is the consumed reference-catalog Store plan.",
+  "storePlan": "plans/reference-master-syo-18.json",
+  "packages": [
+    {
+      "packageId": "SYO-USER1-XBRACE-18",
+      "material": { "species": "spf", "form": "board", "nominalT": 2, "nominalW": 4, "grade": "construction" },
+      "endCut": {
+        "angleDeg": 26.387799961243,
+        "endRelation": "parallel",
+        "lengthDatum": "long-long-outer-edge",
+        "plane": "miter-face"
+      },
+      "minimumParentLengthIn": 60,
+      "singleParent": true,
+      "requiredOps": ["MITER_LIMITED", "SPOT_ON_LOCATION"],
+      "parts": [
+        {
+          "partId": "PART-1",
+          "lengthIn": 18,
+          "spots": [
+            {
+              "featureId": "SPOT-1",
+              "kind": "SPOT_ON_LOCATION",
+              "xIn": 9,
+              "locationRule": "CENTERED_ON_PART",
+              "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
+            }
+          ],
+          "edgeProfiles": []
+        },
+        {
+          "partId": "PART-2",
+          "lengthIn": 18,
+          "spots": [
+            {
+              "featureId": "SPOT-2",
+              "kind": "SPOT_ON_LOCATION",
+              "xIn": 9,
+              "locationRule": "CENTERED_ON_PART",
+              "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
+            }
+          ],
+          "edgeProfiles": []
+        }
+      ]
+    }
+  ]
+}

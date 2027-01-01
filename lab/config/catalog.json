@@ -1,0 +1,263 @@
+{
+  "physicalRelease": false,
+  "label": "modeled, not measured",
+  "source": "store-one/14-manufacturing-core/catalog.mjs editions base and SELECT-1, reading 09-inventory/stock.csv, 09-inventory/offering-attributes.json and 09-inventory/select.json. Extracted, not redesigned.",
+  "boards": [
+    {
+      "storeSku": "S1-STUDY-CHERRY-1X8-120",
+      "description": "cherry select 1x8 x 10 ft",
+      "species": "cherry",
+      "grade": "select",
+      "form": "board",
+      "nominalT": 1,
+      "nominalW": 8,
+      "actualT": 0.75,
+      "actualW": 7.25,
+      "stockL_in": 120,
+      "sellingPriceUsd": 63,
+      "onHand": 13,
+      "offered": false,
+      "cellFamily": [
+        "D-001"
+      ],
+      "supportedOps": [
+        "CROSSCUT",
+        "SPOT_ON_LOCATION",
+        "MILL_LONGITUDINAL_PROFILE"
+      ],
+      "edition": "SELECT-1"
+    },
+    {
+      "storeSku": "S1-STUDY-PINE-1X8-120",
+      "description": "pine select 1x8 x 10 ft",
+      "species": "pine",
+      "grade": "select",
+      "form": "board",
+      "nominalT": 1,
+      "nominalW": 8,
+      "actualT": 0.75,
+      "actualW": 7.25,
+      "stockL_in": 120,
+      "sellingPriceUsd": 27,
+      "onHand": 13,
+      "offered": true,
+      "cellFamily": [
+        "D-001"
+      ],
+      "supportedOps": [
+        "CROSSCUT",
+        "SPOT_ON_LOCATION",
+        "MILL_LONGITUDINAL_PROFILE"
+      ],
+      "edition": "SELECT-1"
+    },
+    {
+      "storeSku": "SPF-2X4-10",
+      "description": "SPF untreated",
+      "species": "spf",
+      "grade": "construction",
+      "form": "board",
+      "nominalT": 2,
+      "nominalW": 4,
+      "actualT": 1.5,
+      "actualW": 3.5,
+      "stockL_in": 120,
+      "sellingPriceUsd": 5.38,
+      "onHand": 12,
+      "offered": true,
+      "cellFamily": [
+        "D-001"
+      ],
+      "supportedOps": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "SPOT_ON_LOCATION",
+        "MILL_LONGITUDINAL_PROFILE",
+        "MILL_END_PROFILE"
+      ],
+      "edition": "base"
+    },
+    {
+      "storeSku": "SPF-2X4-12",
+      "description": "SPF untreated",
+      "species": "spf",
+      "grade": "construction",
+      "form": "board",
+      "nominalT": 2,
+      "nominalW": 4,
+      "actualT": 1.5,
+      "actualW": 3.5,
+      "stockL_in": 144,
+      "sellingPriceUsd": 6.45,
+      "onHand": 6,
+      "offered": true,
+      "cellFamily": [
+        "D-001"
+      ],
+      "supportedOps": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "SPOT_ON_LOCATION",
+        "MILL_LONGITUDINAL_PROFILE",
+        "MILL_END_PROFILE"
+      ],
+      "edition": "base"
+    },
+    {
+      "storeSku": "SPF-2X4-16",
+      "description": "SPF untreated",
+      "species": "spf",
+      "grade": "construction",
+      "form": "board",
+      "nominalT": 2,
+      "nominalW": 4,
+      "actualT": 1.5,
+      "actualW": 3.5,
+      "stockL_in": 192,
+      "sellingPriceUsd": 8.6,
+      "onHand": 6,
+      "offered": true,
+      "cellFamily": [
+        "D-001"
+      ],
+      "supportedOps": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "SPOT_ON_LOCATION",
+        "MILL_LONGITUDINAL_PROFILE",
+        "MILL_END_PROFILE"
+      ],
+      "edition": "base"
+    },
+    {
+      "storeSku": "SPF-2X4-8",
+      "description": "SPF untreated",
+      "species": "spf",
+      "grade": "construction",
+      "form": "board",
+      "nominalT": 2,
+      "nominalW": 4,
+      "actualT": 1.5,
+      "actualW": 3.5,
+      "stockL_in": 96,
+      "sellingPriceUsd": 4.3,
+      "onHand": 12,
+      "offered": true,
+      "cellFamily": [
+        "D-001"
+      ],
+      "supportedOps": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "SPOT_ON_LOCATION",
+        "MILL_LONGITUDINAL_PROFILE",
+        "MILL_END_PROFILE"
+      ],
+      "edition": "base"
+    },
+    {
+      "storeSku": "SPF-2X6-10",
+      "description": "SPF untreated",
+      "species": "spf",
+      "grade": "construction",
+      "form": "board",
+      "nominalT": 2,
+      "nominalW": 6,
+      "actualT": 1.5,
+      "actualW": 5.5,
+      "stockL_in": 120,
+      "sellingPriceUsd": 8.06,
+      "onHand": 12,
+      "offered": true,
+      "cellFamily": [
+        "D-001"
+      ],
+      "supportedOps": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "SPOT_ON_LOCATION",
+        "MILL_LONGITUDINAL_PROFILE",
+        "MILL_END_PROFILE"
+      ],
+      "edition": "base"
+    },
+    {
+      "storeSku": "SPF-2X6-12",
+      "description": "SPF untreated",
+      "species": "spf",
+      "grade": "construction",
+      "form": "board",
+      "nominalT": 2,
+      "nominalW": 6,
+      "actualT": 1.5,
+      "actualW": 5.5,
+      "stockL_in": 144,
+      "sellingPriceUsd": 9.68,
+      "onHand": 6,
+      "offered": true,
+      "cellFamily": [
+        "D-001"
+      ],
+      "supportedOps": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "SPOT_ON_LOCATION",
+        "MILL_LONGITUDINAL_PROFILE",
+        "MILL_END_PROFILE"
+      ],
+      "edition": "base"
+    },
+    {
+      "storeSku": "SPF-2X6-16",
+      "description": "SPF untreated",
+      "species": "spf",
+      "grade": "construction",
+      "form": "board",
+      "nominalT": 2,
+      "nominalW": 6,
+      "actualT": 1.5,
+      "actualW": 5.5,
+      "stockL_in": 192,
+      "sellingPriceUsd": 12.9,
+      "onHand": 6,
+      "offered": true,
+      "cellFamily": [
+        "D-001"
+      ],
+      "supportedOps": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "SPOT_ON_LOCATION",
+        "MILL_LONGITUDINAL_PROFILE",
+        "MILL_END_PROFILE"
+      ],
+      "edition": "base"
+    },
+    {
+      "storeSku": "SPF-2X6-8",
+      "description": "SPF untreated",
+      "species": "spf",
+      "grade": "construction",
+      "form": "board",
+      "nominalT": 2,
+      "nominalW": 6,
+      "actualT": 1.5,
+      "actualW": 5.5,
+      "stockL_in": 96,
+      "sellingPriceUsd": 6.45,
+      "onHand": 12,
+      "offered": true,
+      "cellFamily": [
+        "D-001"
+      ],
+      "supportedOps": [
+        "CROSSCUT",
+        "MITER_LIMITED",
+        "SPOT_ON_LOCATION",
+        "MILL_LONGITUDINAL_PROFILE",
+        "MILL_END_PROFILE"
+      ],
+      "edition": "base"
+    }
+  ]
+}
