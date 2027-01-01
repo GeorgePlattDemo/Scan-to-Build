@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { stockEnvelope } from "./cycle.js";
 import type { Job, PackageSpec, PartSpec, StockRow } from "./job.js";
 import type { Model } from "./model.js";
@@ -9,6 +10,8 @@ export interface Assignment {
   packageId: string;
   stock: StockRow;
   parts: PartSpec[];
+  /** Set only when this assignment was consumed from a Store plan. */
+  storeSeconds?: number;
 }
 
 function opsFor(group: PackageSpec, stock: StockRow): string[] {
@@ -81,6 +84,7 @@ function packOnRow(model: Model, group: PackageSpec, row: StockRow): Assignment[
   return assignments;
 }
 
+/** Experimental allocation. Not a Store answer. Baseline specimens must not call this. */
 export function planJob(model: Model, job: Job, catalog: StockRow[]): Assignment[] {
   const rows = job.conflictParent
     ? [{
@@ -107,6 +111,80 @@ export function planJob(model: Model, job: Job, catalog: StockRow[]): Assignment
       need(planned?.lengthIn === part.lengthIn, "FEATURE_MOVED_TO_FIT", part.partId);
     }
     assignments.push(...chosen);
+  }
+  return assignments;
+}
+
+export interface StorePlan {
+  authority: "STORE_VERIFIED_PLAN";
+  physicalRelease: false;
+  evidenceClass: string;
+  measured: false;
+  storeRevision: string;
+  requestId: string;
+  catalog: string;
+  storeStatus: string;
+  storeQUsd: number;
+  storeMachineSec: number;
+  disagreements: string[];
+  parents: Array<{
+    packageId: string;
+    storeSku: string;
+    partIds: string[];
+    storeSeconds: number;
+    remainingLengthIn: number;
+    stock: StockRow;
+  }>;
+}
+
+export function loadStorePlan(path: string): StorePlan {
+  const plan = JSON.parse(readFileSync(path, "utf8")) as StorePlan;
+  need(plan.authority === "STORE_VERIFIED_PLAN", "STORE_PLAN_AUTHORITY", path);
+  need(plan.physicalRelease === false, "PHYSICAL_RELEASE_FORBIDDEN", path);
+  need(plan.measured === false, "STORE_PLAN_IS_NOT_A_MEASUREMENT", path);
+  need(Array.isArray(plan.parents) && plan.parents.length > 0, "STORE_PLAN_EMPTY", path);
+  return plan;
+}
+
+function sameCut(a: PackageSpec, b: PackageSpec): boolean {
+  return a.endCut.angleDeg === b.endCut.angleDeg
+    && a.endCut.endRelation === b.endCut.endRelation
+    && a.endCut.lengthDatum === b.endCut.lengthDatum
+    && a.endCut.plane === b.endCut.plane
+    && a.finishedWidthIn === b.finishedWidthIn
+    && JSON.stringify(a.edgePreparation ?? null) === JSON.stringify(b.edgePreparation ?? null);
+}
+
+/** Replay Store's parent assignment. Does not select stock and does not move a feature. */
+export function consumeStorePlan(job: Job, plan: StorePlan): Assignment[] {
+  const assignments: Assignment[] = [];
+  for (const parent of plan.parents) {
+    const parts: PartSpec[] = [];
+    let group: PackageSpec | undefined;
+    for (const partId of parent.partIds) {
+      let found: { pkg: PackageSpec; part: PartSpec } | undefined;
+      for (const pkg of job.packages) {
+        const part = pkg.parts.find((item) => item.partId === partId);
+        if (part) found = { pkg, part };
+      }
+      if (!found) throw new Refusal("PLAN_PART_NOT_IN_JOB", partId);
+      if (!group) group = found.pkg;
+      else if (!sameCut(group, found.pkg)) throw new Refusal("PLAN_MIXES_INCOMPATIBLE_REQUIREMENTS", partId);
+      parts.push(found.part);
+    }
+    if (!group) throw new Refusal("PLAN_PARENT_EMPTY", parent.storeSku);
+    assignments.push({
+      packageId: group.packageId,
+      stock: parent.stock,
+      parts,
+      storeSeconds: parent.storeSeconds,
+    });
+  }
+  for (const pkg of job.packages) {
+    for (const part of pkg.parts) {
+      const count = assignments.reduce((sum, row) => sum + row.parts.filter((item) => item.partId === part.partId).length, 0);
+      need(count === 1, "PLAN_PART_COVERAGE", part.partId);
+    }
   }
   return assignments;
 }

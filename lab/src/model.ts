@@ -231,3 +231,41 @@ export function spotPlungeFeedInPerSec(model: Model): number {
 export function pointHeightIn(model: Model): number {
   return (model.spotDiameterIn / 2) / Math.tan((model.spotPointAngleDeg * Math.PI) / 360);
 }
+
+export interface CandidateConfiguration {
+  authority: "CANDIDATE_ASSUMPTION";
+  id: string;
+  adopted: false;
+  physicalRelease: false;
+  provenance: string;
+  toolXIn?: number;
+  saw1XIn?: number;
+}
+
+/** A candidate layout is not adopted. SAW-1 may receive an assumed X and still stay unschedulable. */
+export function applyCandidate(model: Model, candidate: CandidateConfiguration | null): Model {
+  if (!candidate) return model;
+  need(candidate.authority === "CANDIDATE_ASSUMPTION", "CANDIDATE_AUTHORITY", candidate.id ?? "candidate");
+  need(candidate.adopted === false, "CANDIDATE_NOT_ADOPTED", candidate.id);
+  need(candidate.physicalRelease === false, "PHYSICAL_RELEASE_FORBIDDEN", candidate.id);
+  const next = structuredClone(model);
+  if (candidate.toolXIn != null) {
+    need(Number.isFinite(candidate.toolXIn), "CANDIDATE_TOOL_X", candidate.id);
+    next.toolXIn = candidate.toolXIn;
+    const tool = next.stations.find((station) => station.id === "TOOL-36");
+    if (tool) {
+      tool.xIn = candidate.toolXIn;
+      tool.status = "CANDIDATE_ASSUMPTION";
+    }
+  }
+  if (candidate.saw1XIn != null) {
+    need(Number.isFinite(candidate.saw1XIn), "CANDIDATE_SAW_X", candidate.id);
+    const saw = next.stations.find((station) => station.id === "SAW-1");
+    if (saw) {
+      saw.xIn = candidate.saw1XIn;
+      saw.status = "CANDIDATE_ASSUMPTION";
+      saw.assignable = false;
+    }
+  }
+  return next;
+}

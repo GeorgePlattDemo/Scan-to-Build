@@ -2,9 +2,10 @@ import { boardCycle, type CycleEvent, type CycleResult, type MachinePose } from 
 import type { Job, PartSpec, StockRow } from "./job.js";
 import type { Model } from "./model.js";
 import { profileSeconds } from "./motion.js";
-import { planJob, type Assignment } from "./plan.js";
+import { planJob, consumeStorePlan, type Assignment, type StorePlan } from "./plan.js";
 import { Refusal } from "./refusal.js";
 import { rngFromSeed, type Rng } from "./rng.js";
+import { applyCandidate, type CandidateConfiguration } from "./model.js";
 
 export type FaultKind = "slip" | "lost-contact" | "saw-stall" | "missing-board" | "operator-stop";
 
@@ -30,9 +31,17 @@ export interface ProducedPart {
   nominalWidthIn: number;
   actualWidthIn: number;
   widthErrorIn: number;
-  featureErrorsIn: Array<{ featureId: string; alongIn: number; acrossIn: number }>;
+  featureErrorsIn: Array<{ featureId: string; operationId: string; alongIn: number; acrossIn: number }>;
   conforming: boolean;
   rejectCause: string | null;
+}
+
+export interface FeatureRecord {
+  featureId: string;
+  partId: string;
+  operationId: string;
+  alongIn: number;
+  acrossIn: number;
 }
 
 export interface StopRecord {
@@ -43,6 +52,7 @@ export interface StopRecord {
   pose: { C: number; Y: number; A: number; S: number; Z: number | null; RZ: number | null };
   rollerContacts: boolean[] | null;
   recovery: "REJECTED_REFERENCE_TRAVEL_UNREGISTERED" | "RE_REFERENCED_AT_SAW" | "NOT_REQUIRED";
+  evidenceClass: "registered-screen" | "candidate-assumption" | "injected-fault" | "not-a-fault";
 }
 
 export interface BoardResult {
@@ -58,11 +68,14 @@ export interface BoardResult {
   parts: ProducedPart[];
   stop: StopRecord | null;
   datumCInvalidProductions: number;
+  geometricOneRollerOverlays: number;
   oneRollerScreens: number;
+  restraintEstablished: false;
   gaps: string[];
   events: CycleEvent[];
   status: "COMPLETED" | "STOPPED" | "MISSING_BOARD";
   endPose: MachinePose;
+  featureRecords: FeatureRecord[];
   stockWidthIn: number;
   stockThicknessIn: number;
 }
@@ -85,6 +98,12 @@ export interface RunResult {
   variationOn: boolean;
   variationAuthority: string | null;
   fault: FaultKind | null;
+  allocationAuthority: "STORE_VERIFIED_PLAN" | "EXPERIMENTAL_ALLOCATION" | "EXPERIMENTAL_CONFLICT_PARENT" | "UNRESOLVED_NO_PLAN";
+  evidenceClass: "simulated";
+  inputClass: "REGISTERED_MODEL" | "CANDIDATE_ASSUMPTION" | "UNRESOLVED";
+  yieldMeaning: string;
+  configuration: { id: string; authority: string; adopted: false };
+  storeComparison: { storeMachineSec: number; derivedSec: number; deltaSec: number; evidenceClass: "calculated-reproduction-of-store-ledger" } | null;
   nominalJobSeconds: number;
   occupiedSeconds: number;
   boards: BoardResult[];
@@ -97,7 +116,9 @@ export interface RunResult {
   scrapIn: number;
   remnantIn: number;
   partsPerShift: number;
+  geometricOneRollerOverlays: number;
   oneRollerScreens: number;
+  restraintEstablished: false;
   conflicts: string[];
   unknowns: string[];
   kerfIn: number;
@@ -173,13 +194,17 @@ function emptyStop(
       pose: { C: 0, Y: 0, A: 0, S: 0, Z: null, RZ: null },
       rollerContacts: null,
       recovery: "NOT_REQUIRED",
+      evidenceClass: "not-a-fault",
     },
     datumCInvalidProductions: 0,
+    geometricOneRollerOverlays: 0,
     oneRollerScreens: 0,
+    restraintEstablished: false,
     gaps: [reason],
     events: [],
     status: "STOPPED",
     endPose: { C: 0, Y: 0, A: 0, S: 0, Z: null, RZ: null },
+    featureRecords: [],
     stockWidthIn: assignment.stock.actualW,
     stockThicknessIn: assignment.stock.actualT,
   };
@@ -218,8 +243,17 @@ function interpret(
   let invalidProductions = 0;
   let oneRoller = 0;
   const envelopeOf = new Map(cycle.envelopes.map((e, i) => [assignment.parts[i]?.partId, e]));
+  const featureLog: FeatureRecord[] = [];
+  const partIdForFeature = (featureId: string): string | null => {
+    for (const part of assignment.parts) {
+      if (part.spots.some((spot) => spot.featureId === featureId) || part.edgeProfiles.some((edge) => edge.featureId === featureId)) {
+        return part.partId;
+      }
+    }
+    return null;
+  };
 
-  const halt = (event: CycleEvent, reason: string, recovery: StopRecord["recovery"]): void => {
+  const halt = (event: CycleEvent, reason: string, recovery: StopRecord["recovery"], evidenceClass: StopRecord["evidenceClass"]): void => {
     const retracts = retract(model, track);
     for (const extra of retracts) events.push(extra);
     stop = {
@@ -230,6 +264,7 @@ function interpret(
       pose: { ...track.pose },
       rollerContacts: track.contacts,
       recovery,
+      evidenceClass,
     };
     stopReason = reason;
     track.datum = false;
@@ -298,7 +333,7 @@ function interpret(
 
     if (copy.establishesDatum) {
       if (Math.abs(disagreement(track)) > model.disagreementThresholdIn) {
-        halt(copy, "LOST_REFERENCE", "REJECTED_REFERENCE_TRAVEL_UNREGISTERED");
+        halt(copy, "LOST_REFERENCE", "REJECTED_REFERENCE_TRAVEL_UNREGISTERED", "registered-screen");
         break;
       }
       track.datum = true;
@@ -309,51 +344,79 @@ function interpret(
     }
 
     if (Math.abs(disagreement(track)) > model.disagreementThresholdIn + EPS) {
-      halt(copy, "LOST_REFERENCE", "REJECTED_REFERENCE_TRAVEL_UNREGISTERED");
+      halt(copy, "LOST_REFERENCE", "REJECTED_REFERENCE_TRAVEL_UNREGISTERED", "registered-screen");
       break;
     }
 
     if (copy.rollerContacts && sensitivity && !copy.rollerContacts.every(Boolean) && bow >= sensitivity.contactLossBowIn) {
-      halt(copy, "LOST_CONTACT", "REJECTED_REFERENCE_TRAVEL_UNREGISTERED");
+      halt(copy, "CANDIDATE_LOST_TRACTION", "REJECTED_REFERENCE_TRAVEL_UNREGISTERED", "candidate-assumption");
       break;
     }
     if (faultArmed === "lost-contact" && copy.kind === "CONTROL_SCREEN") {
       faultArmed = null;
-      halt(copy, "LOST_CONTACT_INJECTED", "REJECTED_REFERENCE_TRAVEL_UNREGISTERED");
+      halt(copy, "LOST_CONTACT_INJECTED", "REJECTED_REFERENCE_TRAVEL_UNREGISTERED", "injected-fault");
       break;
     }
     if (faultArmed === "saw-stall" && copy.separatesPartId) {
       faultArmed = null;
       events.pop();
-      halt(copy, "SAW_STALL", "NOT_REQUIRED");
+      halt(copy, "SAW_STALL", "NOT_REQUIRED", "injected-fault");
       break;
     }
     if (faultArmed === "operator-stop" && copy.axis === "Z" && copy.from !== undefined && copy.target !== undefined && copy.target < copy.from) {
       faultArmed = null;
-      halt(copy, "OPERATOR_STOP", "NOT_REQUIRED");
+      halt(copy, "OPERATOR_STOP", "NOT_REQUIRED", "injected-fault");
       break;
+    }
+
+    if (copy.answersFeatureId) {
+      if (!track.datum) {
+        invalidProductions += 1;
+        halt(copy, "FEATURE_WHILE_DATUM_C_INVALID", "NOT_REQUIRED", "registered-screen");
+        break;
+      }
+      if (!featureLog.some((record) => record.featureId === copy.answersFeatureId)) {
+        const partId = partIdForFeature(copy.answersFeatureId);
+        if (!partId) {
+          halt(copy, "FEATURE_NOT_ON_ASSIGNED_PART", "NOT_REQUIRED", "registered-screen");
+          break;
+        }
+        featureLog.push({
+          featureId: copy.answersFeatureId,
+          partId,
+          operationId: copy.operationId,
+          alongIn: track.boardC - track.programC,
+          acrossIn: crook,
+        });
+      }
     }
 
     if (copy.separatesPartId) {
       if (!track.datum) {
         invalidProductions += 1;
-        halt(copy, "CUT_WHILE_DATUM_C_INVALID", "NOT_REQUIRED");
+        halt(copy, "CUT_WHILE_DATUM_C_INVALID", "NOT_REQUIRED", "registered-screen");
         break;
       }
       const env = envelopeOf.get(copy.separatesPartId);
       const nominalLength = env?.finishedLengthIn ?? 0;
       const envelope = env?.stockEnvelopeLengthIn ?? nominalLength;
       const lengthError = track.boardC - track.programC;
-      const featureErrors = (assignment.parts.find((p) => p.partId === copy.separatesPartId)?.spots ?? []).map((f) => ({
-        featureId: f.featureId,
-        alongIn: lengthError,
-        acrossIn: crook,
+      const spec = assignment.parts.find((part) => part.partId === copy.separatesPartId);
+      const expectedFeatures = (spec?.spots.length ?? 0) + (spec?.edgeProfiles.length ?? 0);
+      const recorded = featureLog.filter((record) => record.partId === copy.separatesPartId);
+      const featureErrors = recorded.map((record) => ({
+        featureId: record.featureId,
+        operationId: record.operationId,
+        alongIn: record.alongIn,
+        acrossIn: record.acrossIn,
       }));
       const stockError = drawnWidth - assignment.stock.actualW;
       const nominalWidth = env?.actualCutWidthIn ?? assignment.stock.actualW;
-      const conforming = Math.abs(lengthError) <= model.machineLinearTargetIn + EPS
+      const featuresComplete = recorded.length === expectedFeatures;
+      const conforming = featuresComplete
+        && Math.abs(lengthError) <= model.machineLinearTargetIn + EPS
         && Math.abs(stockError) <= model.machineLinearTargetIn + EPS
-        && featureErrors.every((f) => Math.abs(f.alongIn) <= model.machineLinearTargetIn + EPS && Math.abs(f.acrossIn) <= model.machineLinearTargetIn + EPS);
+        && featureErrors.every((feature) => Math.abs(feature.alongIn) <= model.machineLinearTargetIn + EPS && Math.abs(feature.acrossIn) <= model.machineLinearTargetIn + EPS);
       produced.push({
         partId: copy.separatesPartId,
         nominalLengthIn: nominalLength,
@@ -364,7 +427,7 @@ function interpret(
         widthErrorIn: stockError,
         featureErrorsIn: featureErrors,
         conforming,
-        rejectCause: conforming ? null : "OUT_OF_TOLERANCE",
+        rejectCause: !featuresComplete ? "FEATURE_NOT_RECORDED_AT_OPERATION" : (conforming ? null : "OUT_OF_TOLERANCE"),
       });
       partEnvelope += envelope;
       remnant -= envelope + model.kerfIn;
@@ -375,21 +438,15 @@ function interpret(
       kerfCuts = 1;
       remnant = assignment.stock.stockL_in - model.kerfIn;
     }
-
-    if ((copy.answersFeatureId || copy.kind === "FEATURE_ANSWERED") && !track.datum) {
-      invalidProductions += 1;
-      halt(copy, "FEATURE_WHILE_DATUM_C_INVALID", "NOT_REQUIRED");
-      break;
-    }
   }
 
   if (faultArmed === "operator-stop" && !stop) {
     const last = events[events.length - 1];
-    if (last) halt(last, "OPERATOR_STOP", "NOT_REQUIRED");
+    if (last) halt(last, "OPERATOR_STOP", "NOT_REQUIRED", "injected-fault");
   }
   if (faultArmed === "lost-contact" && !stop) {
     const last = events[events.length - 1];
-    if (last) halt(last, "LOST_CONTACT_CONDITION_ABSENT", "NOT_REQUIRED");
+    if (last) halt(last, "LOST_CONTACT_CONDITION_ABSENT", "NOT_REQUIRED", "injected-fault");
   }
 
   const unproduced = assignment.parts.filter((p) => !produced.some((q) => q.partId === p.partId));
@@ -421,11 +478,14 @@ function interpret(
     parts: produced,
     stop,
     datumCInvalidProductions: invalidProductions,
+    geometricOneRollerOverlays: oneRoller,
     oneRollerScreens: oneRoller,
+    restraintEstablished: false,
     gaps: [...new Set(cycle.physicalGaps.map((g) => g.code))],
     events,
     status: stop ? "STOPPED" : "COMPLETED",
     endPose: { ...track.pose },
+    featureRecords: featureLog,
     stockWidthIn: assignment.stock.actualW,
     stockThicknessIn: assignment.stock.actualT,
   };
@@ -506,9 +566,11 @@ function resourcesOf(model: Model, boards: BoardResult[]): ResourceReport[] {
     idleSec: 0,
     blockedSec: 0,
     starvedSec: makespan,
-    note: s.xIn == null
-      ? "Position is unresolved. No operation is assigned. Starved for the whole makespan."
-      : "Historical or non-cutting station. Not an occupancy resource.",
+    note: s.status === "CANDIDATE_ASSUMPTION"
+      ? "Candidate coordinate only. No second process is registered, so this station is not scheduled. adopted is false."
+      : s.xIn == null
+        ? "Position is unresolved. No operation is assigned. Starved for the whole makespan."
+        : "Historical or non-cutting station. Not an occupancy resource. Geometric position is not restraint.",
   }));
   return [...active, ...idleStations];
 }
@@ -521,31 +583,58 @@ export interface RunRequest {
   seed: number;
   sensitivity: Sensitivity | null;
   fault: FaultKind | null;
+  storePlan: StorePlan | null;
+  candidate: CandidateConfiguration | null;
 }
 
 export function simulate(request: RunRequest): RunResult {
-  if (request.fault === "missing-board") {
-    return missing(request);
-  }
-  const assignments = planJob(request.model, request.job, request.catalog);
+  if (request.job.manufacturingDefinition === "UNRESOLVED") return unresolved(request);
+  const bound: RunRequest = { ...request, model: applyCandidate(request.model, request.candidate) };
+  if (bound.fault === "missing-board") return missing(bound);
+  const resolved = resolveAssignments(bound);
   let carried: MachinePose | undefined;
   let nominalJobSeconds = 0;
-  for (const assignment of assignments) {
-    const cycle = boardCycle(request.model, assignment.stock, packageOf(request.job, assignment), assignment.parts, { pose: carried });
-    nominalJobSeconds += cycle.events.reduce((sum, event) => sum + event.seconds, 0);
+  const parentDerived: number[] = [];
+  for (const assignment of resolved.assignments) {
+    const cycle = boardCycle(bound.model, assignment.stock, packageOf(bound.job, assignment), assignment.parts, { pose: carried });
+    const seconds = cycle.events.reduce((sum, event) => sum + event.seconds, 0);
+    parentDerived.push(seconds);
+    nominalJobSeconds += seconds;
     carried = cycle.pose;
   }
-  const rng = rngFromSeed(request.seed);
+  const rng = rngFromSeed(bound.seed);
   const boards: BoardResult[] = [];
   let pose: MachinePose | undefined;
-  for (let i = 0; i < request.boards; i += 1) {
-    for (const assignment of assignments) {
-      const board = runOne(request, assignment, rng, i, pose);
+  for (let i = 0; i < bound.boards; i += 1) {
+    for (const assignment of resolved.assignments) {
+      const board = runOne(bound, assignment, rng, i, pose);
       boards.push(board);
       pose = board.endPose;
     }
   }
-  return summarize(request, boards, nominalJobSeconds, assignments);
+  return summarize(bound, boards, nominalJobSeconds, resolved, parentDerived);
+}
+
+function resolveAssignments(request: RunRequest): { assignments: Assignment[]; authority: RunResult["allocationAuthority"]; plan: StorePlan | null } {
+  const known = new Set(["CROSSCUT", "MITER_LIMITED", "SPOT_ON_LOCATION", "MILL_LONGITUDINAL_PROFILE"]);
+  for (const group of request.job.packages) {
+    for (const op of group.requiredOps) {
+      if (!known.has(op)) throw new Refusal("UNREGISTERED_OPERATION:" + op, group.packageId);
+    }
+  }
+  if (request.job.storePlan) {
+    if (!request.storePlan) throw new Refusal("STORE_PLAN_REQUIRED", request.job.id);
+    return {
+      assignments: consumeStorePlan(request.job, request.storePlan),
+      authority: "STORE_VERIFIED_PLAN",
+      plan: request.storePlan,
+    };
+  }
+  return {
+    assignments: planJob(request.model, request.job, request.catalog),
+    authority: request.job.conflictParent ? "EXPERIMENTAL_CONFLICT_PARENT" : "EXPERIMENTAL_ALLOCATION",
+    plan: null,
+  };
 }
 
 function packageOf(job: Job, assignment: Assignment): Job["packages"][number] {
@@ -578,13 +667,14 @@ function runOne(
 }
 
 function missing(request: RunRequest): RunResult {
-  const assignments = planJob(request.model, request.job, request.catalog);
-  const nominalCycles = assignments.map((a) => boardCycle(request.model, a.stock, packageOf(request.job, a), a.parts));
-  const nominalJobSeconds = nominalCycles.reduce((s, c) => s + c.events.reduce((n, e) => n + e.seconds, 0), 0);
+  const resolved = resolveAssignments(request);
+  const nominalCycles = resolved.assignments.map((assignment) => boardCycle(request.model, assignment.stock, packageOf(request.job, assignment), assignment.parts));
+  const nominalJobSeconds = nominalCycles.reduce((sum, cycle) => sum + cycle.events.reduce((n, event) => n + event.seconds, 0), 0);
+  const parentDerived = nominalCycles.map((cycle) => cycle.events.reduce((n, event) => n + event.seconds, 0));
   const boards: BoardResult[] = [];
   for (let i = 0; i < request.boards; i += 1) {
-    for (let p = 0; p < assignments.length; p += 1) {
-      const assignment = assignments[p] as Assignment;
+    for (let p = 0; p < resolved.assignments.length; p += 1) {
+      const assignment = resolved.assignments[p] as Assignment;
       const nominal = nominalCycles[p] as CycleResult;
       boards.push({
         boardIndex: i,
@@ -616,22 +706,44 @@ function missing(request: RunRequest): RunResult {
           pose: { C: 0, Y: 0, A: 0, S: 0, Z: null, RZ: null },
           rollerContacts: null,
           recovery: "NOT_REQUIRED",
+          evidenceClass: "not-a-fault",
         },
         datumCInvalidProductions: 0,
+        geometricOneRollerOverlays: 0,
         oneRollerScreens: 0,
+        restraintEstablished: false,
         gaps: ["MISSING_BOARD"],
         events: [],
         status: "MISSING_BOARD",
         endPose: { C: 0, Y: 0, A: 0, S: 0, Z: null, RZ: null },
+        featureRecords: [],
         stockWidthIn: assignment.stock.actualW,
         stockThicknessIn: assignment.stock.actualT,
       });
     }
   }
-  return summarize(request, boards, nominalJobSeconds, assignments);
+  return summarize(request, boards, nominalJobSeconds, resolved, parentDerived);
 }
 
-function summarize(request: RunRequest, boards: BoardResult[], nominalJobSeconds: number, assignments: Assignment[]): RunResult {
+function unresolved(request: RunRequest): RunResult {
+  const empty = summarize(request, [], 0, { assignments: [], authority: "UNRESOLVED_NO_PLAN", plan: null }, []);
+  empty.inputClass = "UNRESOLVED";
+  empty.yieldMeaning = "NO_MANUFACTURING_DEFINITION";
+  empty.unknowns = [
+    ...(request.job.observations ?? []),
+    "No separate Store manufacturing plan was consumed for this specimen. Part lengths were not invented.",
+    ...empty.unknowns,
+  ];
+  return empty;
+}
+
+function summarize(
+  request: RunRequest,
+  boards: BoardResult[],
+  nominalJobSeconds: number,
+  resolved: { assignments: Assignment[]; authority: RunResult["allocationAuthority"]; plan: StorePlan | null },
+  parentDerived: number[],
+): RunResult {
   const attempted = boards.reduce((s, b) => s + b.parts.length, 0);
   const conforming = boards.reduce((s, b) => s + b.parts.filter((p) => p.conforming).length, 0);
   const causes: Record<string, number> = {};
@@ -644,32 +756,56 @@ function summarize(request: RunRequest, boards: BoardResult[], nominalJobSeconds
     }
   }
   const occupied = boards.reduce((s, b) => s + b.seconds, 0);
-  const parentsPerJob = assignments.length;
-  void parentsPerJob;
-  const conflicts: string[] = [];
+  const conflicts: string[] = [...(resolved.plan?.disagreements ?? [])];
+  if (resolved.authority !== "STORE_VERIFIED_PLAN") {
+    conflicts.push("This run used the laboratory allocator. It is not a Store answer and it does not select stock for the baseline specimens.");
+  }
   if (request.job.conflictParent) {
     conflicts.push("Parent " + request.job.conflictParent.storeSku + " is a Store Zero specimen. It is not in the Store One catalog. " + request.job.conflictParent.source);
   }
-  conflicts.push("Store One C3-FOLLOW-ONE-JOB.md states an 18 in cycle of 86.7691 s. The current store-one core.mjs evaluation does not. This twin follows the executable model.");
-  conflicts.push("SUPERVISED-LABORATORY-CELL-TRIAL proposes two saws and up to three routers. store-one core.mjs registers one saw at X=0 and one tool station at X=36. Unregistered positions stay unassigned.");
+  conflicts.push("Store One C3-FOLLOW-ONE-JOB.md states an 18 in cycle of 86.7691 s. The current store-one core.mjs evaluation does not. The executable model wins.");
+  conflicts.push("SUPERVISED-LABORATORY-CELL-TRIAL proposes two saws and up to three routers. store-one core.mjs registers one saw at X=0 and one tool station at X=36. A candidate coordinate does not adopt a second process.");
   const unknowns = [
     "Cleanup allowance beyond the reference kerf is null.",
-    "Retained-face versus kerf transform is unregistered.",
-    "Jerk limits are unregistered. Motion is trapezoidal.",
-    "Bow, crook, width and slip magnitudes are unregistered. They run only from an explicit sensitivity file.",
+    "Retained-face versus kerf transform is unregistered. A coordinate reset is not that transform.",
+    "Jerk limits are unregistered. Motion is trapezoidal unless a finite jerk is passed as a candidate.",
+    "Bow, crook, width and slip magnitudes are unregistered candidate assumptions. A sensitivity fraction is not production yield.",
+    "Geometric overlap of a roller with the board span is not contact, traction, or restraint. Restraint evidence is unresolved.",
     "Automatic travel back to the saw after a lost Datum C is unregistered, so the twin rejects instead of inventing that move.",
     "Saw stroke is the virtual width/cos(theta) benchmark, not a measured slide.",
     "Wheel X=30 is a historical nominal station, not an adopted timing input.",
+    "Agreement with a Store ledger is mathematical reproduction of a model, not a measured cycle and not physical validation.",
   ];
+  const variation = request.sensitivity != null;
+  const candidate = request.candidate;
+  const storeComparison = resolved.plan
+    ? {
+      storeMachineSec: resolved.plan.storeMachineSec,
+      derivedSec: nominalJobSeconds,
+      deltaSec: nominalJobSeconds - resolved.plan.storeMachineSec,
+      evidenceClass: "calculated-reproduction-of-store-ledger" as const,
+    }
+    : null;
+  void parentDerived;
   return {
     physicalRelease: false,
     label: "modeled, not measured",
     jobId: request.job.id,
     seed: request.seed,
     boardsRequested: request.boards,
-    variationOn: request.sensitivity != null,
+    variationOn: variation,
     variationAuthority: request.sensitivity?.authority ?? null,
     fault: request.fault,
+    allocationAuthority: resolved.authority,
+    evidenceClass: "simulated",
+    inputClass: candidate ? "CANDIDATE_ASSUMPTION" : (resolved.authority === "UNRESOLVED_NO_PLAN" ? "UNRESOLVED" : "REGISTERED_MODEL"),
+    yieldMeaning: variation
+      ? "SIMULATED_SENSITIVITY_FRACTION_NOT_PRODUCTION_YIELD"
+      : "SIMULATED_COMPLETION_NOT_INSPECTED_YIELD",
+    configuration: candidate
+      ? { id: candidate.id, authority: "CANDIDATE_ASSUMPTION", adopted: false }
+      : { id: "REGISTERED_D001_BASELINE", authority: "STORE_ONE_CREATE_MODEL", adopted: false },
+    storeComparison,
     nominalJobSeconds,
     occupiedSeconds: occupied,
     boards,
@@ -682,7 +818,9 @@ function summarize(request: RunRequest, boards: BoardResult[], nominalJobSeconds
     scrapIn: boards.reduce((s, b) => s + b.scrapIn, 0),
     remnantIn: boards.reduce((s, b) => s + b.remnantIn, 0),
     partsPerShift: occupied > 0 ? (conforming / occupied) * request.model.shiftSeconds : 0,
+    geometricOneRollerOverlays: boards.reduce((s, b) => s + b.geometricOneRollerOverlays, 0),
     oneRollerScreens: boards.reduce((s, b) => s + b.oneRollerScreens, 0),
+    restraintEstablished: false,
     conflicts,
     unknowns,
     kerfIn: request.model.kerfIn,

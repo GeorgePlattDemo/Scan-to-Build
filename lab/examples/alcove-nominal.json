@@ -7,36 +7,60 @@
   "variationOn": false,
   "variationAuthority": null,
   "fault": null,
-  "nominalJobSeconds": 1310.909097222222,
-  "occupiedSeconds": 1310.909097222222,
+  "allocationAuthority": "STORE_VERIFIED_PLAN",
+  "evidenceClass": "simulated",
+  "inputClass": "REGISTERED_MODEL",
+  "yieldMeaning": "SIMULATED_COMPLETION_NOT_INSPECTED_YIELD",
+  "configuration": {
+    "id": "REGISTERED_D001_BASELINE",
+    "authority": "STORE_ONE_CREATE_MODEL",
+    "adopted": false
+  },
+  "storeComparison": {
+    "storeMachineSec": 1115.5446527777765,
+    "derivedSec": 1115.5446527777779,
+    "deltaSec": 1.3642420526593924e-12,
+    "evidenceClass": "calculated-reproduction-of-store-ledger"
+  },
+  "nominalJobSeconds": 1115.5446527777779,
+  "occupiedSeconds": 1115.5446527777779,
   "boards": [
     {
       "boardIndex": 0,
-      "storeSku": "S1-STUDY-PINE-1X8-120",
-      "parentIn": 120,
-      "partEnvelopeIn": 72,
+      "storeSku": "STB-ZERO-PINE-1X8-72-001",
+      "parentIn": 72,
+      "partEnvelopeIn": 44,
       "kerfIn": 0.25,
-      "remnantIn": 47.75,
+      "remnantIn": 27.75,
       "scrapIn": 0,
-      "seconds": 78.41444444444444,
-      "nominalSeconds": 78.41444444444444,
+      "seconds": 179.38284722222224,
+      "nominalSeconds": 179.38284722222224,
       "parts": [
         {
-          "partId": "ALCOVE-UPRIGHT-01",
-          "nominalLengthIn": 72,
-          "actualLengthIn": 72,
+          "partId": "ALCOVE-SHELF-01-STRIP-02",
+          "nominalLengthIn": 44,
+          "actualLengthIn": 44,
           "lengthErrorIn": 0,
-          "nominalWidthIn": 7.25,
-          "actualWidthIn": 7.25,
+          "nominalWidthIn": 6.75,
+          "actualWidthIn": 6.75,
           "widthErrorIn": 0,
-          "featureErrorsIn": [],
+          "featureErrorsIn": [
+            {
+              "featureId": "ALCOVE-SHELF-01-STRIP-02-EDGE",
+              "operationId": "op-0020",
+              "alongIn": 0,
+              "acrossIn": 0
+            }
+          ],
           "conforming": true,
           "rejectCause": null
         }
       ],
       "stop": null,
       "datumCInvalidProductions": 0,
-      "oneRollerScreens": 1,
+      "geometricOneRollerOverlays": 3,
+      "oneRollerScreens": 3,
+      "restraintEstablished": false,
       "gaps": [
         "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
@@ -47,7 +71,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "S1-STUDY-PINE-1X8-120",
+          "subject": "STB-ZERO-PINE-1X8-72-001",
           "category": "LOAD",
           "operationId": "op-0001",
           "resource": "FEED"
@@ -55,7 +79,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "S1-STUDY-PINE-1X8-120",
+          "subject": "STB-ZERO-PINE-1X8-72-001",
           "category": "INDEX",
           "operationId": "op-0002",
           "resource": "FEED"
@@ -137,6 +161,1632 @@
         },
         {
           "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 2.0625,
+          "category": "MILL",
+          "axis": "Y",
+          "from": 0,
+          "target": 7.25,
+          "velocity": 4,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0010",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "ROUTER_READY_ALLOWANCE",
+          "seconds": 0.5,
+          "subject": "FAR_EDGE",
+          "category": "MILL",
+          "operationId": "op-0011",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 4.75,
+          "category": "MILL",
+          "axis": "C",
+          "from": 0,
+          "target": 36,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0012",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "FAR_EDGE",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": 36,
+          "remainingLengthIn": 71.875,
+          "rollerContacts": [
+            false,
+            true
+          ],
+          "operationId": "op-0013",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 0.25,
+          "category": "MILL",
+          "axis": "RZ",
+          "from": 1,
+          "target": 0.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0014",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 1.9,
+          "category": "MILL",
+          "axis": "RZ",
+          "from": 0.75,
+          "target": 0,
+          "velocity": 0.4,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0015",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "ROUTER_CUT",
+          "seconds": 89.86875,
+          "subject": "FAR_EDGE",
+          "category": "MILL",
+          "axis": "C",
+          "from": 36,
+          "target": -35.875,
+          "velocity": 0.8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0016",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "FAR_EDGE",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -35.875,
+          "remainingLengthIn": 71.875,
+          "rollerContacts": [
+            true,
+            false
+          ],
+          "operationId": "op-0017",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 0.625,
+          "category": "MILL",
+          "axis": "RZ",
+          "from": 0,
+          "target": 1,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0018",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 4.734375,
+          "category": "MILL",
+          "axis": "C",
+          "from": -35.875,
+          "target": 0,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0019",
+          "resource": "FEED"
+        },
+        {
+          "kind": "FEATURE_COVERED_BY_PARENT_EDGE_PREPARATION",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-01-STRIP-02-EDGE",
+          "category": "MILL",
+          "answersFeatureId": "ALCOVE-SHELF-01-STRIP-02-EDGE",
+          "operationId": "op-0020",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-01-STRIP-02",
+          "seconds": 5.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": -44,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0021",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-01-STRIP-02",
+          "category": "INDEX",
+          "operationId": "op-0022",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "ALCOVE-SHELF-01-STRIP-02",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -44,
+          "remainingLengthIn": 71.875,
+          "rollerContacts": [
+            true,
+            false
+          ],
+          "operationId": "op-0023",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-01-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0024",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-01-STRIP-02",
+          "seconds": 0.5,
+          "category": "SAW",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0025",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-01-STRIP-02",
+          "seconds": 2.025,
+          "category": "SAW",
+          "axis": "S",
+          "from": 1.5,
+          "target": 8.25,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0026",
+          "resource": "SAW-0",
+          "separatesPartId": "ALCOVE-SHELF-01-STRIP-02"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-01-STRIP-02",
+          "seconds": 1.625,
+          "category": "SAW",
+          "axis": "S",
+          "from": 8.25,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0027",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-01-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0028",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-01-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0029",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "ALCOVE-SHELF-01-STRIP-02",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0030",
+          "resource": "FEED"
+        },
+        {
+          "kind": "RELEASE_AND_LABEL",
+          "seconds": 24,
+          "subject": "STB-ZERO-PINE-1X8-72-001",
+          "category": "RELEASE",
+          "operationId": "op-0031",
+          "resource": "FEED"
+        }
+      ],
+      "status": "COMPLETED",
+      "endPose": {
+        "C": 0,
+        "Y": 7.25,
+        "A": 0,
+        "S": 0,
+        "Z": 1,
+        "RZ": 1
+      },
+      "featureRecords": [
+        {
+          "featureId": "ALCOVE-SHELF-01-STRIP-02-EDGE",
+          "partId": "ALCOVE-SHELF-01-STRIP-02",
+          "operationId": "op-0020",
+          "alongIn": 0,
+          "acrossIn": 0
+        }
+      ],
+      "stockWidthIn": 7.25,
+      "stockThicknessIn": 0.75
+    },
+    {
+      "boardIndex": 0,
+      "storeSku": "STB-ZERO-PINE-1X8-120-001",
+      "parentIn": 120,
+      "partEnvelopeIn": 88,
+      "kerfIn": 0.375,
+      "remnantIn": 31.625,
+      "scrapIn": 0,
+      "seconds": 253.33034722222226,
+      "nominalSeconds": 253.33034722222226,
+      "parts": [
+        {
+          "partId": "ALCOVE-SHELF-02-STRIP-02",
+          "nominalLengthIn": 44,
+          "actualLengthIn": 44,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 6.75,
+          "actualWidthIn": 6.75,
+          "widthErrorIn": 0,
+          "featureErrorsIn": [
+            {
+              "featureId": "ALCOVE-SHELF-02-STRIP-02-EDGE",
+              "operationId": "op-0021",
+              "alongIn": 0,
+              "acrossIn": 0
+            }
+          ],
+          "conforming": true,
+          "rejectCause": null
+        },
+        {
+          "partId": "ALCOVE-SHELF-03-STRIP-02",
+          "nominalLengthIn": 44,
+          "actualLengthIn": 44,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 6.75,
+          "actualWidthIn": 6.75,
+          "widthErrorIn": 0,
+          "featureErrorsIn": [
+            {
+              "featureId": "ALCOVE-SHELF-03-STRIP-02-EDGE",
+              "operationId": "op-0022",
+              "alongIn": 0,
+              "acrossIn": 0
+            }
+          ],
+          "conforming": true,
+          "rejectCause": null
+        }
+      ],
+      "stop": null,
+      "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 3,
+      "oneRollerScreens": 3,
+      "restraintEstablished": false,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "RZ",
+          "from": 1,
+          "target": 1,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0001",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "STB-ZERO-PINE-1X8-120-001",
+          "category": "LOAD",
+          "operationId": "op-0002",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "STB-ZERO-PINE-1X8-120-001",
+          "category": "INDEX",
+          "operationId": "op-0003",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0004",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 2.1638888888888888,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 8.75,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.7083333333333333,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 8.75,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0010",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 0,
+          "category": "MILL",
+          "axis": "Y",
+          "from": 7.25,
+          "target": 7.25,
+          "velocity": 4,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0011",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "ROUTER_READY_ALLOWANCE",
+          "seconds": 0.5,
+          "subject": "FAR_EDGE",
+          "category": "MILL",
+          "operationId": "op-0012",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 4.75,
+          "category": "MILL",
+          "axis": "C",
+          "from": 0,
+          "target": 36,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0013",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "FAR_EDGE",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": 36,
+          "remainingLengthIn": 119.875,
+          "rollerContacts": [
+            false,
+            true
+          ],
+          "operationId": "op-0014",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 0.25,
+          "category": "MILL",
+          "axis": "RZ",
+          "from": 1,
+          "target": 0.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0015",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 1.9,
+          "category": "MILL",
+          "axis": "RZ",
+          "from": 0.75,
+          "target": 0,
+          "velocity": 0.4,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0016",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "ROUTER_CUT",
+          "seconds": 149.86875,
+          "subject": "FAR_EDGE",
+          "category": "MILL",
+          "axis": "C",
+          "from": 36,
+          "target": -83.875,
+          "velocity": 0.8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0017",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "FAR_EDGE",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -83.875,
+          "remainingLengthIn": 119.875,
+          "rollerContacts": [
+            true,
+            false
+          ],
+          "operationId": "op-0018",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 0.625,
+          "category": "MILL",
+          "axis": "RZ",
+          "from": 0,
+          "target": 1,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0019",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 10.734375,
+          "category": "MILL",
+          "axis": "C",
+          "from": -83.875,
+          "target": 0,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0020",
+          "resource": "FEED"
+        },
+        {
+          "kind": "FEATURE_COVERED_BY_PARENT_EDGE_PREPARATION",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-02-STRIP-02-EDGE",
+          "category": "MILL",
+          "answersFeatureId": "ALCOVE-SHELF-02-STRIP-02-EDGE",
+          "operationId": "op-0021",
+          "resource": "FEED"
+        },
+        {
+          "kind": "FEATURE_COVERED_BY_PARENT_EDGE_PREPARATION",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-03-STRIP-02-EDGE",
+          "category": "MILL",
+          "answersFeatureId": "ALCOVE-SHELF-03-STRIP-02-EDGE",
+          "operationId": "op-0022",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-02-STRIP-02",
+          "seconds": 5.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": -44,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0023",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-02-STRIP-02",
+          "category": "INDEX",
+          "operationId": "op-0024",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "ALCOVE-SHELF-02-STRIP-02",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -44,
+          "remainingLengthIn": 119.875,
+          "rollerContacts": [
+            true,
+            true
+          ],
+          "operationId": "op-0025",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-02-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0026",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-02-STRIP-02",
+          "seconds": 0.5,
+          "category": "SAW",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0027",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-02-STRIP-02",
+          "seconds": 2.025,
+          "category": "SAW",
+          "axis": "S",
+          "from": 1.5,
+          "target": 8.25,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0028",
+          "resource": "SAW-0",
+          "separatesPartId": "ALCOVE-SHELF-02-STRIP-02"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-02-STRIP-02",
+          "seconds": 1.625,
+          "category": "SAW",
+          "axis": "S",
+          "from": 8.25,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0029",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-02-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0030",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-02-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0031",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "ALCOVE-SHELF-02-STRIP-02",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0032",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-03-STRIP-02",
+          "seconds": 5.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": -44,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0033",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-03-STRIP-02",
+          "category": "INDEX",
+          "operationId": "op-0034",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "ALCOVE-SHELF-03-STRIP-02",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -44,
+          "remainingLengthIn": 75.75,
+          "rollerContacts": [
+            true,
+            false
+          ],
+          "operationId": "op-0035",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-03-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0036",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-03-STRIP-02",
+          "seconds": 0.5,
+          "category": "SAW",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0037",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-03-STRIP-02",
+          "seconds": 2.025,
+          "category": "SAW",
+          "axis": "S",
+          "from": 1.5,
+          "target": 8.25,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0038",
+          "resource": "SAW-0",
+          "separatesPartId": "ALCOVE-SHELF-03-STRIP-02"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-03-STRIP-02",
+          "seconds": 1.625,
+          "category": "SAW",
+          "axis": "S",
+          "from": 8.25,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0039",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-03-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0040",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-03-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0041",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "ALCOVE-SHELF-03-STRIP-02",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0042",
+          "resource": "FEED"
+        },
+        {
+          "kind": "RELEASE_AND_LABEL",
+          "seconds": 24,
+          "subject": "STB-ZERO-PINE-1X8-120-001",
+          "category": "RELEASE",
+          "operationId": "op-0043",
+          "resource": "FEED"
+        }
+      ],
+      "status": "COMPLETED",
+      "endPose": {
+        "C": 0,
+        "Y": 7.25,
+        "A": 0,
+        "S": 0,
+        "Z": 1,
+        "RZ": 1
+      },
+      "featureRecords": [
+        {
+          "featureId": "ALCOVE-SHELF-02-STRIP-02-EDGE",
+          "partId": "ALCOVE-SHELF-02-STRIP-02",
+          "operationId": "op-0021",
+          "alongIn": 0,
+          "acrossIn": 0
+        },
+        {
+          "featureId": "ALCOVE-SHELF-03-STRIP-02-EDGE",
+          "partId": "ALCOVE-SHELF-03-STRIP-02",
+          "operationId": "op-0022",
+          "alongIn": 0,
+          "acrossIn": 0
+        }
+      ],
+      "stockWidthIn": 7.25,
+      "stockThicknessIn": 0.75
+    },
+    {
+      "boardIndex": 0,
+      "storeSku": "STB-ZERO-PINE-1X8-120-001",
+      "parentIn": 120,
+      "partEnvelopeIn": 88,
+      "kerfIn": 0.375,
+      "remnantIn": 31.625,
+      "scrapIn": 0,
+      "seconds": 253.33034722222226,
+      "nominalSeconds": 253.33034722222226,
+      "parts": [
+        {
+          "partId": "ALCOVE-SHELF-04-STRIP-02",
+          "nominalLengthIn": 44,
+          "actualLengthIn": 44,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 6.75,
+          "actualWidthIn": 6.75,
+          "widthErrorIn": 0,
+          "featureErrorsIn": [
+            {
+              "featureId": "ALCOVE-SHELF-04-STRIP-02-EDGE",
+              "operationId": "op-0022",
+              "alongIn": 0,
+              "acrossIn": 0
+            }
+          ],
+          "conforming": true,
+          "rejectCause": null
+        },
+        {
+          "partId": "ALCOVE-SHELF-05-STRIP-02",
+          "nominalLengthIn": 44,
+          "actualLengthIn": 44,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 6.75,
+          "actualWidthIn": 6.75,
+          "widthErrorIn": 0,
+          "featureErrorsIn": [
+            {
+              "featureId": "ALCOVE-SHELF-05-STRIP-02-EDGE",
+              "operationId": "op-0023",
+              "alongIn": 0,
+              "acrossIn": 0
+            }
+          ],
+          "conforming": true,
+          "rejectCause": null
+        }
+      ],
+      "stop": null,
+      "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 3,
+      "oneRollerScreens": 3,
+      "restraintEstablished": false,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "Z",
+          "from": 1,
+          "target": 1,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0001",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "RZ",
+          "from": 1,
+          "target": 1,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0002",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "STB-ZERO-PINE-1X8-120-001",
+          "category": "LOAD",
+          "operationId": "op-0003",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "STB-ZERO-PINE-1X8-120-001",
+          "category": "INDEX",
+          "operationId": "op-0004",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 2.1638888888888888,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 8.75,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.7083333333333333,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 8.75,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0010",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0011",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 0,
+          "category": "MILL",
+          "axis": "Y",
+          "from": 7.25,
+          "target": 7.25,
+          "velocity": 4,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0012",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "ROUTER_READY_ALLOWANCE",
+          "seconds": 0.5,
+          "subject": "FAR_EDGE",
+          "category": "MILL",
+          "operationId": "op-0013",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 4.75,
+          "category": "MILL",
+          "axis": "C",
+          "from": 0,
+          "target": 36,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0014",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "FAR_EDGE",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": 36,
+          "remainingLengthIn": 119.875,
+          "rollerContacts": [
+            false,
+            true
+          ],
+          "operationId": "op-0015",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 0.25,
+          "category": "MILL",
+          "axis": "RZ",
+          "from": 1,
+          "target": 0.75,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0016",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 1.9,
+          "category": "MILL",
+          "axis": "RZ",
+          "from": 0.75,
+          "target": 0,
+          "velocity": 0.4,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0017",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "ROUTER_CUT",
+          "seconds": 149.86875,
+          "subject": "FAR_EDGE",
+          "category": "MILL",
+          "axis": "C",
+          "from": 36,
+          "target": -83.875,
+          "velocity": 0.8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0018",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "FAR_EDGE",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -83.875,
+          "remainingLengthIn": 119.875,
+          "rollerContacts": [
+            true,
+            false
+          ],
+          "operationId": "op-0019",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 0.625,
+          "category": "MILL",
+          "axis": "RZ",
+          "from": 0,
+          "target": 1,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0020",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "FAR_EDGE",
+          "seconds": 10.734375,
+          "category": "MILL",
+          "axis": "C",
+          "from": -83.875,
+          "target": 0,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0021",
+          "resource": "FEED"
+        },
+        {
+          "kind": "FEATURE_COVERED_BY_PARENT_EDGE_PREPARATION",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-04-STRIP-02-EDGE",
+          "category": "MILL",
+          "answersFeatureId": "ALCOVE-SHELF-04-STRIP-02-EDGE",
+          "operationId": "op-0022",
+          "resource": "FEED"
+        },
+        {
+          "kind": "FEATURE_COVERED_BY_PARENT_EDGE_PREPARATION",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-05-STRIP-02-EDGE",
+          "category": "MILL",
+          "answersFeatureId": "ALCOVE-SHELF-05-STRIP-02-EDGE",
+          "operationId": "op-0023",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-04-STRIP-02",
+          "seconds": 5.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": -44,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0024",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-04-STRIP-02",
+          "category": "INDEX",
+          "operationId": "op-0025",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "ALCOVE-SHELF-04-STRIP-02",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -44,
+          "remainingLengthIn": 119.875,
+          "rollerContacts": [
+            true,
+            true
+          ],
+          "operationId": "op-0026",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-04-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0027",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-04-STRIP-02",
+          "seconds": 0.5,
+          "category": "SAW",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0028",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-04-STRIP-02",
+          "seconds": 2.025,
+          "category": "SAW",
+          "axis": "S",
+          "from": 1.5,
+          "target": 8.25,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0029",
+          "resource": "SAW-0",
+          "separatesPartId": "ALCOVE-SHELF-04-STRIP-02"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-04-STRIP-02",
+          "seconds": 1.625,
+          "category": "SAW",
+          "axis": "S",
+          "from": 8.25,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0030",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-04-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0031",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-04-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0032",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "ALCOVE-SHELF-04-STRIP-02",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0033",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-05-STRIP-02",
+          "seconds": 5.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": -44,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0034",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-05-STRIP-02",
+          "category": "INDEX",
+          "operationId": "op-0035",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "ALCOVE-SHELF-05-STRIP-02",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -44,
+          "remainingLengthIn": 75.75,
+          "rollerContacts": [
+            true,
+            false
+          ],
+          "operationId": "op-0036",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-05-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0037",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-05-STRIP-02",
+          "seconds": 0.5,
+          "category": "SAW",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0038",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-05-STRIP-02",
+          "seconds": 2.025,
+          "category": "SAW",
+          "axis": "S",
+          "from": 1.5,
+          "target": 8.25,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0039",
+          "resource": "SAW-0",
+          "separatesPartId": "ALCOVE-SHELF-05-STRIP-02"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-05-STRIP-02",
+          "seconds": 1.625,
+          "category": "SAW",
+          "axis": "S",
+          "from": 8.25,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0040",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-05-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0041",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-05-STRIP-02",
+          "category": "SAW",
+          "operationId": "op-0042",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "ALCOVE-SHELF-05-STRIP-02",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0043",
+          "resource": "FEED"
+        },
+        {
+          "kind": "RELEASE_AND_LABEL",
+          "seconds": 24,
+          "subject": "STB-ZERO-PINE-1X8-120-001",
+          "category": "RELEASE",
+          "operationId": "op-0044",
+          "resource": "FEED"
+        }
+      ],
+      "status": "COMPLETED",
+      "endPose": {
+        "C": 0,
+        "Y": 7.25,
+        "A": 0,
+        "S": 0,
+        "Z": 1,
+        "RZ": 1
+      },
+      "featureRecords": [
+        {
+          "featureId": "ALCOVE-SHELF-04-STRIP-02-EDGE",
+          "partId": "ALCOVE-SHELF-04-STRIP-02",
+          "operationId": "op-0022",
+          "alongIn": 0,
+          "acrossIn": 0
+        },
+        {
+          "featureId": "ALCOVE-SHELF-05-STRIP-02-EDGE",
+          "partId": "ALCOVE-SHELF-05-STRIP-02",
+          "operationId": "op-0023",
+          "alongIn": 0,
+          "acrossIn": 0
+        }
+      ],
+      "stockWidthIn": 7.25,
+      "stockThicknessIn": 0.75
+    },
+    {
+      "boardIndex": 0,
+      "storeSku": "STB-ZERO-PINE-1X8-144-001",
+      "parentIn": 144,
+      "partEnvelopeIn": 116,
+      "kerfIn": 0.375,
+      "remnantIn": 27.625,
+      "scrapIn": 0,
+      "seconds": 88.64666666666666,
+      "nominalSeconds": 88.64666666666666,
+      "parts": [
+        {
+          "partId": "ALCOVE-UPRIGHT-01",
+          "nominalLengthIn": 72,
+          "actualLengthIn": 72,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 7.25,
+          "actualWidthIn": 7.25,
+          "widthErrorIn": 0,
+          "featureErrorsIn": [],
+          "conforming": true,
+          "rejectCause": null
+        },
+        {
+          "partId": "ALCOVE-SHELF-01-STRIP-01",
+          "nominalLengthIn": 44,
+          "actualLengthIn": 44,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 7.25,
+          "actualWidthIn": 7.25,
+          "widthErrorIn": 0,
+          "featureErrorsIn": [],
+          "conforming": true,
+          "rejectCause": null
+        }
+      ],
+      "stop": null,
+      "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
+      "oneRollerScreens": 1,
+      "restraintEstablished": false,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "Z",
+          "from": 1,
+          "target": 1,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0001",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "RZ",
+          "from": 1,
+          "target": 1,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0002",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "STB-ZERO-PINE-1X8-144-001",
+          "category": "LOAD",
+          "operationId": "op-0003",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "STB-ZERO-PINE-1X8-144-001",
+          "category": "INDEX",
+          "operationId": "op-0004",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 2.1638888888888888,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 8.75,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.7083333333333333,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 8.75,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0010",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0011",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
           "subject": "ALCOVE-UPRIGHT-01",
           "seconds": 9.25,
           "category": "INDEX",
@@ -146,7 +1796,7 @@
           "velocity": 8,
           "acceleration": 32,
           "jerk": null,
-          "operationId": "op-0010",
+          "operationId": "op-0012",
           "resource": "FEED"
         },
         {
@@ -154,7 +1804,7 @@
           "seconds": 0.05,
           "subject": "ALCOVE-UPRIGHT-01",
           "category": "INDEX",
-          "operationId": "op-0011",
+          "operationId": "op-0013",
           "resource": "FEED"
         },
         {
@@ -163,12 +1813,12 @@
           "seconds": 0,
           "category": "INDEX",
           "nominalCIn": -72,
-          "remainingLengthIn": 119.875,
+          "remainingLengthIn": 143.875,
           "rollerContacts": [
             true,
-            false
+            true
           ],
-          "operationId": "op-0012",
+          "operationId": "op-0014",
           "resource": "FEED"
         },
         {
@@ -176,7 +1826,7 @@
           "seconds": 0,
           "subject": "ALCOVE-UPRIGHT-01",
           "category": "SAW",
-          "operationId": "op-0013",
+          "operationId": "op-0015",
           "resource": "SAW-0"
         },
         {
@@ -190,7 +1840,7 @@
           "velocity": 6,
           "acceleration": 24,
           "jerk": null,
-          "operationId": "op-0014",
+          "operationId": "op-0016",
           "resource": "SAW-0"
         },
         {
@@ -204,7 +1854,7 @@
           "velocity": 3.6,
           "acceleration": 24,
           "jerk": null,
-          "operationId": "op-0015",
+          "operationId": "op-0017",
           "resource": "SAW-0",
           "separatesPartId": "ALCOVE-UPRIGHT-01"
         },
@@ -219,7 +1869,7 @@
           "velocity": 6,
           "acceleration": 24,
           "jerk": null,
-          "operationId": "op-0016",
+          "operationId": "op-0018",
           "resource": "SAW-0"
         },
         {
@@ -227,7 +1877,7 @@
           "seconds": 0.05,
           "subject": "ALCOVE-UPRIGHT-01",
           "category": "SAW",
-          "operationId": "op-0017",
+          "operationId": "op-0019",
           "resource": "SAW-0"
         },
         {
@@ -235,7 +1885,7 @@
           "seconds": 0,
           "subject": "ALCOVE-UPRIGHT-01",
           "category": "SAW",
-          "operationId": "op-0018",
+          "operationId": "op-0020",
           "resource": "SAW-0"
         },
         {
@@ -244,875 +1894,158 @@
           "subject": "ALCOVE-UPRIGHT-01",
           "category": "REFERENCE",
           "establishesDatum": true,
-          "operationId": "op-0019",
+          "operationId": "op-0021",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "seconds": 5.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": -44,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0022",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "category": "INDEX",
+          "operationId": "op-0023",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -44,
+          "remainingLengthIn": 71.75,
+          "rollerContacts": [
+            true,
+            false
+          ],
+          "operationId": "op-0024",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "category": "SAW",
+          "operationId": "op-0025",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "seconds": 0.5,
+          "category": "SAW",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0026",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "seconds": 2.1638888888888888,
+          "category": "SAW",
+          "axis": "S",
+          "from": 1.5,
+          "target": 8.75,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0027",
+          "resource": "SAW-0",
+          "separatesPartId": "ALCOVE-SHELF-01-STRIP-01"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "seconds": 1.7083333333333333,
+          "category": "SAW",
+          "axis": "S",
+          "from": 8.75,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0028",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "category": "SAW",
+          "operationId": "op-0029",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "category": "SAW",
+          "operationId": "op-0030",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0031",
           "resource": "FEED"
         },
         {
           "kind": "RELEASE_AND_LABEL",
           "seconds": 24,
-          "subject": "S1-STUDY-PINE-1X8-120",
+          "subject": "STB-ZERO-PINE-1X8-144-001",
           "category": "RELEASE",
-          "operationId": "op-0020",
+          "operationId": "op-0032",
           "resource": "FEED"
         }
       ],
       "status": "COMPLETED",
       "endPose": {
         "C": 0,
-        "Y": 0,
+        "Y": 7.25,
         "A": 0,
         "S": 0,
         "Z": 1,
         "RZ": 1
       },
+      "featureRecords": [],
       "stockWidthIn": 7.25,
       "stockThicknessIn": 0.75
     },
     {
       "boardIndex": 0,
-      "storeSku": "S1-STUDY-PINE-1X8-120",
-      "parentIn": 120,
-      "partEnvelopeIn": 72,
-      "kerfIn": 0.25,
-      "remnantIn": 47.75,
+      "storeSku": "STB-ZERO-PINE-1X8-144-001",
+      "parentIn": 144,
+      "partEnvelopeIn": 116,
+      "kerfIn": 0.375,
+      "remnantIn": 27.625,
       "scrapIn": 0,
-      "seconds": 78.41444444444444,
-      "nominalSeconds": 78.41444444444444,
+      "seconds": 88.64666666666666,
+      "nominalSeconds": 88.64666666666666,
       "parts": [
         {
           "partId": "ALCOVE-UPRIGHT-02",
           "nominalLengthIn": 72,
           "actualLengthIn": 72,
-          "lengthErrorIn": 0,
-          "nominalWidthIn": 7.25,
-          "actualWidthIn": 7.25,
-          "widthErrorIn": 0,
-          "featureErrorsIn": [],
-          "conforming": true,
-          "rejectCause": null
-        }
-      ],
-      "stop": null,
-      "datumCInvalidProductions": 0,
-      "oneRollerScreens": 1,
-      "gaps": [
-        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
-        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
-        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
-        "CLEANUP_ALLOWANCE_UNRESOLVED"
-      ],
-      "events": [
-        {
-          "kind": "LOAD_AND_SEAT",
-          "seconds": 36,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "LOAD",
-          "operationId": "op-0001",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CLAMP_ALLOWANCE",
-          "seconds": 0.25,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "INDEX",
-          "operationId": "op-0002",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0003",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 0.5,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0004",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 2.1638888888888888,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.75,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0005",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 1.7083333333333333,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 8.75,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0006",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0007",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0008",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0009",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-UPRIGHT-02",
-          "seconds": 9.25,
-          "category": "INDEX",
-          "axis": "C",
-          "from": 0,
-          "target": -72,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0010",
-          "resource": "FEED"
-        },
-        {
-          "kind": "VERIFY_POSITION_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-UPRIGHT-02",
-          "category": "INDEX",
-          "operationId": "op-0011",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "ALCOVE-UPRIGHT-02",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": -72,
-          "remainingLengthIn": 119.875,
-          "rollerContacts": [
-            true,
-            false
-          ],
-          "operationId": "op-0012",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "ALCOVE-UPRIGHT-02",
-          "category": "SAW",
-          "operationId": "op-0013",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-UPRIGHT-02",
-          "seconds": 0.5,
-          "category": "SAW",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0014",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-UPRIGHT-02",
-          "seconds": 2.1638888888888888,
-          "category": "SAW",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.75,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0015",
-          "resource": "SAW-0",
-          "separatesPartId": "ALCOVE-UPRIGHT-02"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-UPRIGHT-02",
-          "seconds": 1.7083333333333333,
-          "category": "SAW",
-          "axis": "S",
-          "from": 8.75,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0016",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-UPRIGHT-02",
-          "category": "SAW",
-          "operationId": "op-0017",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "ALCOVE-UPRIGHT-02",
-          "category": "SAW",
-          "operationId": "op-0018",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "ALCOVE-UPRIGHT-02",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0019",
-          "resource": "FEED"
-        },
-        {
-          "kind": "RELEASE_AND_LABEL",
-          "seconds": 24,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "RELEASE",
-          "operationId": "op-0020",
-          "resource": "FEED"
-        }
-      ],
-      "status": "COMPLETED",
-      "endPose": {
-        "C": 0,
-        "Y": 0,
-        "A": 0,
-        "S": 0,
-        "Z": 1,
-        "RZ": 1
-      },
-      "stockWidthIn": 7.25,
-      "stockThicknessIn": 0.75
-    },
-    {
-      "boardIndex": 0,
-      "storeSku": "S1-STUDY-PINE-1X8-120",
-      "parentIn": 120,
-      "partEnvelopeIn": 72,
-      "kerfIn": 0.25,
-      "remnantIn": 47.75,
-      "scrapIn": 0,
-      "seconds": 78.41444444444444,
-      "nominalSeconds": 78.41444444444444,
-      "parts": [
-        {
-          "partId": "ALCOVE-UPRIGHT-03",
-          "nominalLengthIn": 72,
-          "actualLengthIn": 72,
-          "lengthErrorIn": 0,
-          "nominalWidthIn": 7.25,
-          "actualWidthIn": 7.25,
-          "widthErrorIn": 0,
-          "featureErrorsIn": [],
-          "conforming": true,
-          "rejectCause": null
-        }
-      ],
-      "stop": null,
-      "datumCInvalidProductions": 0,
-      "oneRollerScreens": 1,
-      "gaps": [
-        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
-        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
-        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
-        "CLEANUP_ALLOWANCE_UNRESOLVED"
-      ],
-      "events": [
-        {
-          "kind": "MOVE",
-          "subject": "NEXT_STOCK_CLEARANCE",
-          "seconds": 0,
-          "category": "INDEX",
-          "axis": "Z",
-          "from": 1,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0001",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "NEXT_STOCK_CLEARANCE",
-          "seconds": 0,
-          "category": "INDEX",
-          "axis": "RZ",
-          "from": 1,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0002",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "LOAD_AND_SEAT",
-          "seconds": 36,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "LOAD",
-          "operationId": "op-0003",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CLAMP_ALLOWANCE",
-          "seconds": 0.25,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "INDEX",
-          "operationId": "op-0004",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0005",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 0.5,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0006",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 2.1638888888888888,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.75,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0007",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 1.7083333333333333,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 8.75,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0008",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0009",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0010",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0011",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-UPRIGHT-03",
-          "seconds": 9.25,
-          "category": "INDEX",
-          "axis": "C",
-          "from": 0,
-          "target": -72,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0012",
-          "resource": "FEED"
-        },
-        {
-          "kind": "VERIFY_POSITION_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-UPRIGHT-03",
-          "category": "INDEX",
-          "operationId": "op-0013",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "ALCOVE-UPRIGHT-03",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": -72,
-          "remainingLengthIn": 119.875,
-          "rollerContacts": [
-            true,
-            false
-          ],
-          "operationId": "op-0014",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "ALCOVE-UPRIGHT-03",
-          "category": "SAW",
-          "operationId": "op-0015",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-UPRIGHT-03",
-          "seconds": 0.5,
-          "category": "SAW",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0016",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-UPRIGHT-03",
-          "seconds": 2.1638888888888888,
-          "category": "SAW",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.75,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0017",
-          "resource": "SAW-0",
-          "separatesPartId": "ALCOVE-UPRIGHT-03"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-UPRIGHT-03",
-          "seconds": 1.7083333333333333,
-          "category": "SAW",
-          "axis": "S",
-          "from": 8.75,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0018",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-UPRIGHT-03",
-          "category": "SAW",
-          "operationId": "op-0019",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "ALCOVE-UPRIGHT-03",
-          "category": "SAW",
-          "operationId": "op-0020",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "ALCOVE-UPRIGHT-03",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0021",
-          "resource": "FEED"
-        },
-        {
-          "kind": "RELEASE_AND_LABEL",
-          "seconds": 24,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "RELEASE",
-          "operationId": "op-0022",
-          "resource": "FEED"
-        }
-      ],
-      "status": "COMPLETED",
-      "endPose": {
-        "C": 0,
-        "Y": 0,
-        "A": 0,
-        "S": 0,
-        "Z": 1,
-        "RZ": 1
-      },
-      "stockWidthIn": 7.25,
-      "stockThicknessIn": 0.75
-    },
-    {
-      "boardIndex": 0,
-      "storeSku": "S1-STUDY-PINE-1X8-120",
-      "parentIn": 120,
-      "partEnvelopeIn": 72,
-      "kerfIn": 0.25,
-      "remnantIn": 47.75,
-      "scrapIn": 0,
-      "seconds": 78.41444444444444,
-      "nominalSeconds": 78.41444444444444,
-      "parts": [
-        {
-          "partId": "ALCOVE-UPRIGHT-04",
-          "nominalLengthIn": 72,
-          "actualLengthIn": 72,
-          "lengthErrorIn": 0,
-          "nominalWidthIn": 7.25,
-          "actualWidthIn": 7.25,
-          "widthErrorIn": 0,
-          "featureErrorsIn": [],
-          "conforming": true,
-          "rejectCause": null
-        }
-      ],
-      "stop": null,
-      "datumCInvalidProductions": 0,
-      "oneRollerScreens": 1,
-      "gaps": [
-        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
-        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
-        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
-        "CLEANUP_ALLOWANCE_UNRESOLVED"
-      ],
-      "events": [
-        {
-          "kind": "MOVE",
-          "subject": "NEXT_STOCK_CLEARANCE",
-          "seconds": 0,
-          "category": "INDEX",
-          "axis": "Z",
-          "from": 1,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0001",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "NEXT_STOCK_CLEARANCE",
-          "seconds": 0,
-          "category": "INDEX",
-          "axis": "RZ",
-          "from": 1,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0002",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "LOAD_AND_SEAT",
-          "seconds": 36,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "LOAD",
-          "operationId": "op-0003",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CLAMP_ALLOWANCE",
-          "seconds": 0.25,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "INDEX",
-          "operationId": "op-0004",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0005",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 0.5,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0006",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 2.1638888888888888,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.75,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0007",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 1.7083333333333333,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 8.75,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0008",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0009",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0010",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0011",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-UPRIGHT-04",
-          "seconds": 9.25,
-          "category": "INDEX",
-          "axis": "C",
-          "from": 0,
-          "target": -72,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0012",
-          "resource": "FEED"
-        },
-        {
-          "kind": "VERIFY_POSITION_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-UPRIGHT-04",
-          "category": "INDEX",
-          "operationId": "op-0013",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "ALCOVE-UPRIGHT-04",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": -72,
-          "remainingLengthIn": 119.875,
-          "rollerContacts": [
-            true,
-            false
-          ],
-          "operationId": "op-0014",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "ALCOVE-UPRIGHT-04",
-          "category": "SAW",
-          "operationId": "op-0015",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-UPRIGHT-04",
-          "seconds": 0.5,
-          "category": "SAW",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0016",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-UPRIGHT-04",
-          "seconds": 2.1638888888888888,
-          "category": "SAW",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.75,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0017",
-          "resource": "SAW-0",
-          "separatesPartId": "ALCOVE-UPRIGHT-04"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-UPRIGHT-04",
-          "seconds": 1.7083333333333333,
-          "category": "SAW",
-          "axis": "S",
-          "from": 8.75,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0018",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-UPRIGHT-04",
-          "category": "SAW",
-          "operationId": "op-0019",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "ALCOVE-UPRIGHT-04",
-          "category": "SAW",
-          "operationId": "op-0020",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "ALCOVE-UPRIGHT-04",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0021",
-          "resource": "FEED"
-        },
-        {
-          "kind": "RELEASE_AND_LABEL",
-          "seconds": 24,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "RELEASE",
-          "operationId": "op-0022",
-          "resource": "FEED"
-        }
-      ],
-      "status": "COMPLETED",
-      "endPose": {
-        "C": 0,
-        "Y": 0,
-        "A": 0,
-        "S": 0,
-        "Z": 1,
-        "RZ": 1
-      },
-      "stockWidthIn": 7.25,
-      "stockThicknessIn": 0.75
-    },
-    {
-      "boardIndex": 0,
-      "storeSku": "S1-STUDY-PINE-1X8-120",
-      "parentIn": 120,
-      "partEnvelopeIn": 88,
-      "kerfIn": 0.375,
-      "remnantIn": 31.625,
-      "scrapIn": 0,
-      "seconds": 85.14666666666666,
-      "nominalSeconds": 85.14666666666666,
-      "parts": [
-        {
-          "partId": "ALCOVE-SHELF-01-STRIP-01",
-          "nominalLengthIn": 44,
-          "actualLengthIn": 44,
           "lengthErrorIn": 0,
           "nominalWidthIn": 7.25,
           "actualWidthIn": 7.25,
@@ -1136,7 +2069,9 @@
       ],
       "stop": null,
       "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
       "oneRollerScreens": 1,
+      "restraintEstablished": false,
       "gaps": [
         "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
@@ -1175,7 +2110,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "S1-STUDY-PINE-1X8-120",
+          "subject": "STB-ZERO-PINE-1X8-144-001",
           "category": "LOAD",
           "operationId": "op-0003",
           "resource": "FEED"
@@ -1183,7 +2118,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "S1-STUDY-PINE-1X8-120",
+          "subject": "STB-ZERO-PINE-1X8-144-001",
           "category": "INDEX",
           "operationId": "op-0004",
           "resource": "FEED"
@@ -1265,12 +2200,12 @@
         },
         {
           "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-01-STRIP-01",
-          "seconds": 5.75,
+          "subject": "ALCOVE-UPRIGHT-02",
+          "seconds": 9.25,
           "category": "INDEX",
           "axis": "C",
           "from": 0,
-          "target": -44,
+          "target": -72,
           "velocity": 8,
           "acceleration": 32,
           "jerk": null,
@@ -1280,18 +2215,18 @@
         {
           "kind": "VERIFY_POSITION_ALLOWANCE",
           "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-02",
           "category": "INDEX",
           "operationId": "op-0013",
           "resource": "FEED"
         },
         {
           "kind": "CONTROL_SCREEN",
-          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-02",
           "seconds": 0,
           "category": "INDEX",
-          "nominalCIn": -44,
-          "remainingLengthIn": 119.875,
+          "nominalCIn": -72,
+          "remainingLengthIn": 143.875,
           "rollerContacts": [
             true,
             true
@@ -1302,14 +2237,14 @@
         {
           "kind": "SAW_ON",
           "seconds": 0,
-          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-02",
           "category": "SAW",
           "operationId": "op-0015",
           "resource": "SAW-0"
         },
         {
           "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-02",
           "seconds": 0.5,
           "category": "SAW",
           "axis": "S",
@@ -1323,7 +2258,7 @@
         },
         {
           "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-02",
           "seconds": 2.1638888888888888,
           "category": "SAW",
           "axis": "S",
@@ -1334,11 +2269,11 @@
           "jerk": null,
           "operationId": "op-0017",
           "resource": "SAW-0",
-          "separatesPartId": "ALCOVE-SHELF-01-STRIP-01"
+          "separatesPartId": "ALCOVE-UPRIGHT-02"
         },
         {
           "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-02",
           "seconds": 1.7083333333333333,
           "category": "SAW",
           "axis": "S",
@@ -1353,7 +2288,7 @@
         {
           "kind": "SAW_OFF_ALLOWANCE",
           "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-02",
           "category": "SAW",
           "operationId": "op-0019",
           "resource": "SAW-0"
@@ -1361,7 +2296,7 @@
         {
           "kind": "SAW_OFF",
           "seconds": 0,
-          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-02",
           "category": "SAW",
           "operationId": "op-0020",
           "resource": "SAW-0"
@@ -1369,7 +2304,7 @@
         {
           "kind": "NOMINAL_DATUM_CAPTURE",
           "seconds": 0.01,
-          "subject": "ALCOVE-SHELF-01-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-02",
           "category": "REFERENCE",
           "establishesDatum": true,
           "operationId": "op-0021",
@@ -1403,7 +2338,7 @@
           "seconds": 0,
           "category": "INDEX",
           "nominalCIn": -44,
-          "remainingLengthIn": 75.75,
+          "remainingLengthIn": 71.75,
           "rollerContacts": [
             true,
             false
@@ -1490,7 +2425,7 @@
         {
           "kind": "RELEASE_AND_LABEL",
           "seconds": 24,
-          "subject": "S1-STUDY-PINE-1X8-120",
+          "subject": "STB-ZERO-PINE-1X8-144-001",
           "category": "RELEASE",
           "operationId": "op-0032",
           "resource": "FEED"
@@ -1499,30 +2434,31 @@
       "status": "COMPLETED",
       "endPose": {
         "C": 0,
-        "Y": 0,
+        "Y": 7.25,
         "A": 0,
         "S": 0,
         "Z": 1,
         "RZ": 1
       },
+      "featureRecords": [],
       "stockWidthIn": 7.25,
       "stockThicknessIn": 0.75
     },
     {
       "boardIndex": 0,
-      "storeSku": "S1-STUDY-PINE-1X8-120",
-      "parentIn": 120,
-      "partEnvelopeIn": 88,
+      "storeSku": "STB-ZERO-PINE-1X8-144-001",
+      "parentIn": 144,
+      "partEnvelopeIn": 116,
       "kerfIn": 0.375,
-      "remnantIn": 31.625,
+      "remnantIn": 27.625,
       "scrapIn": 0,
-      "seconds": 85.14666666666666,
-      "nominalSeconds": 85.14666666666666,
+      "seconds": 88.64666666666666,
+      "nominalSeconds": 88.64666666666666,
       "parts": [
         {
-          "partId": "ALCOVE-SHELF-03-STRIP-01",
-          "nominalLengthIn": 44,
-          "actualLengthIn": 44,
+          "partId": "ALCOVE-UPRIGHT-03",
+          "nominalLengthIn": 72,
+          "actualLengthIn": 72,
           "lengthErrorIn": 0,
           "nominalWidthIn": 7.25,
           "actualWidthIn": 7.25,
@@ -1532,7 +2468,7 @@
           "rejectCause": null
         },
         {
-          "partId": "ALCOVE-SHELF-04-STRIP-01",
+          "partId": "ALCOVE-SHELF-03-STRIP-01",
           "nominalLengthIn": 44,
           "actualLengthIn": 44,
           "lengthErrorIn": 0,
@@ -1546,7 +2482,9 @@
       ],
       "stop": null,
       "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
       "oneRollerScreens": 1,
+      "restraintEstablished": false,
       "gaps": [
         "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
@@ -1585,7 +2523,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "S1-STUDY-PINE-1X8-120",
+          "subject": "STB-ZERO-PINE-1X8-144-001",
           "category": "LOAD",
           "operationId": "op-0003",
           "resource": "FEED"
@@ -1593,7 +2531,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "S1-STUDY-PINE-1X8-120",
+          "subject": "STB-ZERO-PINE-1X8-144-001",
           "category": "INDEX",
           "operationId": "op-0004",
           "resource": "FEED"
@@ -1675,12 +2613,12 @@
         },
         {
           "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-03-STRIP-01",
-          "seconds": 5.75,
+          "subject": "ALCOVE-UPRIGHT-03",
+          "seconds": 9.25,
           "category": "INDEX",
           "axis": "C",
           "from": 0,
-          "target": -44,
+          "target": -72,
           "velocity": 8,
           "acceleration": 32,
           "jerk": null,
@@ -1690,18 +2628,18 @@
         {
           "kind": "VERIFY_POSITION_ALLOWANCE",
           "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-03",
           "category": "INDEX",
           "operationId": "op-0013",
           "resource": "FEED"
         },
         {
           "kind": "CONTROL_SCREEN",
-          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-03",
           "seconds": 0,
           "category": "INDEX",
-          "nominalCIn": -44,
-          "remainingLengthIn": 119.875,
+          "nominalCIn": -72,
+          "remainingLengthIn": 143.875,
           "rollerContacts": [
             true,
             true
@@ -1712,14 +2650,14 @@
         {
           "kind": "SAW_ON",
           "seconds": 0,
-          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-03",
           "category": "SAW",
           "operationId": "op-0015",
           "resource": "SAW-0"
         },
         {
           "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-03",
           "seconds": 0.5,
           "category": "SAW",
           "axis": "S",
@@ -1733,7 +2671,7 @@
         },
         {
           "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-03",
           "seconds": 2.1638888888888888,
           "category": "SAW",
           "axis": "S",
@@ -1744,11 +2682,11 @@
           "jerk": null,
           "operationId": "op-0017",
           "resource": "SAW-0",
-          "separatesPartId": "ALCOVE-SHELF-03-STRIP-01"
+          "separatesPartId": "ALCOVE-UPRIGHT-03"
         },
         {
           "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-03",
           "seconds": 1.7083333333333333,
           "category": "SAW",
           "axis": "S",
@@ -1763,7 +2701,7 @@
         {
           "kind": "SAW_OFF_ALLOWANCE",
           "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-03",
           "category": "SAW",
           "operationId": "op-0019",
           "resource": "SAW-0"
@@ -1771,7 +2709,7 @@
         {
           "kind": "SAW_OFF",
           "seconds": 0,
-          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "subject": "ALCOVE-UPRIGHT-03",
           "category": "SAW",
           "operationId": "op-0020",
           "resource": "SAW-0"
@@ -1779,7 +2717,420 @@
         {
           "kind": "NOMINAL_DATUM_CAPTURE",
           "seconds": 0.01,
+          "subject": "ALCOVE-UPRIGHT-03",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0021",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
           "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "seconds": 5.75,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": -44,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0022",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "category": "INDEX",
+          "operationId": "op-0023",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -44,
+          "remainingLengthIn": 71.75,
+          "rollerContacts": [
+            true,
+            false
+          ],
+          "operationId": "op-0024",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "category": "SAW",
+          "operationId": "op-0025",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "seconds": 0.5,
+          "category": "SAW",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0026",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "seconds": 2.1638888888888888,
+          "category": "SAW",
+          "axis": "S",
+          "from": 1.5,
+          "target": 8.75,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0027",
+          "resource": "SAW-0",
+          "separatesPartId": "ALCOVE-SHELF-03-STRIP-01"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "seconds": 1.7083333333333333,
+          "category": "SAW",
+          "axis": "S",
+          "from": 8.75,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0028",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "category": "SAW",
+          "operationId": "op-0029",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "category": "SAW",
+          "operationId": "op-0030",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "ALCOVE-SHELF-03-STRIP-01",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0031",
+          "resource": "FEED"
+        },
+        {
+          "kind": "RELEASE_AND_LABEL",
+          "seconds": 24,
+          "subject": "STB-ZERO-PINE-1X8-144-001",
+          "category": "RELEASE",
+          "operationId": "op-0032",
+          "resource": "FEED"
+        }
+      ],
+      "status": "COMPLETED",
+      "endPose": {
+        "C": 0,
+        "Y": 7.25,
+        "A": 0,
+        "S": 0,
+        "Z": 1,
+        "RZ": 1
+      },
+      "featureRecords": [],
+      "stockWidthIn": 7.25,
+      "stockThicknessIn": 0.75
+    },
+    {
+      "boardIndex": 0,
+      "storeSku": "STB-ZERO-PINE-1X8-144-001",
+      "parentIn": 144,
+      "partEnvelopeIn": 116,
+      "kerfIn": 0.375,
+      "remnantIn": 27.625,
+      "scrapIn": 0,
+      "seconds": 88.64666666666666,
+      "nominalSeconds": 88.64666666666666,
+      "parts": [
+        {
+          "partId": "ALCOVE-UPRIGHT-04",
+          "nominalLengthIn": 72,
+          "actualLengthIn": 72,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 7.25,
+          "actualWidthIn": 7.25,
+          "widthErrorIn": 0,
+          "featureErrorsIn": [],
+          "conforming": true,
+          "rejectCause": null
+        },
+        {
+          "partId": "ALCOVE-SHELF-04-STRIP-01",
+          "nominalLengthIn": 44,
+          "actualLengthIn": 44,
+          "lengthErrorIn": 0,
+          "nominalWidthIn": 7.25,
+          "actualWidthIn": 7.25,
+          "widthErrorIn": 0,
+          "featureErrorsIn": [],
+          "conforming": true,
+          "rejectCause": null
+        }
+      ],
+      "stop": null,
+      "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
+      "oneRollerScreens": 1,
+      "restraintEstablished": false,
+      "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
+        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
+        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
+        "CLEANUP_ALLOWANCE_UNRESOLVED"
+      ],
+      "events": [
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "Z",
+          "from": 1,
+          "target": 1,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0001",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "NEXT_STOCK_CLEARANCE",
+          "seconds": 0,
+          "category": "INDEX",
+          "axis": "RZ",
+          "from": 1,
+          "target": 1,
+          "velocity": 2,
+          "acceleration": 16,
+          "jerk": null,
+          "operationId": "op-0002",
+          "resource": "TOOL-36"
+        },
+        {
+          "kind": "LOAD_AND_SEAT",
+          "seconds": 36,
+          "subject": "STB-ZERO-PINE-1X8-144-001",
+          "category": "LOAD",
+          "operationId": "op-0003",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CLAMP_ALLOWANCE",
+          "seconds": 0.25,
+          "subject": "STB-ZERO-PINE-1X8-144-001",
+          "category": "INDEX",
+          "operationId": "op-0004",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0005",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 0.5,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0006",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 2.1638888888888888,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 1.5,
+          "target": 8.75,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0007",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "REFERENCE_CUT",
+          "seconds": 1.7083333333333333,
+          "category": "REFERENCE",
+          "axis": "S",
+          "from": 8.75,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0008",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0009",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "operationId": "op-0010",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "REFERENCE_CUT",
+          "category": "REFERENCE",
+          "establishesDatum": true,
+          "operationId": "op-0011",
+          "resource": "FEED"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-UPRIGHT-04",
+          "seconds": 9.25,
+          "category": "INDEX",
+          "axis": "C",
+          "from": 0,
+          "target": -72,
+          "velocity": 8,
+          "acceleration": 32,
+          "jerk": null,
+          "operationId": "op-0012",
+          "resource": "FEED"
+        },
+        {
+          "kind": "VERIFY_POSITION_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-UPRIGHT-04",
+          "category": "INDEX",
+          "operationId": "op-0013",
+          "resource": "FEED"
+        },
+        {
+          "kind": "CONTROL_SCREEN",
+          "subject": "ALCOVE-UPRIGHT-04",
+          "seconds": 0,
+          "category": "INDEX",
+          "nominalCIn": -72,
+          "remainingLengthIn": 143.875,
+          "rollerContacts": [
+            true,
+            true
+          ],
+          "operationId": "op-0014",
+          "resource": "FEED"
+        },
+        {
+          "kind": "SAW_ON",
+          "seconds": 0,
+          "subject": "ALCOVE-UPRIGHT-04",
+          "category": "SAW",
+          "operationId": "op-0015",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-UPRIGHT-04",
+          "seconds": 0.5,
+          "category": "SAW",
+          "axis": "S",
+          "from": 0,
+          "target": 1.5,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0016",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-UPRIGHT-04",
+          "seconds": 2.1638888888888888,
+          "category": "SAW",
+          "axis": "S",
+          "from": 1.5,
+          "target": 8.75,
+          "velocity": 3.6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0017",
+          "resource": "SAW-0",
+          "separatesPartId": "ALCOVE-UPRIGHT-04"
+        },
+        {
+          "kind": "MOVE",
+          "subject": "ALCOVE-UPRIGHT-04",
+          "seconds": 1.7083333333333333,
+          "category": "SAW",
+          "axis": "S",
+          "from": 8.75,
+          "target": 0,
+          "velocity": 6,
+          "acceleration": 24,
+          "jerk": null,
+          "operationId": "op-0018",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF_ALLOWANCE",
+          "seconds": 0.05,
+          "subject": "ALCOVE-UPRIGHT-04",
+          "category": "SAW",
+          "operationId": "op-0019",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "SAW_OFF",
+          "seconds": 0,
+          "subject": "ALCOVE-UPRIGHT-04",
+          "category": "SAW",
+          "operationId": "op-0020",
+          "resource": "SAW-0"
+        },
+        {
+          "kind": "NOMINAL_DATUM_CAPTURE",
+          "seconds": 0.01,
+          "subject": "ALCOVE-UPRIGHT-04",
           "category": "REFERENCE",
           "establishesDatum": true,
           "operationId": "op-0021",
@@ -1813,7 +3164,7 @@
           "seconds": 0,
           "category": "INDEX",
           "nominalCIn": -44,
-          "remainingLengthIn": 75.75,
+          "remainingLengthIn": 71.75,
           "rollerContacts": [
             true,
             false
@@ -1900,7 +3251,7 @@
         {
           "kind": "RELEASE_AND_LABEL",
           "seconds": 24,
-          "subject": "S1-STUDY-PINE-1X8-120",
+          "subject": "STB-ZERO-PINE-1X8-144-001",
           "category": "RELEASE",
           "operationId": "op-0032",
           "resource": "FEED"
@@ -1909,22 +3260,23 @@
       "status": "COMPLETED",
       "endPose": {
         "C": 0,
-        "Y": 0,
+        "Y": 7.25,
         "A": 0,
         "S": 0,
         "Z": 1,
         "RZ": 1
       },
+      "featureRecords": [],
       "stockWidthIn": 7.25,
       "stockThicknessIn": 0.75
     },
     {
       "boardIndex": 0,
-      "storeSku": "S1-STUDY-PINE-1X8-120",
-      "parentIn": 120,
+      "storeSku": "STB-ZERO-PINE-1X8-72-001",
+      "parentIn": 72,
       "partEnvelopeIn": 44,
       "kerfIn": 0.25,
-      "remnantIn": 75.75,
+      "remnantIn": 27.75,
       "scrapIn": 0,
       "seconds": 74.91444444444444,
       "nominalSeconds": 74.91444444444444,
@@ -1944,8 +3296,11 @@
       ],
       "stop": null,
       "datumCInvalidProductions": 0,
-      "oneRollerScreens": 0,
+      "geometricOneRollerOverlays": 1,
+      "oneRollerScreens": 1,
+      "restraintEstablished": false,
       "gaps": [
+        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
         "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
         "CLEANUP_ALLOWANCE_UNRESOLVED"
@@ -1982,7 +3337,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "S1-STUDY-PINE-1X8-120",
+          "subject": "STB-ZERO-PINE-1X8-72-001",
           "category": "LOAD",
           "operationId": "op-0003",
           "resource": "FEED"
@@ -1990,7 +3345,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "S1-STUDY-PINE-1X8-120",
+          "subject": "STB-ZERO-PINE-1X8-72-001",
           "category": "INDEX",
           "operationId": "op-0004",
           "resource": "FEED"
@@ -2098,10 +3453,10 @@
           "seconds": 0,
           "category": "INDEX",
           "nominalCIn": -44,
-          "remainingLengthIn": 119.875,
+          "remainingLengthIn": 71.875,
           "rollerContacts": [
             true,
-            true
+            false
           ],
           "operationId": "op-0014",
           "resource": "FEED"
@@ -2185,7 +3540,7 @@
         {
           "kind": "RELEASE_AND_LABEL",
           "seconds": 24,
-          "subject": "S1-STUDY-PINE-1X8-120",
+          "subject": "STB-ZERO-PINE-1X8-72-001",
           "category": "RELEASE",
           "operationId": "op-0022",
           "resource": "FEED"
@@ -2200,1559 +3555,7 @@
         "Z": 1,
         "RZ": 1
       },
-      "stockWidthIn": 7.25,
-      "stockThicknessIn": 0.75
-    },
-    {
-      "boardIndex": 0,
-      "storeSku": "S1-STUDY-PINE-1X8-120",
-      "parentIn": 120,
-      "partEnvelopeIn": 88,
-      "kerfIn": 0.375,
-      "remnantIn": 31.625,
-      "scrapIn": 0,
-      "seconds": 255.39284722222226,
-      "nominalSeconds": 255.39284722222226,
-      "parts": [
-        {
-          "partId": "ALCOVE-SHELF-01-STRIP-02",
-          "nominalLengthIn": 44,
-          "actualLengthIn": 44,
-          "lengthErrorIn": 0,
-          "nominalWidthIn": 6.75,
-          "actualWidthIn": 6.75,
-          "widthErrorIn": 0,
-          "featureErrorsIn": [],
-          "conforming": true,
-          "rejectCause": null
-        },
-        {
-          "partId": "ALCOVE-SHELF-02-STRIP-02",
-          "nominalLengthIn": 44,
-          "actualLengthIn": 44,
-          "lengthErrorIn": 0,
-          "nominalWidthIn": 6.75,
-          "actualWidthIn": 6.75,
-          "widthErrorIn": 0,
-          "featureErrorsIn": [],
-          "conforming": true,
-          "rejectCause": null
-        }
-      ],
-      "stop": null,
-      "datumCInvalidProductions": 0,
-      "oneRollerScreens": 3,
-      "gaps": [
-        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
-        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
-        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
-        "CLEANUP_ALLOWANCE_UNRESOLVED"
-      ],
-      "events": [
-        {
-          "kind": "MOVE",
-          "subject": "NEXT_STOCK_CLEARANCE",
-          "seconds": 0,
-          "category": "INDEX",
-          "axis": "Z",
-          "from": 1,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0001",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "NEXT_STOCK_CLEARANCE",
-          "seconds": 0,
-          "category": "INDEX",
-          "axis": "RZ",
-          "from": 1,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0002",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "LOAD_AND_SEAT",
-          "seconds": 36,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "LOAD",
-          "operationId": "op-0003",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CLAMP_ALLOWANCE",
-          "seconds": 0.25,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "INDEX",
-          "operationId": "op-0004",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0005",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 0.5,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0006",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 2.1638888888888888,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.75,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0007",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 1.7083333333333333,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 8.75,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0008",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0009",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0010",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0011",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 2.0625,
-          "category": "MILL",
-          "axis": "Y",
-          "from": 0,
-          "target": 7.25,
-          "velocity": 4,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0012",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "ROUTER_READY_ALLOWANCE",
-          "seconds": 0.5,
-          "subject": "FAR_EDGE",
-          "category": "MILL",
-          "operationId": "op-0013",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 4.75,
-          "category": "MILL",
-          "axis": "C",
-          "from": 0,
-          "target": 36,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0014",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "FAR_EDGE",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": 36,
-          "remainingLengthIn": 119.875,
-          "rollerContacts": [
-            false,
-            true
-          ],
-          "operationId": "op-0015",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 0.25,
-          "category": "MILL",
-          "axis": "RZ",
-          "from": 1,
-          "target": 0.75,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0016",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 1.9,
-          "category": "MILL",
-          "axis": "RZ",
-          "from": 0.75,
-          "target": 0,
-          "velocity": 0.4,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0017",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "ROUTER_CUT",
-          "seconds": 149.86875,
-          "subject": "FAR_EDGE",
-          "category": "MILL",
-          "axis": "C",
-          "from": 36,
-          "target": -83.875,
-          "velocity": 0.8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0018",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "FAR_EDGE",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": -83.875,
-          "remainingLengthIn": 119.875,
-          "rollerContacts": [
-            true,
-            false
-          ],
-          "operationId": "op-0019",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 0.625,
-          "category": "MILL",
-          "axis": "RZ",
-          "from": 0,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0020",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 10.734375,
-          "category": "MILL",
-          "axis": "C",
-          "from": -83.875,
-          "target": 0,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0021",
-          "resource": "FEED"
-        },
-        {
-          "kind": "FEATURE_COVERED_BY_PARENT_EDGE_PREPARATION",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-01-STRIP-02-EDGE",
-          "category": "MILL",
-          "answersFeatureId": "ALCOVE-SHELF-01-STRIP-02-EDGE",
-          "operationId": "op-0022",
-          "resource": "FEED"
-        },
-        {
-          "kind": "FEATURE_COVERED_BY_PARENT_EDGE_PREPARATION",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-02-STRIP-02-EDGE",
-          "category": "MILL",
-          "answersFeatureId": "ALCOVE-SHELF-02-STRIP-02-EDGE",
-          "operationId": "op-0023",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-01-STRIP-02",
-          "seconds": 5.75,
-          "category": "INDEX",
-          "axis": "C",
-          "from": 0,
-          "target": -44,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0024",
-          "resource": "FEED"
-        },
-        {
-          "kind": "VERIFY_POSITION_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-01-STRIP-02",
-          "category": "INDEX",
-          "operationId": "op-0025",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "ALCOVE-SHELF-01-STRIP-02",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": -44,
-          "remainingLengthIn": 119.875,
-          "rollerContacts": [
-            true,
-            true
-          ],
-          "operationId": "op-0026",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-01-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0027",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-01-STRIP-02",
-          "seconds": 0.5,
-          "category": "SAW",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0028",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-01-STRIP-02",
-          "seconds": 2.025,
-          "category": "SAW",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.25,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0029",
-          "resource": "SAW-0",
-          "separatesPartId": "ALCOVE-SHELF-01-STRIP-02"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-01-STRIP-02",
-          "seconds": 1.625,
-          "category": "SAW",
-          "axis": "S",
-          "from": 8.25,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0030",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-01-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0031",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-01-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0032",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "ALCOVE-SHELF-01-STRIP-02",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0033",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-02-STRIP-02",
-          "seconds": 5.75,
-          "category": "INDEX",
-          "axis": "C",
-          "from": 0,
-          "target": -44,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0034",
-          "resource": "FEED"
-        },
-        {
-          "kind": "VERIFY_POSITION_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-02-STRIP-02",
-          "category": "INDEX",
-          "operationId": "op-0035",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "ALCOVE-SHELF-02-STRIP-02",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": -44,
-          "remainingLengthIn": 75.75,
-          "rollerContacts": [
-            true,
-            false
-          ],
-          "operationId": "op-0036",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-02-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0037",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-02-STRIP-02",
-          "seconds": 0.5,
-          "category": "SAW",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0038",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-02-STRIP-02",
-          "seconds": 2.025,
-          "category": "SAW",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.25,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0039",
-          "resource": "SAW-0",
-          "separatesPartId": "ALCOVE-SHELF-02-STRIP-02"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-02-STRIP-02",
-          "seconds": 1.625,
-          "category": "SAW",
-          "axis": "S",
-          "from": 8.25,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0040",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-02-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0041",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-02-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0042",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "ALCOVE-SHELF-02-STRIP-02",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0043",
-          "resource": "FEED"
-        },
-        {
-          "kind": "RELEASE_AND_LABEL",
-          "seconds": 24,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "RELEASE",
-          "operationId": "op-0044",
-          "resource": "FEED"
-        }
-      ],
-      "status": "COMPLETED",
-      "endPose": {
-        "C": 0,
-        "Y": 7.25,
-        "A": 0,
-        "S": 0,
-        "Z": 1,
-        "RZ": 1
-      },
-      "stockWidthIn": 7.25,
-      "stockThicknessIn": 0.75
-    },
-    {
-      "boardIndex": 0,
-      "storeSku": "S1-STUDY-PINE-1X8-120",
-      "parentIn": 120,
-      "partEnvelopeIn": 88,
-      "kerfIn": 0.375,
-      "remnantIn": 31.625,
-      "scrapIn": 0,
-      "seconds": 253.33034722222226,
-      "nominalSeconds": 253.33034722222226,
-      "parts": [
-        {
-          "partId": "ALCOVE-SHELF-03-STRIP-02",
-          "nominalLengthIn": 44,
-          "actualLengthIn": 44,
-          "lengthErrorIn": 0,
-          "nominalWidthIn": 6.75,
-          "actualWidthIn": 6.75,
-          "widthErrorIn": 0,
-          "featureErrorsIn": [],
-          "conforming": true,
-          "rejectCause": null
-        },
-        {
-          "partId": "ALCOVE-SHELF-04-STRIP-02",
-          "nominalLengthIn": 44,
-          "actualLengthIn": 44,
-          "lengthErrorIn": 0,
-          "nominalWidthIn": 6.75,
-          "actualWidthIn": 6.75,
-          "widthErrorIn": 0,
-          "featureErrorsIn": [],
-          "conforming": true,
-          "rejectCause": null
-        }
-      ],
-      "stop": null,
-      "datumCInvalidProductions": 0,
-      "oneRollerScreens": 3,
-      "gaps": [
-        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
-        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
-        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
-        "CLEANUP_ALLOWANCE_UNRESOLVED"
-      ],
-      "events": [
-        {
-          "kind": "MOVE",
-          "subject": "NEXT_STOCK_CLEARANCE",
-          "seconds": 0,
-          "category": "INDEX",
-          "axis": "Z",
-          "from": 1,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0001",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "NEXT_STOCK_CLEARANCE",
-          "seconds": 0,
-          "category": "INDEX",
-          "axis": "RZ",
-          "from": 1,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0002",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "LOAD_AND_SEAT",
-          "seconds": 36,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "LOAD",
-          "operationId": "op-0003",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CLAMP_ALLOWANCE",
-          "seconds": 0.25,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "INDEX",
-          "operationId": "op-0004",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0005",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 0.5,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0006",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 2.1638888888888888,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.75,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0007",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 1.7083333333333333,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 8.75,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0008",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0009",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0010",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0011",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 0,
-          "category": "MILL",
-          "axis": "Y",
-          "from": 7.25,
-          "target": 7.25,
-          "velocity": 4,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0012",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "ROUTER_READY_ALLOWANCE",
-          "seconds": 0.5,
-          "subject": "FAR_EDGE",
-          "category": "MILL",
-          "operationId": "op-0013",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 4.75,
-          "category": "MILL",
-          "axis": "C",
-          "from": 0,
-          "target": 36,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0014",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "FAR_EDGE",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": 36,
-          "remainingLengthIn": 119.875,
-          "rollerContacts": [
-            false,
-            true
-          ],
-          "operationId": "op-0015",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 0.25,
-          "category": "MILL",
-          "axis": "RZ",
-          "from": 1,
-          "target": 0.75,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0016",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 1.9,
-          "category": "MILL",
-          "axis": "RZ",
-          "from": 0.75,
-          "target": 0,
-          "velocity": 0.4,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0017",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "ROUTER_CUT",
-          "seconds": 149.86875,
-          "subject": "FAR_EDGE",
-          "category": "MILL",
-          "axis": "C",
-          "from": 36,
-          "target": -83.875,
-          "velocity": 0.8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0018",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "FAR_EDGE",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": -83.875,
-          "remainingLengthIn": 119.875,
-          "rollerContacts": [
-            true,
-            false
-          ],
-          "operationId": "op-0019",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 0.625,
-          "category": "MILL",
-          "axis": "RZ",
-          "from": 0,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0020",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 10.734375,
-          "category": "MILL",
-          "axis": "C",
-          "from": -83.875,
-          "target": 0,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0021",
-          "resource": "FEED"
-        },
-        {
-          "kind": "FEATURE_COVERED_BY_PARENT_EDGE_PREPARATION",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-03-STRIP-02-EDGE",
-          "category": "MILL",
-          "answersFeatureId": "ALCOVE-SHELF-03-STRIP-02-EDGE",
-          "operationId": "op-0022",
-          "resource": "FEED"
-        },
-        {
-          "kind": "FEATURE_COVERED_BY_PARENT_EDGE_PREPARATION",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-04-STRIP-02-EDGE",
-          "category": "MILL",
-          "answersFeatureId": "ALCOVE-SHELF-04-STRIP-02-EDGE",
-          "operationId": "op-0023",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-03-STRIP-02",
-          "seconds": 5.75,
-          "category": "INDEX",
-          "axis": "C",
-          "from": 0,
-          "target": -44,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0024",
-          "resource": "FEED"
-        },
-        {
-          "kind": "VERIFY_POSITION_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-03-STRIP-02",
-          "category": "INDEX",
-          "operationId": "op-0025",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "ALCOVE-SHELF-03-STRIP-02",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": -44,
-          "remainingLengthIn": 119.875,
-          "rollerContacts": [
-            true,
-            true
-          ],
-          "operationId": "op-0026",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-03-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0027",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-03-STRIP-02",
-          "seconds": 0.5,
-          "category": "SAW",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0028",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-03-STRIP-02",
-          "seconds": 2.025,
-          "category": "SAW",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.25,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0029",
-          "resource": "SAW-0",
-          "separatesPartId": "ALCOVE-SHELF-03-STRIP-02"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-03-STRIP-02",
-          "seconds": 1.625,
-          "category": "SAW",
-          "axis": "S",
-          "from": 8.25,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0030",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-03-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0031",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-03-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0032",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "ALCOVE-SHELF-03-STRIP-02",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0033",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-04-STRIP-02",
-          "seconds": 5.75,
-          "category": "INDEX",
-          "axis": "C",
-          "from": 0,
-          "target": -44,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0034",
-          "resource": "FEED"
-        },
-        {
-          "kind": "VERIFY_POSITION_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-04-STRIP-02",
-          "category": "INDEX",
-          "operationId": "op-0035",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "ALCOVE-SHELF-04-STRIP-02",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": -44,
-          "remainingLengthIn": 75.75,
-          "rollerContacts": [
-            true,
-            false
-          ],
-          "operationId": "op-0036",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-04-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0037",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-04-STRIP-02",
-          "seconds": 0.5,
-          "category": "SAW",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0038",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-04-STRIP-02",
-          "seconds": 2.025,
-          "category": "SAW",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.25,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0039",
-          "resource": "SAW-0",
-          "separatesPartId": "ALCOVE-SHELF-04-STRIP-02"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-04-STRIP-02",
-          "seconds": 1.625,
-          "category": "SAW",
-          "axis": "S",
-          "from": 8.25,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0040",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-04-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0041",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-04-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0042",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "ALCOVE-SHELF-04-STRIP-02",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0043",
-          "resource": "FEED"
-        },
-        {
-          "kind": "RELEASE_AND_LABEL",
-          "seconds": 24,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "RELEASE",
-          "operationId": "op-0044",
-          "resource": "FEED"
-        }
-      ],
-      "status": "COMPLETED",
-      "endPose": {
-        "C": 0,
-        "Y": 7.25,
-        "A": 0,
-        "S": 0,
-        "Z": 1,
-        "RZ": 1
-      },
-      "stockWidthIn": 7.25,
-      "stockThicknessIn": 0.75
-    },
-    {
-      "boardIndex": 0,
-      "storeSku": "S1-STUDY-PINE-1X8-120",
-      "parentIn": 120,
-      "partEnvelopeIn": 44,
-      "kerfIn": 0.25,
-      "remnantIn": 75.75,
-      "scrapIn": 0,
-      "seconds": 243.32034722222224,
-      "nominalSeconds": 243.32034722222224,
-      "parts": [
-        {
-          "partId": "ALCOVE-SHELF-05-STRIP-02",
-          "nominalLengthIn": 44,
-          "actualLengthIn": 44,
-          "lengthErrorIn": 0,
-          "nominalWidthIn": 6.75,
-          "actualWidthIn": 6.75,
-          "widthErrorIn": 0,
-          "featureErrorsIn": [],
-          "conforming": true,
-          "rejectCause": null
-        }
-      ],
-      "stop": null,
-      "datumCInvalidProductions": 0,
-      "oneRollerScreens": 2,
-      "gaps": [
-        "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
-        "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
-        "SAW_STROKE_IS_VIRTUAL_BENCHMARK",
-        "CLEANUP_ALLOWANCE_UNRESOLVED"
-      ],
-      "events": [
-        {
-          "kind": "MOVE",
-          "subject": "NEXT_STOCK_CLEARANCE",
-          "seconds": 0,
-          "category": "INDEX",
-          "axis": "Z",
-          "from": 1,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0001",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "NEXT_STOCK_CLEARANCE",
-          "seconds": 0,
-          "category": "INDEX",
-          "axis": "RZ",
-          "from": 1,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0002",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "LOAD_AND_SEAT",
-          "seconds": 36,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "LOAD",
-          "operationId": "op-0003",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CLAMP_ALLOWANCE",
-          "seconds": 0.25,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "INDEX",
-          "operationId": "op-0004",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0005",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 0.5,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0006",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 2.1638888888888888,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.75,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0007",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "REFERENCE_CUT",
-          "seconds": 1.7083333333333333,
-          "category": "REFERENCE",
-          "axis": "S",
-          "from": 8.75,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0008",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0009",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "operationId": "op-0010",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "REFERENCE_CUT",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0011",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 0,
-          "category": "MILL",
-          "axis": "Y",
-          "from": 7.25,
-          "target": 7.25,
-          "velocity": 4,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0012",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "ROUTER_READY_ALLOWANCE",
-          "seconds": 0.5,
-          "subject": "FAR_EDGE",
-          "category": "MILL",
-          "operationId": "op-0013",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 4.75,
-          "category": "MILL",
-          "axis": "C",
-          "from": 0,
-          "target": 36,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0014",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "FAR_EDGE",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": 36,
-          "remainingLengthIn": 119.875,
-          "rollerContacts": [
-            false,
-            true
-          ],
-          "operationId": "op-0015",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 0.25,
-          "category": "MILL",
-          "axis": "RZ",
-          "from": 1,
-          "target": 0.75,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0016",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 1.9,
-          "category": "MILL",
-          "axis": "RZ",
-          "from": 0.75,
-          "target": 0,
-          "velocity": 0.4,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0017",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "ROUTER_CUT",
-          "seconds": 149.86875,
-          "subject": "FAR_EDGE",
-          "category": "MILL",
-          "axis": "C",
-          "from": 36,
-          "target": -83.875,
-          "velocity": 0.8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0018",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "FAR_EDGE",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": -83.875,
-          "remainingLengthIn": 119.875,
-          "rollerContacts": [
-            true,
-            false
-          ],
-          "operationId": "op-0019",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 0.625,
-          "category": "MILL",
-          "axis": "RZ",
-          "from": 0,
-          "target": 1,
-          "velocity": 2,
-          "acceleration": 16,
-          "jerk": null,
-          "operationId": "op-0020",
-          "resource": "TOOL-36"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "FAR_EDGE",
-          "seconds": 10.734375,
-          "category": "MILL",
-          "axis": "C",
-          "from": -83.875,
-          "target": 0,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0021",
-          "resource": "FEED"
-        },
-        {
-          "kind": "FEATURE_COVERED_BY_PARENT_EDGE_PREPARATION",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-05-STRIP-02-EDGE",
-          "category": "MILL",
-          "answersFeatureId": "ALCOVE-SHELF-05-STRIP-02-EDGE",
-          "operationId": "op-0022",
-          "resource": "FEED"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-05-STRIP-02",
-          "seconds": 5.75,
-          "category": "INDEX",
-          "axis": "C",
-          "from": 0,
-          "target": -44,
-          "velocity": 8,
-          "acceleration": 32,
-          "jerk": null,
-          "operationId": "op-0023",
-          "resource": "FEED"
-        },
-        {
-          "kind": "VERIFY_POSITION_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-05-STRIP-02",
-          "category": "INDEX",
-          "operationId": "op-0024",
-          "resource": "FEED"
-        },
-        {
-          "kind": "CONTROL_SCREEN",
-          "subject": "ALCOVE-SHELF-05-STRIP-02",
-          "seconds": 0,
-          "category": "INDEX",
-          "nominalCIn": -44,
-          "remainingLengthIn": 119.875,
-          "rollerContacts": [
-            true,
-            true
-          ],
-          "operationId": "op-0025",
-          "resource": "FEED"
-        },
-        {
-          "kind": "SAW_ON",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-05-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0026",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-05-STRIP-02",
-          "seconds": 0.5,
-          "category": "SAW",
-          "axis": "S",
-          "from": 0,
-          "target": 1.5,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0027",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-05-STRIP-02",
-          "seconds": 2.025,
-          "category": "SAW",
-          "axis": "S",
-          "from": 1.5,
-          "target": 8.25,
-          "velocity": 3.6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0028",
-          "resource": "SAW-0",
-          "separatesPartId": "ALCOVE-SHELF-05-STRIP-02"
-        },
-        {
-          "kind": "MOVE",
-          "subject": "ALCOVE-SHELF-05-STRIP-02",
-          "seconds": 1.625,
-          "category": "SAW",
-          "axis": "S",
-          "from": 8.25,
-          "target": 0,
-          "velocity": 6,
-          "acceleration": 24,
-          "jerk": null,
-          "operationId": "op-0029",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF_ALLOWANCE",
-          "seconds": 0.05,
-          "subject": "ALCOVE-SHELF-05-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0030",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "SAW_OFF",
-          "seconds": 0,
-          "subject": "ALCOVE-SHELF-05-STRIP-02",
-          "category": "SAW",
-          "operationId": "op-0031",
-          "resource": "SAW-0"
-        },
-        {
-          "kind": "NOMINAL_DATUM_CAPTURE",
-          "seconds": 0.01,
-          "subject": "ALCOVE-SHELF-05-STRIP-02",
-          "category": "REFERENCE",
-          "establishesDatum": true,
-          "operationId": "op-0032",
-          "resource": "FEED"
-        },
-        {
-          "kind": "RELEASE_AND_LABEL",
-          "seconds": 24,
-          "subject": "S1-STUDY-PINE-1X8-120",
-          "category": "RELEASE",
-          "operationId": "op-0033",
-          "resource": "FEED"
-        }
-      ],
-      "status": "COMPLETED",
-      "endPose": {
-        "C": 0,
-        "Y": 7.25,
-        "A": 0,
-        "S": 0,
-        "Z": 1,
-        "RZ": 1
-      },
+      "featureRecords": [],
       "stockWidthIn": 7.25,
       "stockThicknessIn": 0.75
     }
@@ -3760,25 +3563,25 @@
   "resources": [
     {
       "id": "FEED",
-      "busySec": 744.3931249999996,
+      "busySec": 617.8731249999998,
       "blockedSec": 0,
-      "idleSec": 566.515972222222,
+      "idleSec": 497.67152777777665,
       "starvedSec": 0,
       "note": "Both registered rollers are one feed. A second board cannot enter until this board releases."
     },
     {
       "id": "SAW-0",
-      "busySec": 105.02222222222221,
+      "busySec": 96.17777777777775,
       "blockedSec": 0,
-      "idleSec": 1205.8868749999995,
+      "idleSec": 1019.3668749999988,
       "starvedSec": 0,
       "note": "Busy only while this station's axis is moving or its allowance is running."
     },
     {
       "id": "TOOL-36",
-      "busySec": 461.49375,
+      "busySec": 401.49375000000003,
       "blockedSec": 0,
-      "idleSec": 849.4153472222216,
+      "idleSec": 714.0509027777764,
       "starvedSec": 0,
       "note": "Busy only while this station's axis is moving or its allowance is running."
     },
@@ -3787,7 +3590,7 @@
       "busySec": 0,
       "idleSec": 0,
       "blockedSec": 0,
-      "starvedSec": 1310.9090972222216,
+      "starvedSec": 1115.5446527777765,
       "note": "Position is unresolved. No operation is assigned. Starved for the whole makespan."
     },
     {
@@ -3795,7 +3598,7 @@
       "busySec": 0,
       "idleSec": 0,
       "blockedSec": 0,
-      "starvedSec": 1310.9090972222216,
+      "starvedSec": 1115.5446527777765,
       "note": "Position is unresolved. No operation is assigned. Starved for the whole makespan."
     },
     {
@@ -3803,7 +3606,7 @@
       "busySec": 0,
       "idleSec": 0,
       "blockedSec": 0,
-      "starvedSec": 1310.9090972222216,
+      "starvedSec": 1115.5446527777765,
       "note": "Position is unresolved. No operation is assigned. Starved for the whole makespan."
     },
     {
@@ -3811,8 +3614,8 @@
       "busySec": 0,
       "idleSec": 0,
       "blockedSec": 0,
-      "starvedSec": 1310.9090972222216,
-      "note": "Historical or non-cutting station. Not an occupancy resource."
+      "starvedSec": 1115.5446527777765,
+      "note": "Historical or non-cutting station. Not an occupancy resource. Geometric position is not restraint."
     }
   ],
   "shiftSeconds": 28800,
@@ -3821,21 +3624,27 @@
   "yield": 1,
   "rejectCauses": {},
   "scrapIn": 0,
-  "remnantIn": 469,
-  "partsPerShift": 307.5728140527585,
+  "remnantIn": 229.25,
+  "partsPerShift": 361.43779542666095,
+  "geometricOneRollerOverlays": 14,
   "oneRollerScreens": 14,
+  "restraintEstablished": false,
   "conflicts": [
-    "Store One C3-FOLLOW-ONE-JOB.md states an 18 in cycle of 86.7691 s. The current store-one core.mjs evaluation does not. This twin follows the executable model.",
-    "SUPERVISED-LABORATORY-CELL-TRIAL proposes two saws and up to three routers. store-one core.mjs registers one saw at X=0 and one tool station at X=36. Unregistered positions stay unassigned."
+    "store-one catalog() base refuses MASTER-ALCOVE-ECONOMY with NO_MATCHING_BOARD_OFFERING.",
+    "store-one catalog() SELECT-1 returns modeled Q 379.04 and 1310.909097222219 s on ten S1-STUDY-PINE-1X8-120 parents. This plan is the reference-catalog answer: modeled Q 372.19 and 1115.5446527777765 s. Both are Store evaluations of the same definition. This replay consumes the reference plan, which is the verification fixture locked by store-one/20-manufacturing-verification/check.test.mjs.",
+    "Store One C3-FOLLOW-ONE-JOB.md states an 18 in cycle of 86.7691 s. The current store-one core.mjs evaluation does not. The executable model wins.",
+    "SUPERVISED-LABORATORY-CELL-TRIAL proposes two saws and up to three routers. store-one core.mjs registers one saw at X=0 and one tool station at X=36. A candidate coordinate does not adopt a second process."
   ],
   "unknowns": [
     "Cleanup allowance beyond the reference kerf is null.",
-    "Retained-face versus kerf transform is unregistered.",
-    "Jerk limits are unregistered. Motion is trapezoidal.",
-    "Bow, crook, width and slip magnitudes are unregistered. They run only from an explicit sensitivity file.",
+    "Retained-face versus kerf transform is unregistered. A coordinate reset is not that transform.",
+    "Jerk limits are unregistered. Motion is trapezoidal unless a finite jerk is passed as a candidate.",
+    "Bow, crook, width and slip magnitudes are unregistered candidate assumptions. A sensitivity fraction is not production yield.",
+    "Geometric overlap of a roller with the board span is not contact, traction, or restraint. Restraint evidence is unresolved.",
     "Automatic travel back to the saw after a lost Datum C is unregistered, so the twin rejects instead of inventing that move.",
     "Saw stroke is the virtual width/cos(theta) benchmark, not a measured slide.",
-    "Wheel X=30 is a historical nominal station, not an adopted timing input."
+    "Wheel X=30 is a historical nominal station, not an adopted timing input.",
+    "Agreement with a Store ledger is mathematical reproduction of a model, not a measured cycle and not physical validation."
   ],
   "kerfIn": 0.125,
   "stations": [

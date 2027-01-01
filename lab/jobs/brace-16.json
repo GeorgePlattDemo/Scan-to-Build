@@ -1,15 +1,16 @@
 {
-  "id": "brace-18",
-  "title": "Two 18 in SPF braces, parallel face miters, centered spots",
+  "id": "brace-16",
+  "title": "Two 16 in SPF braces, parallel 30 degree face miters, centered spots",
   "physicalRelease": false,
   "label": "modeled, not measured",
-  "source": "SUPERVISED-LABORATORY-CELL-TRIAL 18-inch variation and Charlotte-Report brace table. Angle 26.387799961243 deg is the trial's published magnitude, equal to asin(8/18). Spot X is 9 in. Store One has no 72 in parent; the engine selects SPF-2X4-8.",
+  "source": "Customer definition from store-one/15-dimensional-machine/brace.json. Parent assignment is the consumed reference-catalog Store plan, not a laboratory stock selection.",
+  "storePlan": "plans/reference-master-syo-16.json",
   "packages": [
     {
-      "packageId": "SYO-USER1-XBRACE-18",
+      "packageId": "SYO-USER1-XBRACE",
       "material": { "species": "spf", "form": "board", "nominalT": 2, "nominalW": 4, "grade": "construction" },
       "endCut": {
-        "angleDeg": 26.387799961243,
+        "angleDeg": 30,
         "endRelation": "parallel",
         "lengthDatum": "long-long-outer-edge",
         "plane": "miter-face"
@@ -20,12 +21,12 @@
       "parts": [
         {
           "partId": "PART-1",
-          "lengthIn": 18,
+          "lengthIn": 16,
           "spots": [
             {
               "featureId": "SPOT-1",
               "kind": "SPOT_ON_LOCATION",
-              "xIn": 9,
+              "xIn": 8,
               "locationRule": "CENTERED_ON_PART",
               "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
             }
@@ -34,12 +35,12 @@
         },
         {
           "partId": "PART-2",
-          "lengthIn": 18,
+          "lengthIn": 16,
           "spots": [
             {
               "featureId": "SPOT-2",
               "kind": "SPOT_ON_LOCATION",
-              "xIn": 9,
+              "xIn": 8,
               "locationRule": "CENTERED_ON_PART",
               "acrossWidthRule": "CENTERED_ON_WIDE_FACE"
             }

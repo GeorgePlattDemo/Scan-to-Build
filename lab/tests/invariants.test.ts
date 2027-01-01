@@ -5,24 +5,29 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { stockEnvelope } from "../src/cycle.js";
 import { loadCatalog, loadJob } from "../src/job.js";
-import { loadModel } from "../src/model.js";
+import { applyCandidate, loadModel, type CandidateConfiguration } from "../src/model.js";
+import { loadStorePlan } from "../src/plan.js";
 import { jerkAccelHalf, profileSeconds, trapezoidSeconds } from "../src/motion.js";
-import { assertAssignable, lengthClosingError, simulate, type FaultKind, type ProducedPart } from "../src/run.js";
+import { assertAssignable, lengthClosingError, simulate, type FaultKind, type ProducedPart, type Sensitivity } from "../src/run.js";
 import { Refusal } from "../src/refusal.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const model = loadModel(resolve(root, "config/cell.json"));
 const catalog = loadCatalog(resolve(root, "config/catalog.json"));
 
-function run(job: string, boards = 1, seed = 1, fault: FaultKind | null = null) {
+function run(jobName: string, boards = 1, seed = 1, fault: FaultKind | null = null, sensitivity: Sensitivity | null = null, candidate: CandidateConfiguration | null = null) {
+  const job = loadJob(resolve(root, "jobs", jobName + ".json"));
+  const storePlan = job.storePlan ? loadStorePlan(resolve(root, job.storePlan)) : null;
   return simulate({
-    model,
-    job: loadJob(resolve(root, "jobs", job + ".json")),
+    model: applyCandidate(model, candidate),
+    job,
     catalog,
     boards,
     seed,
-    sensitivity: null,
+    sensitivity,
     fault,
+    storePlan,
+    candidate,
   });
 }
 
@@ -58,7 +63,7 @@ test("unregistered station and operation are refused", () => {
   assert.throws(() => assertAssignable(model, "SAW-1"), (error: unknown) => error instanceof Refusal);
   const job = loadJob(resolve(root, "jobs/brace-16.json"));
   job.packages[0]?.requiredOps.push("THROUGH_HOLE");
-  assert.throws(() => simulate({ model, job, catalog, boards: 1, seed: 1, sensitivity: null, fault: null }), (error: unknown) => error instanceof Refusal && String(error).includes("UNREGISTERED_OPERATION"));
+  assert.throws(() => simulate({ model, job, catalog, boards: 1, seed: 1, sensitivity: null, fault: null, storePlan: null, candidate: null }), (error: unknown) => error instanceof Refusal && String(error).includes("UNREGISTERED_OPERATION"));
 });
 
 test("angle past the registered limit is refused", () => {
@@ -66,7 +71,8 @@ test("angle past the registered limit is refused", () => {
   const end = job.packages[0]?.endCut;
   if (!end) throw new Error("missing");
   end.angleDeg = 46;
-  assert.throws(() => simulate({ model, job, catalog, boards: 1, seed: 1, sensitivity: null, fault: null }), (error: unknown) => error instanceof Refusal && error.code === "END_ANGLE_OUTSIDE_MODEL");
+  const storePlan = loadStorePlan(resolve(root, job.storePlan ?? ""));
+  assert.throws(() => simulate({ model, job, catalog, boards: 1, seed: 1, sensitivity: null, fault: null, storePlan, candidate: null }), (error: unknown) => error instanceof Refusal && error.code === "END_ANGLE_OUTSIDE_MODEL");
 });
 
 test("nominal braces conserve length, keep datum, and do not resize parts", () => {
@@ -143,5 +149,86 @@ test("calibration stays inside half a second of the cited times", () => {
   for (const item of targets.cases) {
     const result = run(item.job);
     assert.ok(Math.abs(result.nominalJobSeconds - item.citedSeconds) <= targets.toleranceSec);
+    assert.equal(result.evidenceClass, "simulated");
+    assert.equal(result.storeComparison?.evidenceClass, "calculated-reproduction-of-store-ledger");
   }
+});
+
+test("baseline replays the Store plan and does not re-select stock", () => {
+  const reference = run("brace-16");
+  const baseCatalog = run("brace-16-store-one-catalog");
+  assert.equal(reference.allocationAuthority, "STORE_VERIFIED_PLAN");
+  assert.equal(baseCatalog.allocationAuthority, "STORE_VERIFIED_PLAN");
+  assert.equal(reference.boards[0]?.storeSku, "STB-ZERO-SPF-2X4-60-001");
+  assert.equal(baseCatalog.boards[0]?.storeSku, "SPF-2X4-8");
+  assert.ok(reference.storeComparison && Math.abs(reference.storeComparison.deltaSec) < 1e-6);
+  assert.equal(reference.restraintEstablished, false);
+  const alcove = run("alcove");
+  const select = run("alcove-select-1");
+  assert.equal(alcove.boards.length, 8);
+  assert.equal(select.boards.length, 10);
+  assert.ok(alcove.storeComparison && Math.abs(alcove.storeComparison.deltaSec) < 1e-4);
+  assert.notEqual(alcove.nominalJobSeconds, select.nominalJobSeconds);
+});
+
+test("spot error is recorded at the spot operation, not copied from the later cut", () => {
+  const result = run("brace-16");
+  const board = result.boards[0];
+  if (!board) throw new Error("missing");
+  const spot = board.featureRecords.find((record) => record.featureId === "SPOT-1");
+  const part = board.parts.find((item) => item.partId === "PART-1");
+  assert.ok(spot && part);
+  assert.equal(part?.featureErrorsIn[0]?.operationId, spot?.operationId);
+  assert.ok(spot && !spot.operationId.startsWith("safe"));
+  const saw = board.events.find((event) => event.separatesPartId === "PART-1");
+  assert.notEqual(spot?.operationId, saw?.operationId);
+  const sensitivity = JSON.parse(readFileSync(resolve(root, "config/sensitivity.json"), "utf8")) as Sensitivity;
+  sensitivity.slipInPerInchAtTwoRoller = 0.0002;
+  sensitivity.contactLossBowIn = 100;
+  let separated = false;
+  for (let seed = 1; seed <= 40 && !separated; seed += 1) {
+    const varied = run("brace-16", 1, seed, null, sensitivity);
+    const variedBoard = varied.boards[0];
+    const variedPart = variedBoard?.parts.find((item) => item.partId === "PART-1" && item.rejectCause !== "NOT_SEPARATED" && item.rejectCause !== "LOST_REFERENCE" && item.rejectCause !== "CANDIDATE_LOST_TRACTION");
+    const variedSpot = variedPart?.featureErrorsIn.find((feature) => feature.featureId === "SPOT-1");
+    if (variedPart && variedSpot && Math.abs(variedSpot.alongIn - variedPart.lengthErrorIn) > 1e-9) separated = true;
+  }
+  assert.equal(separated, true);
+});
+
+test("a changed length does not move an unrelated spot", () => {
+  const job = loadJob(resolve(root, "jobs/brace-16.json"));
+  const original = JSON.parse(JSON.stringify(job)) as typeof job;
+  const part = job.packages[0]?.parts[0];
+  if (!part) throw new Error("missing");
+  part.lengthIn = 17;
+  assert.equal(job.packages[0]?.endCut.angleDeg, original.packages[0]?.endCut.angleDeg);
+  assert.equal(job.packages[0]?.parts[1]?.lengthIn, 16);
+  assert.equal(part.spots[0]?.xIn, 8);
+  const storePlan = loadStorePlan(resolve(root, job.storePlan ?? ""));
+  assert.throws(() => simulate({ model, job, catalog, boards: 1, seed: 1, sensitivity: null, fault: null, storePlan, candidate: null }), (error: unknown) => error instanceof Refusal && error.code === "CENTERED_SPOT_LOCATION_MISMATCH");
+});
+
+test("a candidate tool position is not adopted and does change the calculated index", () => {
+  const candidate = JSON.parse(readFileSync(resolve(root, "config/candidate-tool-x-48.json"), "utf8")) as CandidateConfiguration;
+  const baseline = run("brace-16");
+  const moved = run("brace-16", 1, 1, null, null, candidate);
+  assert.equal(moved.configuration.adopted, false);
+  assert.equal(moved.configuration.authority, "CANDIDATE_ASSUMPTION");
+  assert.ok(Math.abs(moved.nominalJobSeconds - baseline.nominalJobSeconds) > 0.01);
+  const saw = JSON.parse(readFileSync(resolve(root, "config/candidate-saw-1-x-72.json"), "utf8")) as CandidateConfiguration;
+  const placed = run("brace-16", 1, 1, null, null, saw);
+  assert.equal(placed.nominalJobSeconds, baseline.nominalJobSeconds);
+  const station = placed.stations.find((item) => item.id === "SAW-1");
+  assert.equal(station?.xIn, 72);
+  assert.equal(station?.assignable, false);
+  assert.ok((placed.resources.find((item) => item.id === "SAW-1")?.starvedSec ?? 0) > 0);
+});
+
+test("critical-fit observations do not invent a manufacturing plan", () => {
+  const result = run("critical-fit-alcove");
+  assert.equal(result.allocationAuthority, "UNRESOLVED_NO_PLAN");
+  assert.equal(result.boards.length, 0);
+  assert.equal(result.physicalRelease, false);
+  assert.ok(result.unknowns.some((line) => line.includes("does not invent")));
 });

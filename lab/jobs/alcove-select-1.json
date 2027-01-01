@@ -1,9 +1,10 @@
 {
-  "id": "alcove",
-  "title": "Five-shelf pine alcove, economy strips",
+  "id": "alcove-select-1",
+  "title": "Economy alcove replay of the SELECT-1 catalog plan",
   "physicalRelease": false,
   "label": "modeled, not measured",
-  "source": "store-zero/STORE-ZERO-MASTER.md \u00a78.3 MASTER-ALCOVE-ECONOMY cut packages. Nested only onto stock Store One actually offers.",
+  "source": "Same customer definition as alcove. Parent assignment is the SELECT-1 Store answer, which nests differently because that catalog offers one pine length. It does not replace the reference plan.",
+  "storePlan": "plans/store-one-select-alcove-economy.json",
   "packages": [
     {
       "packageId": "ALCOVE-UPRIGHT-PARENTS-8-TO-7.25",

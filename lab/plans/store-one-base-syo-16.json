@@ -1,0 +1,56 @@
+{
+  "authority": "STORE_VERIFIED_PLAN",
+  "nonAuthoritative": false,
+  "evidenceClass": "registered-modeled-capability",
+  "measured": false,
+  "physicalRelease": false,
+  "storeRevision": "aa56664fbdd90d3d7bfb3f659caf1361df3a2882",
+  "evaluatedBy": "store-one/14-manufacturing-core/core.mjs evaluateDefinition",
+  "catalog": "store-one/14-manufacturing-core/catalog.mjs edition base",
+  "storeStatus": "SUPPORTABLE",
+  "storeQUsd": 10.31,
+  "storeMachineSec": 86.51908661063948,
+  "storeNote": "Q and machine seconds are Store modeled results. They are not prices charged and not measured cycle times.",
+  "disagreements": [
+    "This is the current store-one base-catalog answer, not the reference-catalog answer. Modeled Q is 10.31 on SPF-2X4-8. The reference catalog answers 8.62 on a 60 in parent. Machine seconds match. Neither answer is a measured time."
+  ],
+  "parents": [
+    {
+      "packageId": "SYO-USER1-XBRACE",
+      "storeSku": "SPF-2X4-8",
+      "partIds": [
+        "PART-1",
+        "PART-2"
+      ],
+      "storeSeconds": 86.51908661063948,
+      "remainingLengthIn": 63.625,
+      "stock": {
+        "storeSku": "SPF-2X4-8",
+        "description": "SPF untreated",
+        "species": "spf",
+        "grade": "construction",
+        "form": "board",
+        "nominalT": 2,
+        "nominalW": 4,
+        "actualT": 1.5,
+        "actualW": 3.5,
+        "stockL_in": 96,
+        "sellingPriceUsd": 4.3,
+        "onHand": 12,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "MITER_LIMITED",
+          "SPOT_ON_LOCATION",
+          "MILL_LONGITUDINAL_PROFILE",
+          "MILL_END_PROFILE"
+        ],
+        "edition": "store-one-base",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    }
+  ]
+}

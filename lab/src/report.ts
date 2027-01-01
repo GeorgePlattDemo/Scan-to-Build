@@ -47,14 +47,14 @@ export function renderReport(run: RunResult): string {
 <body>
 <p class="banner">MODELED, NOT MEASURED · physicalRelease false · not a machine release</p>
 <h1>${run.jobId}</h1>
-<p>Seed ${run.seed}. Variation ${run.variationOn ? "on (" + (run.variationAuthority ?? "unregistered") + ")" : "off"}. Fault ${run.fault ?? "none"}.</p>
+<p>Seed ${run.seed}. ${run.yieldMeaning}. Allocation ${run.allocationAuthority}. Restraint established: ${run.restraintEstablished}. Configuration ${run.configuration.id} (${run.configuration.authority}, adopted ${run.configuration.adopted}).</p>
 <div class="grid">
   <div class="card">Nominal job seconds<b>${run.nominalJobSeconds.toFixed(6)}</b></div>
   <div class="card">Occupied seconds<b>${run.occupiedSeconds.toFixed(3)}</b></div>
-  <div class="card">Yield<b>${(run.yield * 100).toFixed(1)}%</b></div>
+  <div class="card">Simulated completion, not yield<b>${(run.yield * 100).toFixed(1)}%</b></div>
   <div class="card">Conforming / attempted<b>${run.conformingParts} / ${run.attemptedParts}</b></div>
   <div class="card">Parts per 8 h<b>${run.partsPerShift.toFixed(1)}</b></div>
-  <div class="card">One-roller screens<b>${run.oneRollerScreens}</b></div>
+  <div class="card">Geometric one-roller overlap<b>${run.geometricOneRollerOverlays}</b></div>
   <div class="card">Remnant in<b>${run.remnantIn.toFixed(3)}</b></div>
   <div class="card">Scrap in<b>${run.scrapIn.toFixed(3)}</b></div>
 </div>

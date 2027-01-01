@@ -7,16 +7,31 @@
   "variationOn": true,
   "variationAuthority": "UNREGISTERED_SENSITIVITY",
   "fault": null,
+  "allocationAuthority": "STORE_VERIFIED_PLAN",
+  "evidenceClass": "simulated",
+  "inputClass": "REGISTERED_MODEL",
+  "yieldMeaning": "SIMULATED_SENSITIVITY_FRACTION_NOT_PRODUCTION_YIELD",
+  "configuration": {
+    "id": "REGISTERED_D001_BASELINE",
+    "authority": "STORE_ONE_CREATE_MODEL",
+    "adopted": false
+  },
+  "storeComparison": {
+    "storeMachineSec": 86.51908661063948,
+    "derivedSec": 86.51908661063948,
+    "deltaSec": 0,
+    "evidenceClass": "calculated-reproduction-of-store-ledger"
+  },
   "nominalJobSeconds": 86.51908661063948,
   "occupiedSeconds": 349.95887060000786,
   "boards": [
     {
       "boardIndex": 0,
-      "storeSku": "SPF-2X4-8",
-      "parentIn": 96,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
       "partEnvelopeIn": 0,
       "kerfIn": 0.125,
-      "remnantIn": 95.875,
+      "remnantIn": 59.875,
       "scrapIn": 0,
       "seconds": 44.34452702825643,
       "nominalSeconds": 86.51908661063948,
@@ -60,10 +75,13 @@
           "RZ": null
         },
         "rollerContacts": null,
-        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED"
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "registered-screen"
       },
       "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 0,
       "oneRollerScreens": 0,
+      "restraintEstablished": false,
       "gaps": [
         "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
@@ -74,7 +92,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "LOAD",
           "operationId": "op-0001",
           "resource": "FEED"
@@ -96,7 +114,7 @@
         {
           "kind": "ANGLE_SETTLE",
           "seconds": 0.1,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "INDEX",
           "operationId": "op-0003",
           "resource": "SAW-0"
@@ -104,7 +122,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "INDEX",
           "operationId": "op-0004",
           "resource": "FEED"
@@ -217,16 +235,17 @@
         "Z": 1.75,
         "RZ": 1.75
       },
+      "featureRecords": [],
       "stockWidthIn": 3.5,
       "stockThicknessIn": 1.5
     },
     {
       "boardIndex": 1,
-      "storeSku": "SPF-2X4-8",
-      "parentIn": 96,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
       "partEnvelopeIn": 0,
       "kerfIn": 0.125,
-      "remnantIn": 95.875,
+      "remnantIn": 59.875,
       "scrapIn": 0,
       "seconds": 43.082552086595996,
       "nominalSeconds": 85.16908661063948,
@@ -241,7 +260,7 @@
           "widthErrorIn": -0.018995863423627135,
           "featureErrorsIn": [],
           "conforming": false,
-          "rejectCause": "LOST_CONTACT"
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
         },
         {
           "partId": "PART-2",
@@ -253,12 +272,12 @@
           "widthErrorIn": -0.018995863423627135,
           "featureErrorsIn": [],
           "conforming": false,
-          "rejectCause": "LOST_CONTACT"
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
         }
       ],
       "stop": {
         "operationId": "op-0014",
-        "reason": "LOST_CONTACT",
+        "reason": "CANDIDATE_LOST_TRACTION",
         "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
         "datumCValid": false,
         "pose": {
@@ -273,10 +292,13 @@
           false,
           true
         ],
-        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED"
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "candidate-assumption"
       },
       "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
       "oneRollerScreens": 1,
+      "restraintEstablished": false,
       "gaps": [
         "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
@@ -315,7 +337,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "LOAD",
           "operationId": "op-0003",
           "resource": "FEED"
@@ -323,7 +345,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "INDEX",
           "operationId": "op-0004",
           "resource": "FEED"
@@ -448,7 +470,7 @@
           "seconds": 0,
           "category": "INDEX",
           "nominalCIn": 28,
-          "remainingLengthIn": 95.875,
+          "remainingLengthIn": 59.875,
           "rollerContacts": [
             false,
             true
@@ -475,16 +497,17 @@
         "Z": 1.75,
         "RZ": 1.75
       },
+      "featureRecords": [],
       "stockWidthIn": 3.5,
       "stockThicknessIn": 1.5
     },
     {
       "boardIndex": 2,
-      "storeSku": "SPF-2X4-8",
-      "parentIn": 96,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
       "partEnvelopeIn": 0,
       "kerfIn": 0.125,
-      "remnantIn": 95.875,
+      "remnantIn": 59.875,
       "scrapIn": 0,
       "seconds": 43.09162153707326,
       "nominalSeconds": 84.48158661063948,
@@ -499,7 +522,7 @@
           "widthErrorIn": -0.019487493790359522,
           "featureErrorsIn": [],
           "conforming": false,
-          "rejectCause": "LOST_CONTACT"
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
         },
         {
           "partId": "PART-2",
@@ -511,12 +534,12 @@
           "widthErrorIn": -0.019487493790359522,
           "featureErrorsIn": [],
           "conforming": false,
-          "rejectCause": "LOST_CONTACT"
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
         }
       ],
       "stop": {
         "operationId": "op-0014",
-        "reason": "LOST_CONTACT",
+        "reason": "CANDIDATE_LOST_TRACTION",
         "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
         "datumCValid": false,
         "pose": {
@@ -531,10 +554,13 @@
           false,
           true
         ],
-        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED"
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "candidate-assumption"
       },
       "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
       "oneRollerScreens": 1,
+      "restraintEstablished": false,
       "gaps": [
         "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
@@ -573,7 +599,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "LOAD",
           "operationId": "op-0003",
           "resource": "FEED"
@@ -581,7 +607,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "INDEX",
           "operationId": "op-0004",
           "resource": "FEED"
@@ -706,7 +732,7 @@
           "seconds": 0,
           "category": "INDEX",
           "nominalCIn": 28,
-          "remainingLengthIn": 95.875,
+          "remainingLengthIn": 59.875,
           "rollerContacts": [
             false,
             true
@@ -733,16 +759,17 @@
         "Z": 1.75,
         "RZ": 1.75
       },
+      "featureRecords": [],
       "stockWidthIn": 3.5,
       "stockThicknessIn": 1.5
     },
     {
       "boardIndex": 3,
-      "storeSku": "SPF-2X4-8",
-      "parentIn": 96,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
       "partEnvelopeIn": 0,
       "kerfIn": 0.125,
-      "remnantIn": 95.875,
+      "remnantIn": 59.875,
       "scrapIn": 0,
       "seconds": 43.096473065608336,
       "nominalSeconds": 84.48158661063948,
@@ -757,7 +784,7 @@
           "widthErrorIn": -0.021672116815133702,
           "featureErrorsIn": [],
           "conforming": false,
-          "rejectCause": "LOST_CONTACT"
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
         },
         {
           "partId": "PART-2",
@@ -769,12 +796,12 @@
           "widthErrorIn": -0.021672116815133702,
           "featureErrorsIn": [],
           "conforming": false,
-          "rejectCause": "LOST_CONTACT"
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
         }
       ],
       "stop": {
         "operationId": "op-0014",
-        "reason": "LOST_CONTACT",
+        "reason": "CANDIDATE_LOST_TRACTION",
         "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
         "datumCValid": false,
         "pose": {
@@ -789,10 +816,13 @@
           false,
           true
         ],
-        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED"
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "candidate-assumption"
       },
       "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
       "oneRollerScreens": 1,
+      "restraintEstablished": false,
       "gaps": [
         "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
@@ -831,7 +861,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "LOAD",
           "operationId": "op-0003",
           "resource": "FEED"
@@ -839,7 +869,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "INDEX",
           "operationId": "op-0004",
           "resource": "FEED"
@@ -964,7 +994,7 @@
           "seconds": 0,
           "category": "INDEX",
           "nominalCIn": 28,
-          "remainingLengthIn": 95.875,
+          "remainingLengthIn": 59.875,
           "rollerContacts": [
             false,
             true
@@ -991,16 +1021,17 @@
         "Z": 1.75,
         "RZ": 1.75
       },
+      "featureRecords": [],
       "stockWidthIn": 3.5,
       "stockThicknessIn": 1.5
     },
     {
       "boardIndex": 4,
-      "storeSku": "SPF-2X4-8",
-      "parentIn": 96,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
       "partEnvelopeIn": 0,
       "kerfIn": 0.125,
-      "remnantIn": 95.875,
+      "remnantIn": 59.875,
       "scrapIn": 0,
       "seconds": 47.130238005557445,
       "nominalSeconds": 84.48158661063948,
@@ -1047,10 +1078,13 @@
           false,
           true
         ],
-        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED"
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "registered-screen"
       },
       "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
       "oneRollerScreens": 1,
+      "restraintEstablished": false,
       "gaps": [
         "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
@@ -1089,7 +1123,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "LOAD",
           "operationId": "op-0003",
           "resource": "FEED"
@@ -1097,7 +1131,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "INDEX",
           "operationId": "op-0004",
           "resource": "FEED"
@@ -1222,7 +1256,7 @@
           "seconds": 0,
           "category": "INDEX",
           "nominalCIn": 28,
-          "remainingLengthIn": 95.875,
+          "remainingLengthIn": 59.875,
           "rollerContacts": [
             false,
             true
@@ -1345,16 +1379,25 @@
         "Z": 1.75,
         "RZ": 1.75
       },
+      "featureRecords": [
+        {
+          "featureId": "SPOT-1",
+          "partId": "PART-1",
+          "operationId": "op-0019",
+          "alongIn": -0.00003007756408734963,
+          "acrossIn": 0.004878677361762607
+        }
+      ],
       "stockWidthIn": 3.5,
       "stockThicknessIn": 1.5
     },
     {
       "boardIndex": 5,
-      "storeSku": "SPF-2X4-8",
-      "parentIn": 96,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
       "partEnvelopeIn": 0,
       "kerfIn": 0.125,
-      "remnantIn": 95.875,
+      "remnantIn": 59.875,
       "scrapIn": 0,
       "seconds": 43.08819621247334,
       "nominalSeconds": 84.48158661063948,
@@ -1369,7 +1412,7 @@
           "widthErrorIn": -0.0323423044579938,
           "featureErrorsIn": [],
           "conforming": false,
-          "rejectCause": "LOST_CONTACT"
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
         },
         {
           "partId": "PART-2",
@@ -1381,12 +1424,12 @@
           "widthErrorIn": -0.0323423044579938,
           "featureErrorsIn": [],
           "conforming": false,
-          "rejectCause": "LOST_CONTACT"
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
         }
       ],
       "stop": {
         "operationId": "op-0014",
-        "reason": "LOST_CONTACT",
+        "reason": "CANDIDATE_LOST_TRACTION",
         "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
         "datumCValid": false,
         "pose": {
@@ -1401,10 +1444,13 @@
           false,
           true
         ],
-        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED"
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "candidate-assumption"
       },
       "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
       "oneRollerScreens": 1,
+      "restraintEstablished": false,
       "gaps": [
         "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
@@ -1443,7 +1489,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "LOAD",
           "operationId": "op-0003",
           "resource": "FEED"
@@ -1451,7 +1497,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "INDEX",
           "operationId": "op-0004",
           "resource": "FEED"
@@ -1576,7 +1622,7 @@
           "seconds": 0,
           "category": "INDEX",
           "nominalCIn": 28,
-          "remainingLengthIn": 95.875,
+          "remainingLengthIn": 59.875,
           "rollerContacts": [
             false,
             true
@@ -1603,16 +1649,17 @@
         "Z": 1.75,
         "RZ": 1.75
       },
+      "featureRecords": [],
       "stockWidthIn": 3.5,
       "stockThicknessIn": 1.5
     },
     {
       "boardIndex": 6,
-      "storeSku": "SPF-2X4-8",
-      "parentIn": 96,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
       "partEnvelopeIn": 0,
       "kerfIn": 0.125,
-      "remnantIn": 95.875,
+      "remnantIn": 59.875,
       "scrapIn": 0,
       "seconds": 42.99856068347888,
       "nominalSeconds": 84.48158661063948,
@@ -1656,10 +1703,13 @@
           "RZ": 1.75
         },
         "rollerContacts": null,
-        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED"
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "registered-screen"
       },
       "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 0,
       "oneRollerScreens": 0,
+      "restraintEstablished": false,
       "gaps": [
         "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
@@ -1698,7 +1748,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "LOAD",
           "operationId": "op-0003",
           "resource": "FEED"
@@ -1706,7 +1756,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "INDEX",
           "operationId": "op-0004",
           "resource": "FEED"
@@ -1819,16 +1869,17 @@
         "Z": 1.75,
         "RZ": 1.75
       },
+      "featureRecords": [],
       "stockWidthIn": 3.5,
       "stockThicknessIn": 1.5
     },
     {
       "boardIndex": 7,
-      "storeSku": "SPF-2X4-8",
-      "parentIn": 96,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
       "partEnvelopeIn": 0,
       "kerfIn": 0.125,
-      "remnantIn": 95.875,
+      "remnantIn": 59.875,
       "scrapIn": 0,
       "seconds": 43.126701980964135,
       "nominalSeconds": 84.48158661063948,
@@ -1843,7 +1894,7 @@
           "widthErrorIn": 0.015942902525619917,
           "featureErrorsIn": [],
           "conforming": false,
-          "rejectCause": "LOST_CONTACT"
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
         },
         {
           "partId": "PART-2",
@@ -1855,12 +1906,12 @@
           "widthErrorIn": 0.015942902525619917,
           "featureErrorsIn": [],
           "conforming": false,
-          "rejectCause": "LOST_CONTACT"
+          "rejectCause": "CANDIDATE_LOST_TRACTION"
         }
       ],
       "stop": {
         "operationId": "op-0014",
-        "reason": "LOST_CONTACT",
+        "reason": "CANDIDATE_LOST_TRACTION",
         "safeState": "FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF",
         "datumCValid": false,
         "pose": {
@@ -1875,10 +1926,13 @@
           false,
           true
         ],
-        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED"
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "candidate-assumption"
       },
       "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 1,
       "oneRollerScreens": 1,
+      "restraintEstablished": false,
       "gaps": [
         "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
@@ -1917,7 +1971,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "LOAD",
           "operationId": "op-0003",
           "resource": "FEED"
@@ -1925,7 +1979,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "INDEX",
           "operationId": "op-0004",
           "resource": "FEED"
@@ -2050,7 +2104,7 @@
           "seconds": 0,
           "category": "INDEX",
           "nominalCIn": 28,
-          "remainingLengthIn": 95.875,
+          "remainingLengthIn": 59.875,
           "rollerContacts": [
             false,
             true
@@ -2077,6 +2131,7 @@
         "Z": 1.75,
         "RZ": 1.75
       },
+      "featureRecords": [],
       "stockWidthIn": 3.5,
       "stockThicknessIn": 1.5
     }
@@ -2136,7 +2191,7 @@
       "idleSec": 0,
       "blockedSec": 0,
       "starvedSec": 349.95887060000797,
-      "note": "Historical or non-cutting station. Not an occupancy resource."
+      "note": "Historical or non-cutting station. Not an occupancy resource. Geometric position is not restraint."
     }
   ],
   "shiftSeconds": 28800,
@@ -2145,24 +2200,29 @@
   "yield": 0,
   "rejectCauses": {
     "LOST_REFERENCE": 6,
-    "LOST_CONTACT": 10
+    "CANDIDATE_LOST_TRACTION": 10
   },
   "scrapIn": 0,
-  "remnantIn": 767,
+  "remnantIn": 479,
   "partsPerShift": 0,
+  "geometricOneRollerOverlays": 6,
   "oneRollerScreens": 6,
+  "restraintEstablished": false,
   "conflicts": [
-    "Store One C3-FOLLOW-ONE-JOB.md states an 18 in cycle of 86.7691 s. The current store-one core.mjs evaluation does not. This twin follows the executable model.",
-    "SUPERVISED-LABORATORY-CELL-TRIAL proposes two saws and up to three routers. store-one core.mjs registers one saw at X=0 and one tool station at X=36. Unregistered positions stay unassigned."
+    "The same request on store-one catalog() base selects SPF-2X4-8 (96 in) at modeled Q 10.31. This plan is the reference-catalog answer: STB-ZERO-SPF-2X4-60-001 at modeled Q 8.62. Machine seconds match. The laboratory does not choose between them.",
+    "Store One C3-FOLLOW-ONE-JOB.md states an 18 in cycle of 86.7691 s. The current store-one core.mjs evaluation does not. The executable model wins.",
+    "SUPERVISED-LABORATORY-CELL-TRIAL proposes two saws and up to three routers. store-one core.mjs registers one saw at X=0 and one tool station at X=36. A candidate coordinate does not adopt a second process."
   ],
   "unknowns": [
     "Cleanup allowance beyond the reference kerf is null.",
-    "Retained-face versus kerf transform is unregistered.",
-    "Jerk limits are unregistered. Motion is trapezoidal.",
-    "Bow, crook, width and slip magnitudes are unregistered. They run only from an explicit sensitivity file.",
+    "Retained-face versus kerf transform is unregistered. A coordinate reset is not that transform.",
+    "Jerk limits are unregistered. Motion is trapezoidal unless a finite jerk is passed as a candidate.",
+    "Bow, crook, width and slip magnitudes are unregistered candidate assumptions. A sensitivity fraction is not production yield.",
+    "Geometric overlap of a roller with the board span is not contact, traction, or restraint. Restraint evidence is unresolved.",
     "Automatic travel back to the saw after a lost Datum C is unregistered, so the twin rejects instead of inventing that move.",
     "Saw stroke is the virtual width/cos(theta) benchmark, not a measured slide.",
-    "Wheel X=30 is a historical nominal station, not an adopted timing input."
+    "Wheel X=30 is a historical nominal station, not an adopted timing input.",
+    "Agreement with a Store ledger is mathematical reproduction of a model, not a measured cycle and not physical validation."
   ],
   "kerfIn": 0.125,
   "stations": [

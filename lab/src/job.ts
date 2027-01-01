@@ -73,6 +73,11 @@ export interface Job {
   physicalRelease: false;
   label: "modeled, not measured";
   source: string;
+  /** Relative to the lab root, for example plans/reference-master-syo-16.json. */
+  storePlan?: string;
+  /** UNRESOLVED means no manufacturing definition is being invented for this specimen. */
+  manufacturingDefinition?: "UNRESOLVED";
+  observations?: string[];
   packages: PackageSpec[];
   conflictParent?: ConflictParent;
   nonCellItems: Array<{ lineId: string; qty: number; note: string }>;
@@ -102,6 +107,12 @@ export function loadJob(path: string): Job {
   const raw = JSON.parse(readFileSync(path, "utf8")) as Job;
   need(raw.physicalRelease === false, "PHYSICAL_RELEASE_FORBIDDEN", raw.id ?? "job");
   need(typeof raw.id === "string" && raw.id.length > 0, "JOB_ID_REQUIRED", "job", "UNRESOLVED");
+  raw.nonCellItems ??= [];
+  raw.observations ??= [];
+  if (raw.manufacturingDefinition === "UNRESOLVED") {
+    raw.packages ??= [];
+    return raw;
+  }
   need(Array.isArray(raw.packages) && raw.packages.length > 0, "PACKAGES_REQUIRED", raw.id, "UNRESOLVED");
   for (const pkg of raw.packages) {
     for (const part of pkg.parts) {
@@ -115,7 +126,6 @@ export function loadJob(path: string): Job {
       }
     }
   }
-  raw.nonCellItems ??= [];
   return raw;
 }
 

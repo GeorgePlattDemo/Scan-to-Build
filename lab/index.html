@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D-001 laboratory cell — modeled, not measured</title>
+<style>
+  :root {
+    --ink: #1c1917;
+    --paper: #f4f0e6;
+    --panel: #fffdf8;
+    --line: #d6d3d1;
+    --banner: #7f1d1d;
+    --ok: #166534;
+    --bad: #b91c1c;
+    --amber: #b45309;
+    --steel: #1e3a5f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 15px/1.45 "Iowan Old Style", Palatino, Georgia, serif;
+  }
+  header.banner {
+    background: var(--banner);
+    color: #fff;
+    padding: 0.55rem 1rem;
+    letter-spacing: 0.04em;
+    font-variant: small-caps;
+  }
+  header.banner strong { letter-spacing: 0; font-variant: normal; }
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+  @media (max-width: 980px) {
+    main { grid-template-columns: 1fr; }
+  }
+  #stage { position: relative; min-height: 520px; background: #1c1917; }
+  #stage canvas { display: block; width: 100%; height: 100%; }
+  #watermark {
+    position: absolute; left: 0.6rem; bottom: 0.5rem; color: #faf7f2;
+    font-size: 12px; letter-spacing: 0.08em; pointer-events: none;
+  }
+  #readout {
+    position: absolute; left: 0.6rem; top: 0.5rem; color: #faf7f2;
+    font: 13px/1.35 ui-monospace, "Source Code Pro", monospace;
+    text-shadow: 0 1px 2px #000;
+  }
+  #datum-lamp {
+    position: absolute; right: 0.6rem; top: 0.5rem;
+    padding: 0.35rem 0.55rem; background: #292524; color: #fff; font-size: 13px;
+  }
+  #datum-lamp.on { background: var(--ok); }
+  #datum-lamp.off { background: var(--bad); }
+  section.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 0.75rem 0.85rem;
+  }
+  h1 { font-size: 1.25rem; margin: 0 0 0.2rem; }
+  h2 { font-size: 1rem; margin: 0.9rem 0 0.3rem; }
+  p { margin: 0.35rem 0; }
+  button, select, input[type="file"] { font: inherit; }
+  button, select {
+    background: #fff; border: 1px solid var(--line); padding: 0.25rem 0.45rem; cursor: pointer;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin: 0.35rem 0; }
+  #scrub { width: 100%; }
+  #ticks { position: relative; height: 10px; margin-top: 2px; }
+  #ticks i {
+    position: absolute; top: 0; width: 2px; height: 10px; background: var(--bad);
+  }
+  .bar { display: grid; grid-template-columns: 88px 1fr 72px; gap: 0.35rem; align-items: center; font-size: 13px; }
+  .bar span.track { background: #e7e5e4; height: 10px; }
+  .bar span.track b { display: block; height: 10px; }
+  ul { margin: 0.2rem 0 0.4rem 1.1rem; padding: 0; }
+  .muted { color: #57534e; font-size: 13px; }
+  #status { min-height: 1.2em; }
+</style>
+</head>
+<body>
+<header class="banner">Modeled, not measured · physicalRelease false · not a machine release and not controller code</header>
+<main>
+  <div>
+    <div id="stage">
+      <div id="readout">Load a run.</div>
+      <div id="datum-lamp" class="off">Datum C invalid</div>
+      <div id="watermark">MODELED, NOT MEASURED</div>
+    </div>
+    <section class="panel">
+      <div class="row">
+        <button id="play" type="button">Play</button>
+        <select id="rate">
+          <option value="1">1×</option>
+          <option value="10" selected>10×</option>
+          <option value="60">60×</option>
+        </select>
+        <span id="clock" class="muted">0.000 s</span>
+      </div>
+      <input id="scrub" type="range" min="0" max="1" step="0.001" value="0">
+      <div id="ticks" title="Fault markers"></div>
+      <p class="muted">Space plays. Arrow keys step half a second. Red ticks are fault events. The blade picture follows stroke axis S. That stroke is the virtual width/cos benchmark, not a measured slide. A spot is a shallow cone, not a finished hole.</p>
+    </section>
+  </div>
+  <section class="panel">
+    <h1>D-001 cell replay</h1>
+    <p class="muted">Stations are drawn only where the run file gives an X. A null X is not drawn at zero. A coordinate is not a scheduled process and not an adoption. A green roller is geometric overlap with the current board span. Overlap is not contact, traction, or restraint.</p>
+    <div class="row">
+      <select id="preset">
+        <option value="examples/brace-16-nominal.json">16 in brace, variation off</option>
+        <option value="examples/brace-18-nominal.json">18 in brace, variation off</option>
+        <option value="examples/alcove-nominal.json">Five-shelf alcove, variation off</option>
+        <option value="examples/brace-16-slip.json">16 in brace, injected slip</option>
+        <option value="examples/brace-16-variation-seed11.json">16 in brace, unregistered variation, 8 boards, seed 11</option>
+        <option value="examples/brace-16-candidate-tool-x-48.json">16 in brace, candidate tool X=48, not adopted</option>
+        <option value="examples/brace-16-candidate-saw-1-x-72.json">16 in brace, candidate SAW-1 X=72, not scheduled</option>
+      </select>
+      <button id="load-preset" type="button">Load</button>
+    </div>
+    <div class="row">
+      <input id="file" type="file" accept="application/json,.json">
+    </div>
+    <p id="status"></p>
+    <div id="report"></div>
+  </section>
+</main>
+<script src="vendor/three.min.js"></script>
+<script>
+const stage = document.getElementById("stage");
+const readout = document.getElementById("readout");
+const lamp = document.getElementById("datum-lamp");
+const scrub = document.getElementById("scrub");
+const clock = document.getElementById("clock");
+const ticks = document.getElementById("ticks");
+const report = document.getElementById("report");
+const statusEl = document.getElementById("status");
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+stage.insertBefore(renderer.domElement, stage.firstChild);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x292524);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 2000);
+camera.position.set(18, 42, 78);
+const hemi = new THREE.HemisphereLight(0xf5f0e6, 0x3f3a34, 1.1);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 0.85);
+sun.position.set(-30, 80, 40);
+scene.add(sun);
+
+scene.add(new THREE.Mesh(
+  new THREE.BoxGeometry(220, 0.4, 28),
+  new THREE.MeshStandardMaterial({ color: 0x44403c, roughness: 0.9 })
+)).position.set(40, -0.2, 8);
+scene.add(new THREE.Mesh(
+  new THREE.BoxGeometry(220, 5, 0.35),
+  new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.8 })
+)).position.set(40, 2.5, -0.2);
+
+const boardMat = new THREE.MeshStandardMaterial({ color: 0xc4a574, roughness: 0.75 });
+const stockMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), boardMat);
+scene.add(stockMesh);
+const datumMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c });
+const datumMark = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.2, 0.25), datumMat);
+scene.add(datumMark);
+const partRoot = new THREE.Group();
+scene.add(partRoot);
+const stationRoot = new THREE.Group();
+scene.add(stationRoot);
+
+const controls = { dragging: false };
+let yaw = 0.15;
+let pitch = 0.35;
+let radius = 130;
+const look = new THREE.Vector3(36, 2, 6);
+function placeCamera() {
+  const cp = Math.cos(pitch);
+  camera.position.set(
+    look.x + radius * cp * Math.sin(yaw),
+    look.y + radius * Math.sin(pitch),
+    look.z + radius * cp * Math.cos(yaw)
+  );
+  camera.lookAt(look);
+}
+placeCamera();
+renderer.domElement.addEventListener("pointerdown", (ev) => {
+  controls.dragging = true;
+  controls.x = ev.clientX;
+  controls.y = ev.clientY;
+});
+window.addEventListener("pointerup", () => { controls.dragging = false; });
+window.addEventListener("pointermove", (ev) => {
+  if (!controls.dragging) return;
+  yaw -= (ev.clientX - controls.x) * 0.005;
+  pitch = Math.max(0.05, Math.min(1.2, pitch + (ev.clientY - controls.y) * 0.005));
+  controls.x = ev.clientX;
+  controls.y = ev.clientY;
+  placeCamera();
+});
+renderer.domElement.addEventListener("wheel", (ev) => {
+  ev.preventDefault();
+  radius = Math.max(40, Math.min(280, radius + ev.deltaY * 0.08));
+  placeCamera();
+}, { passive: false });
+
+function resize() {
+  const w = stage.clientWidth;
+  const h = Math.max(520, stage.clientHeight);
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener("resize", resize);
+
+let run = null;
+let timeline = [];
+let total = 1;
+let faults = [];
+let t = 0;
+let playing = false;
+let lastStamp = 0;
+
+function num(v, fallback) {
+  return typeof v === "number" && Number.isFinite(v) ? v : fallback;
+}
+
+function build(next) {
+  if (!next || next.physicalRelease !== false || next.label !== "modeled, not measured" || !Array.isArray(next.boards)) {
+    throw new Error("This file is not a twin run with physicalRelease false.");
+  }
+  run = next;
+  timeline = [];
+  faults = [];
+  let cursor = 0;
+  const pose = { C: 0, Y: 0, A: 0, S: 0, Z: null, RZ: null };
+  let datum = false;
+  for (const board of run.boards) {
+    const events = board.events || [];
+    let remaining = num(board.parentIn, 0);
+    for (let i = 0; i < events.length; i += 1) {
+      const ev = events[i];
+      const startPose = {
+        C: pose.C, Y: pose.Y, A: pose.A, S: pose.S, Z: pose.Z, RZ: pose.RZ
+      };
+      if (ev.kind === "LOAD_AND_SEAT") {
+        pose.C = 0;
+        startPose.C = 0;
+        datum = false;
+        remaining = num(board.parentIn, 0);
+      }
+      const start = cursor;
+      const end = cursor + num(ev.seconds, 0);
+      const stoppedHere = board.stop && board.stop.operationId === ev.operationId;
+      timeline.push({
+        start, end, ev, board, startPose, datumAtStart: datum,
+        remainingAtStart: remaining, stoppedHere
+      });
+      if (ev.axis && typeof ev.target === "number") pose[ev.axis] = ev.target;
+      if (ev.establishesDatum && !stoppedHere) {
+        pose.C = 0;
+        datum = true;
+      }
+      if (ev.category === "FAULT") datum = false;
+      if (typeof ev.remainingLengthIn === "number") remaining = ev.remainingLengthIn;
+      if (ev.separatesPartId) {
+        const later = events.slice(i + 1).find((item) => typeof item.remainingLengthIn === "number");
+        remaining = later ? later.remainingLengthIn : num(board.remnantIn, remaining);
+      }
+      if (ev.category === "FAULT" || stoppedHere) {
+        faults.push({ t: start, reason: board.stop ? board.stop.reason : ev.kind, operationId: ev.operationId });
+      }
+      cursor = end;
+    }
+    if (board.endPose) {
+      pose.C = num(board.endPose.C, pose.C);
+      pose.Y = num(board.endPose.Y, pose.Y);
+      pose.A = num(board.endPose.A, pose.A);
+      pose.S = num(board.endPose.S, pose.S);
+      pose.Z = board.endPose.Z;
+      pose.RZ = board.endPose.RZ;
+    }
+  }
+  total = Math.max(cursor, 0.001);
+  scrub.max = String(total);
+  scrub.value = "0";
+  t = 0;
+  drawStations();
+  drawReport();
+  drawTicks();
+  seek(0);
+}
+
+function drawTicks() {
+  ticks.replaceChildren();
+  const seen = new Set();
+  for (const fault of faults) {
+    const key = fault.t.toFixed(3) + fault.reason;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const mark = document.createElement("i");
+    mark.style.left = ((fault.t / total) * 100) + "%";
+    mark.title = fault.reason + " @ " + fault.t.toFixed(2) + " s";
+    ticks.appendChild(mark);
+  }
+}
+
+function drawStations() {
+  while (stationRoot.children.length) stationRoot.remove(stationRoot.children[0]);
+  const stations = Array.isArray(run.stations) ? run.stations : [];
+  for (const station of stations) {
+    if (typeof station.xIn !== "number") continue;
+    const x = station.xIn;
+    if (station.role === "roller") {
+      const mesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.7, 0.7, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0x44403c, roughness: 0.5 })
+      );
+      mesh.rotation.x = Math.PI / 2;
+      mesh.position.set(x, 2.2, 8);
+      mesh.userData.role = "roller";
+      mesh.userData.xIn = x;
+      stationRoot.add(mesh);
+    } else if (station.role === "saw") {
+      const group = new THREE.Group();
+      group.position.set(x, 0, 0);
+      group.userData.role = "saw";
+      const steel = new THREE.MeshStandardMaterial({ color: 0x57534e, metalness: 0.35, roughness: 0.4 });
+      const postL = new THREE.Mesh(new THREE.BoxGeometry(1.2, 16, 1.2), steel);
+      postL.position.set(0, 8, -1);
+      const postR = new THREE.Mesh(new THREE.BoxGeometry(1.2, 16, 1.2), steel);
+      postR.position.set(0, 8, 16);
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.2, 18), steel);
+      beam.position.set(0, 16, 7.5);
+      const blade = new THREE.Mesh(
+        new THREE.CylinderGeometry(10, 10, 0.15, 40),
+        new THREE.MeshStandardMaterial({ color: 0xe7e5e4, metalness: 0.6, roughness: 0.25 })
+      );
+      blade.rotation.z = Math.PI / 2;
+      blade.name = "blade";
+      group.add(postL, postR, beam, blade);
+      stationRoot.add(group);
+    } else if (station.role === "spot-and-router") {
+      const group = new THREE.Group();
+      group.position.set(x, 0, 0);
+      group.userData.role = "tool";
+      const steel = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, metalness: 0.25, roughness: 0.45 });
+      const column = new THREE.Mesh(new THREE.BoxGeometry(2, 18, 2), steel);
+      column.position.set(0, 9, -1);
+      const drill = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.09, 0.09, 3, 12),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b })
+      );
+      drill.name = "drill";
+      const bit = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.5, 0.5, 1.2, 16),
+        new THREE.MeshStandardMaterial({ color: 0x93c5fd })
+      );
+      bit.name = "bit";
+      group.add(column, drill, bit);
+      stationRoot.add(group);
+    } else if (station.role === "measuring-wheel") {
+      const mesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.3, 1.3, 0.35, 24),
+        new THREE.MeshStandardMaterial({ color: 0xa8a29e, roughness: 0.6 })
+      );
+      mesh.rotation.z = Math.PI / 2;
+      mesh.position.set(x, 3, 4);
+      mesh.userData.role = "wheel";
+      stationRoot.add(mesh);
+    }
+  }
+}
+
+function clearParts() {
+  while (partRoot.children.length) {
+    const child = partRoot.children[0];
+    partRoot.remove(child);
+    if (child.geometry) child.geometry.dispose();
+    if (child.material && child.material.dispose) child.material.dispose();
+  }
+}
+
+function sampleAt(time) {
+  let frame = timeline[0];
+  for (const item of timeline) {
+    if (time + 1e-9 >= item.start) frame = item;
+    else break;
+  }
+  if (!frame) return null;
+  const ev = frame.ev;
+  const span = Math.max(frame.end - frame.start, 0);
+  const u = span === 0 ? 1 : Math.min(1, Math.max(0, (time - frame.start) / span));
+  const pose = { ...frame.startPose };
+  if (ev.axis && typeof ev.from === "number" && typeof ev.target === "number") {
+    pose[ev.axis] = ev.from + (ev.target - ev.from) * u;
+  }
+  let remaining = frame.remainingAtStart;
+  let datum = frame.datumAtStart;
+  if (frame.stoppedHere || ev.category === "FAULT") datum = false;
+  if (u >= 1 && ev.establishesDatum && !frame.stoppedHere) {
+    pose.C = 0;
+    datum = true;
+  }
+  if (u >= 1 && ev.separatesPartId) {
+    const later = (frame.board.events || []).find((item) => typeof item.remainingLengthIn === "number" && item.operationId > ev.operationId);
+    remaining = later ? later.remainingLengthIn : num(frame.board.remnantIn, remaining);
+  }
+  if (ev.category === "FAULT" && u > 0) datum = false;
+  return { frame, pose, remaining, datum, u };
+}
+
+function seek(time) {
+  t = Math.max(0, Math.min(total, time));
+  scrub.value = String(t);
+  clock.textContent = t.toFixed(3) + " s / " + total.toFixed(3) + " s";
+  const sample = sampleAt(t);
+  clearParts();
+  if (!sample || !run) {
+    readout.textContent = "No events.";
+    return;
+  }
+  const record = sample.frame.board;
+  const width = num(record.stockWidthIn, 3.5);
+  const thick = num(record.stockThicknessIn, 1.5);
+  const length = Math.max(sample.remaining, 0.05);
+  const c = num(sample.pose.C, 0);
+  stockMesh.scale.set(length, thick, width);
+  stockMesh.position.set(c + length / 2, thick / 2, width / 2);
+  datumMark.position.set(c, thick + 1.1, width / 2);
+  datumMat.color.set(sample.datum ? 0x166534 : 0xb91c1c);
+  lamp.className = sample.datum ? "on" : "off";
+  lamp.textContent = sample.datum ? "Datum C valid" : "Datum C invalid";
+
+  const seen = new Set();
+  let shown = 0;
+  for (const item of timeline) {
+    if (item.end > t + 1e-9) break;
+    if (!item.ev.separatesPartId || seen.has(item.board.boardIndex + ":" + item.ev.separatesPartId)) continue;
+    seen.add(item.board.boardIndex + ":" + item.ev.separatesPartId);
+    const part = (item.board.parts || []).find((p) => p.partId === item.ev.separatesPartId);
+    const pieceLength = Math.max(0.5, part ? num(part.nominalLengthIn, 0.5) : Math.abs(num(item.startPose.C, 1)));
+    const piece = new THREE.Mesh(new THREE.BoxGeometry(pieceLength, thick, width), boardMat.clone());
+    piece.material.color.set(0xa16207);
+    const cursor = 4 + shown * 2;
+    piece.position.set(cursor + pieceLength / 2, thick / 2, width + 6);
+    partRoot.add(piece);
+    shown += pieceLength;
+  }
+
+  stationRoot.traverse((obj) => {
+    if (obj.userData && obj.userData.role === "roller") {
+      const overlaps = obj.userData.xIn >= c - 1e-6 && obj.userData.xIn <= c + sample.remaining + 1e-6;
+      obj.material.color.set(overlaps ? 0x166534 : 0xb45309);
+      obj.position.y = thick + 0.7;
+    }
+    if (obj.name === "blade") {
+      const s = num(sample.pose.S, 0);
+      const angle = num(sample.pose.A, 0) * Math.PI / 180;
+      obj.parent.rotation.y = angle;
+      obj.position.set(0, Math.max(thick + 10 - s, 1), width / 2);
+    }
+    if (obj.name === "drill") {
+      const z = sample.pose.Z == null ? thick + 2 : sample.pose.Z;
+      obj.position.set(0, z + 1.5, num(sample.pose.Y, width / 2));
+    }
+    if (obj.name === "bit") {
+      const z = sample.pose.RZ == null ? thick + 2 : sample.pose.RZ;
+      obj.position.set(1.2, z + 0.6, num(sample.pose.Y, width / 2));
+    }
+  });
+
+  const ev = sample.frame.ev;
+  const stop = sample.frame.board.stop;
+  const faultText = stop && t + 1e-6 >= sample.frame.start && sample.frame.stoppedHere
+    ? " STOP " + stop.reason + " → " + stop.safeState + " / " + stop.recovery
+    : "";
+  readout.dataset.remaining = String(sample.remaining);
+  readout.dataset.datum = sample.datum ? "valid" : "invalid";
+  readout.textContent =
+    (sample.datum ? "Datum C valid" : "Datum C invalid") +
+    "  C " + c.toFixed(3) + " in" +
+    "  remaining " + Number(sample.remaining).toFixed(3) + " in" +
+    "  restraint " + (run.restraintEstablished === true ? "established" : "not established") +
+    "  " + run.jobId + "  board " + (record.boardIndex + 1) +
+    "  " + (ev.operationId || "") + " " + ev.kind + " " + (ev.subject || "") +
+    "  resource " + (ev.resource || "") + faultText;
+}
+
+function esc(value) {
+  return String(value).replace(/[&<>"]/g, (ch) => {
+    const names = { "&": "amp", "<": "lt", ">": "gt", "\"": "quot" };
+    return "&" + names[ch] + ";";
+  });
+}
+
+function drawReport() {
+  const resources = run.resources || [];
+  const maxR = Math.max(1, ...resources.flatMap((r) => [r.busySec, r.idleSec, r.blockedSec, r.starvedSec]));
+  const bar = (label, value, color) => {
+    const w = Math.max(0, Math.min(100, (value / maxR) * 100));
+    return '<div class="bar"><span>' + label + '</span><span class="track"><b style="width:' + w.toFixed(1) + '%;background:' + color + '"></b></span><span>' + value.toFixed(2) + '</span></div>';
+  };
+  const causes = Object.entries(run.rejectCauses || {});
+  const unresolved = (run.stations || []).filter((s) => typeof s.xIn !== "number");
+  const drawnUnscheduled = (run.stations || []).filter((s) => typeof s.xIn === "number" && s.assignable === false);
+  const errors = (run.boards || []).flatMap((b) => (b.parts || []).filter((p) => p.conforming || p.rejectCause === "OUT_OF_TOLERANCE").map((p) => p.lengthErrorIn));
+  const finite = errors.filter((n) => Number.isFinite(n));
+  const minE = finite.length ? Math.min(...finite) : 0;
+  const maxE = finite.length ? Math.max(...finite) : 0;
+  const cfg = run.configuration || {};
+  const cmp = run.storeComparison;
+  const parents = (run.boards || []).map((b) => esc(b.storeSku || "no sku") + " · parent " + Number(b.parentIn).toFixed(3) + " in · remnant " + Number(b.remnantIn).toFixed(3) + " in");
+  const features = (run.boards || []).flatMap((b) => (b.featureRecords || []).map((f) =>
+    esc(f.featureId) + " on " + esc(f.partId) + " at " + esc(f.operationId) + " · along " + Number(f.alongIn).toFixed(4) + " in · across " + Number(f.acrossIn).toFixed(4) + " in"));
+  report.innerHTML =
+    "<p><b>" + esc(run.jobId) + "</b> · seed " + esc(run.seed) +
+    " · variation " + (run.variationOn ? "on (" + esc(run.variationAuthority || "unregistered") + ")" : "off") +
+    " · fault " + esc(run.fault || "none") + "</p>" +
+    "<p>Allocation " + esc(run.allocationAuthority || "unspecified") +
+    " · configuration " + esc(cfg.id || "unspecified") +
+    " · authority " + esc(cfg.authority || "unspecified") +
+    " · adopted " + esc(cfg.adopted) +
+    " · input " + esc(run.inputClass || "unspecified") + "</p>" +
+    (cmp ? "<p>Store ledger " + Number(cmp.storeMachineSec).toFixed(6) + " s · derived " + Number(cmp.derivedSec).toFixed(6) +
+      " s · delta " + Number(cmp.deltaSec).toFixed(6) + " s · " + esc(cmp.evidenceClass) + ". Not a measured time.</p>" : "") +
+    "<p>Nominal " + Number(run.nominalJobSeconds).toFixed(3) + " s · occupied " + Number(run.occupiedSeconds).toFixed(3) +
+    " s · simulated completion " + (100 * Number(run.yield || 0)).toFixed(1) + "% (" + esc(run.yieldMeaning || "not production yield") + ") · " +
+    esc(run.conformingParts) + "/" + esc(run.attemptedParts) +
+    " · geometric one-roller overlap " + esc(run.geometricOneRollerOverlays ?? run.oneRollerScreens) +
+    " · restraint established " + esc(run.restraintEstablished) + "</p>" +
+    "<h2>Parents</h2>" + (parents.length ? "<ul>" + parents.map((p) => "<li>" + p + "</li>").join("") + "</ul>" : "<p>No parents. Nothing was invented.</p>") +
+    "<h2>Feature error at the producing operation</h2>" +
+    (features.length ? "<ul>" + features.map((f) => "<li>" + f + "</li>").join("") + "</ul>" : "<p class=\"muted\">No feature record in this file. A later cut length is not a spot error.</p>") +
+    "<h2>Length error, in</h2><p class=\"muted\">n=" + finite.length + " · min " + minE.toFixed(4) + " · max " + maxE.toFixed(4) + " · target ±0.03125. Separated parts only. Not a feature error.</p>" +
+    "<h2>Rejects</h2>" + (causes.length ? "<ul>" + causes.map(([k, v]) => "<li>" + esc(k) + ": " + esc(v) + "</li>").join("") + "</ul>" : "<p>None in this run.</p>") +
+    "<h2>Resources, seconds</h2>" +
+    resources.map((r) => "<p style=\"margin:0.45rem 0 0.15rem\"><b>" + esc(r.id) + "</b></p>" +
+      bar("busy", num(r.busySec, 0), "#1e3a5f") + bar("idle", num(r.idleSec, 0), "#a8a29e") +
+      bar("blocked", num(r.blockedSec, 0), "#b45309") + bar("starved", num(r.starvedSec, 0), "#7f1d1d") +
+      "<p class=\"muted\">" + esc(r.note || "") + "</p>").join("") +
+    "<h2>Drawn, not a scheduled process</h2>" +
+    (drawnUnscheduled.length ? "<ul>" + drawnUnscheduled.map((s) => "<li>" + esc(s.id) + " at X " + Number(s.xIn).toFixed(3) + " in — " + esc(s.status) + ". A coordinate is not adoption.</li>").join("") + "</ul>" : "<p>None. Every drawn station in this file is assignable, or no station has an X.</p>") +
+    "<h2>Not drawn</h2>" +
+    (unresolved.length ? "<ul>" + unresolved.map((s) => "<li>" + esc(s.id) + " — " + esc(s.status) + ", X unresolved</li>").join("") + "</ul>" : "<p>Every station in the file has an X.</p>") +
+    "<h2>Conflicts</h2><ul>" + (run.conflicts || []).map((c) => "<li>" + esc(c) + "</li>").join("") + "</ul>" +
+    "<h2>Unresolved</h2><ul>" + (run.unknowns || []).map((c) => "<li>" + esc(c) + "</li>").join("") + "</ul>";
+}
+
+function loop(stamp) {
+  const dt = lastStamp ? (stamp - lastStamp) / 1000 : 0;
+  lastStamp = stamp;
+  if (playing) {
+    t += dt * Number(document.getElementById("rate").value);
+    if (t >= total) { t = total; playing = false; document.getElementById("play").textContent = "Play"; }
+    seek(t);
+  }
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+
+document.getElementById("play").addEventListener("click", () => {
+  playing = !playing;
+  document.getElementById("play").textContent = playing ? "Pause" : "Play";
+  if (t >= total) t = 0;
+});
+scrub.addEventListener("input", () => { playing = false; document.getElementById("play").textContent = "Play"; seek(Number(scrub.value)); });
+window.addEventListener("keydown", (ev) => {
+  if (ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT")) return;
+  if (ev.code === "Space") { ev.preventDefault(); document.getElementById("play").click(); }
+  if (ev.code === "ArrowRight") seek(t + 0.5);
+  if (ev.code === "ArrowLeft") seek(t - 0.5);
+});
+
+async function loadUrl(url) {
+  statusEl.textContent = "Loading " + url;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Could not fetch " + url + " (" + response.status + "). Use the file picker if this page was opened from disk.");
+  build(await response.json());
+  statusEl.textContent = "Loaded " + url;
+}
+
+document.getElementById("load-preset").addEventListener("click", () => {
+  loadUrl(document.getElementById("preset").value).catch((error) => { statusEl.textContent = String(error.message || error); });
+});
+document.getElementById("file").addEventListener("change", async (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  try {
+    build(JSON.parse(await file.text()));
+    statusEl.textContent = "Loaded " + file.name;
+  } catch (error) {
+    statusEl.textContent = String(error.message || error);
+  }
+});
+
+resize();
+requestAnimationFrame(loop);
+loadUrl(document.getElementById("preset").value).catch((error) => { statusEl.textContent = String(error.message || error); });
+</script>
+</body>
+</html>

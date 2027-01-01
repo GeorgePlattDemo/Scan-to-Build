@@ -1,0 +1,57 @@
+{
+  "authority": "STORE_VERIFIED_PLAN",
+  "nonAuthoritative": false,
+  "evidenceClass": "registered-modeled-capability",
+  "measured": false,
+  "physicalRelease": false,
+  "storeRevision": "aa56664fbdd90d3d7bfb3f659caf1361df3a2882",
+  "evaluatedBy": "store-one/14-manufacturing-core/core.mjs evaluateDefinition",
+  "catalog": "store-one/20-manufacturing-verification/reference.json",
+  "storeStatus": "SUPPORTABLE",
+  "storeQUsd": 9.13,
+  "storeMachineSec": 86.46953628299116,
+  "storeNote": "Q and machine seconds are Store modeled results. They are not prices charged and not measured cycle times.",
+  "disagreements": [
+    "The same request on store-one catalog() base selects SPF-2X4-8 at modeled Q 10.30. This plan is the reference-catalog answer: STB-ZERO-SPF-2X4-72-001 at modeled Q 9.13. Machine seconds match."
+  ],
+  "parents": [
+    {
+      "packageId": "SYO-USER1-XBRACE",
+      "storeSku": "STB-ZERO-SPF-2X4-72-001",
+      "partIds": [
+        "PART-1",
+        "PART-2"
+      ],
+      "storeSeconds": 86.46953628299116,
+      "remainingLengthIn": 35.625,
+      "stock": {
+        "storeSku": "STB-ZERO-SPF-2X4-72-001",
+        "description": "2x4 x 72 in SPF construction",
+        "species": "spf",
+        "grade": "construction",
+        "form": "board",
+        "nominalT": 2,
+        "nominalW": 4,
+        "actualT": 1.5,
+        "actualW": 3.5,
+        "stockL_in": 72,
+        "sellingPriceUsd": 3.13,
+        "onHand": 60,
+        "offered": true,
+        "cellFamily": [
+          "D-001"
+        ],
+        "supportedOps": [
+          "CROSSCUT",
+          "MITER_LIMITED",
+          "SPOT_ON_LOCATION",
+          "DRILL",
+          "MILL_LONGITUDINAL_PROFILE",
+          "MILL_END_PROFILE"
+        ],
+        "edition": "reference-verification-catalog",
+        "source": "Consumed from Store evaluation. Not a laboratory catalog selection."
+      }
+    }
+  ]
+}

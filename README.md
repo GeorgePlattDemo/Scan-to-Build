@@ -1,108 +1,79 @@
-# D-001 laboratory cell twin
+# Scan to Build
 
-Modeled, not measured. `physicalRelease` is false. This is not a machine release, not controller code, and not a claim that a time was measured on a saw.
+**Single demonstration case**
 
-The question this repository answers is what the registered D-001 cell can produce, how accurately, and where it fails, using only the numbers the source repositories actually published. If a value was not registered, it stays null. Nothing in `src/` is tuned to hit a published second.
+3D Solutions LLC · Greensboro, NC  
+U.S. patents 9,720,401 and 10,768,609
 
-## Run it
+This folder exists so a reader can see the questions clearly.
 
-Node 22 or newer.
+It is not a product page. It is not a summary of the demo. Open the files after you know what is being asked.
 
-```bash
-npm ci
-npm test
-npm run calibrate
-./sim run brace-16 --boards 20 --seed 1
-./sim run alcove --boards 1 --seed 1
-./sim run brace-16 --boards 40 --seed 11 --variation config/sensitivity.json
-./sim run brace-16 --boards 1 --seed 1 --fault slip
-```
+## The place being tested
 
-`sim run <job> --boards N --seed S` is deterministic for a given seed. Jobs are `brace-16`, `brace-18`, `alcove`, and `brace-16-store-zero-parent` (a conflict study, not a Store One offering).
+A physical object is purpose + material + some increment of process.
 
-Each run writes `out/<job>-seed<S>.json` and a one-page `out/<job>-seed<S>.html` report. The same JSON replays in [index.html](index.html). GitHub Pages stays on `/` because that page replaced the old placeholder instead of being deleted. Open the site, or any static server on this folder. A `file://` open cannot fetch the samples; use the file picker.
+The analog end is already in the lumberyard: eyeballs, a tape, a pencil, and a saw the business already owns.
 
-Faults: `slip`, `lost-contact`, `saw-stall`, `missing-board`, `operator-stop`. Each one ends in `FEED_HALTED_TOOLS_RETRACTED_SPINDLE_OFF` with an operation id, a machine pose, and a stop reason. A lost Datum C is rejected. Automatic travel back to the saw after that loss is not registered, so the twin does not invent the move.
+The high-capability end has already been shown in the field: take a robot to irregular wood, read the stem, cut to that shape.
 
-## Calibration
+The non-adjacent end is also familiar: send the fitting to a custom shop or a factory and let the wood travel.
 
-Variation off, one board, seed 1. Time comes from the trapezoid in Store One `core.mjs` (`d = 0 → 0`; `d ≥ v²/a → d/v + v/a`; otherwise `2√(d/a)`) and the registered velocities, accelerations, allowances, and the saw feed `rpm · teeth · chipLoad · finishFactor / 60`. Jerk is null, so the profile stays trapezoidal. There is no hidden constant aimed at the published second.
+What is being tested is none of those. It is a small increment of process standing next to stock the yard already paid to hold, move, and sell. Ordinary graded boards, not one-off stems. Purpose finished before the board moves. The yard loads what the packet lists and starts, or refuses the job.
 
-| Job | Derived | Cited | Delta | Gate (±0.5 s) |
-| --- | ---: | ---: | ---: | --- |
-| brace-16 | 86.519087 s | 86.51908661063948 s (published 86.52 s) | 0.000000 s | pass |
-| brace-18 | 86.469536 s | 86.46953628299116 s (published 86.47 s) | 0.000000 s | pass |
+That is the inquiry. "Middle" is only a name for that place.
 
-Citations live in [config/calibration-targets.json](config/calibration-targets.json). The simulator does not read those seconds back as its answer. CI runs the tests and both cases on every push.
+## The questions
 
-With the unregistered sensitivity file on, seed 11, 40 boards, the occupied time is no longer that nominal cycle. The 16 in run occupied 1820.740 s and the 18 in run occupied 1816.283 s, because most boards stop early. Yield on both was 3/80. That shift is a sensitivity result. It is not a measurement of a built cell.
+How much machine, and in what form, does that adjacent increment have to be?
 
-## What is modeled, what is known, what is unknown
+Three answers are in bounds:
 
-**Modeled.** Station positions, stock, kerf, motion, allowances, saw feed, spot plunge, router feed, and the nominal cycle are copied from Store One `14-manufacturing-core/core.mjs`, with the same statements in `store-zero/STORE-ZERO-MASTER.md` §6.2 and §8.2. Every number in [config/cell.json](config/cell.json) carries the file it came from. The catalog in [config/catalog.json](config/catalog.json) is the Store One base boards plus SELECT-1. Cherry in that file is `offered: false` and is not planned.
+1. A resolved packet plus the saws already on the floor.
+2. A small two-station cell with a fixed tool set. The yard loads the listed stock and starts, or refuses the job.
+3. Nowhere. The economics only work somewhere else: a custom shop, a factory, or a forest robot.
 
-**Known as a document, not as a measurement of this cell.** The Charlotte brace table states 86.52 s and 86.47 s. Those are predicted processing cycles in that report. This twin reproduces them from the motion inputs. It does not turn them into measured times.
+A negative answer counts. So does a finding that this architecture is the wrong increment. The question that remains is whether some adjacent increment still produces the object the user wanted, and leaves more of that object's value with the wood, the yard, and the people already there.
 
-**Unknown, and left unknown.**
+Under that sit three tighter questions:
 
-- Cleanup allowance beyond the 0.125 in reference kerf. Null.
-- The retained-face versus kerf transform. Unregistered. Datum capture is the nominal event the core already had. It is not an inspected face.
-- Jerk. Unregistered (§5.6). An S-curve runs only if a finite jerk is passed in. The registered cell does not pass one.
-- Bow, crook, width scatter, and slip rate. Not registered. They run only from [config/sensitivity.json](config/sensitivity.json), which is marked `UNREGISTERED_SENSITIVITY`.
-- A commissioned wheel-versus-encoder stop threshold. The twin uses the registered linear target of 1/32 in as a model policy. That is not a commissioned interlock.
-- Second saw X, and the second and third router X. The trial allows them. The adopted core does not give them a position. They are not drawn at zero and they are not assigned.
-- Wheel X = 30, 200 mm, 3600 steps (§6.9). Historical nominal station. Not an adopted timing input.
-- The 1755 rpm nameplate in §6.9 is not substituted for the modeled 1800 rpm.
+- Does the user get a better outcome than "buy generic boards and adapt them later"?
+- Does more of the wood already on the rack become useful?
+- Does the yard get used as infrastructure, or does the work still leave town?
 
-## Conflicts, and which side won
+## Why those questions exist
 
-The repos win when they disagree with a summary.
+In rural France, a 2026 field study took a capable machine to irregular chestnut that a mill would not take. Each stem was scanned. Its actual geometry drove the cut. Real objects came out. Process moved because the material would not sit still. That is a current-state frontier example on a thin resource class: irregular stems plus a nearby reason to make objects from them. It is offered as proof that adjacency at the high end already works, not as a template for a lumberyard.
 
-- The trial describes two miter saws and up to three routers. `core.mjs` registers one saw at X = 0 and one tool station at X = 36, shared by the spot drill and the router. Rollers are at 24 and 48. SAW-1, ROUTER-2, and ROUTER-3 stay unassigned.
-- Store Zero's brace parents are 60 in and 72 in. Store One's executable catalog selects SPF-2X4-8, 96 in. Unused parent length does not change brace occupancy when the parent is not routed, so both stories produce the same 86.519 s. The remnant does change. `brace-16-store-zero-parent` keeps the 60 in specimen as a conflict, not as catalog stock.
-- `store-one/C3-FOLLOW-ONE-JOB.md` says the 18 in cycle is 86.7691 s. Current `core.mjs` returns 86.46953628299116 s. This twin follows the executable model and records C3 as stale.
-- The face convention `NOMINAL_C_REBASE_AFTER_LONGITUDINAL_KERF_ALLOWANCE` is what the core runs. The physical retained face is still unregistered.
-- Square ends use finished length because the angle is zero. The only registered nonzero datum is `long-point-to-short-point`, which consumes `L + W·tan(θ)`. `long-long-outer-edge` consumes finished L. No other datum is interpreted. Longitudinal kerf is 0.125 in, not `kerf/cos(θ)`.
+> Mallegol, Rohart and Champroy, "The tree dictates the shape: reversing the industrial paradigm in rural areas," *Construction Robotics* 10, article 30 (11 July 2026).
 
-## What this tells the D-001 build
+In North Carolina the forest sector produced $25.4 billion in direct industry output and directly employed about 66,500 people in 2024. Across the sector’s total economic contribution, output rose while employment fell.
 
-These five are what the runs actually did. They are not a punch list for a machine that is ready.
+> Parajuli and Bardon, *Economic Contribution of the Forest Sector in North Carolina, 2024*, NC State Extension AG-844.
 
-1. **One roller is already off the board in the nominal geometry.** The 16 in brace, variation off, records 1 one-roller screen: the first spot is indexed to C = 28, and the roller at 24 is behind Datum C. The 60 in conflict parent records 3. The alcove records 14. Slip is zero in that nominal model, so the cycle continues. Put the unregistered sensitivity file on (seed 11, 40 boards) and the same braces yield 3 conforming parts out of 80. Rejects were lost reference (37) and lost contact (40). Parts per 8 h fell from 665.7 (16 in) and 666.1 (18 in) to 47.45 and 47.57. The nominal model is not evidence that a one-roller state will hold the stick.
+Independent yards already have stock, floor, forklifts, saws, and pickup. A lot of the differentiating cut is still pencil, straightedge, and a practiced eye. Material and infrastructure already sit still. Yards already spend on technology that helps quote, track, optimize, move, and deliver material. The open question is how much of it turns a customer purpose into a resolved part on that same floor.
 
-2. **The second saw and the extra routers do not make parts.** Their X is unresolved, so each is starved for the whole makespan (86.519 s on the brace, 1310.909 s on the alcove). The registered cycle is one board on one feed. Both rollers are that one feed. A second saw, even if someone later assigns it an X, is not a throughput result of this twin.
+Those are two working ends doing different jobs. The distance between them is not whether a machine can cut wood. It is whether a finished purpose can travel to stock that is already sitting, and how small the machine can stay when that is the move.
 
-3. **On the alcove the saw is the quiet station.** Ten parents, 14 parts, 1310.909 s, yield 1.0 when variation is off. FEED is busy 744.393 s and idle 566.516 s. SAW-0 is busy 105.022 s. TOOL-36 is busy 461.494 s. Of the feed time, 600 s is the registered handling: 36 s to load and 24 s to release, ten times. The long tool occupancy is the router walking the remaining parent at the registered 48 in/min. Adding saw capacity does not move this job.
+The French study also names why their method is hard to copy on an ordinary floor: the cost of programming one-off parts on variable geometry, and the lack of commercial software for that task. That is their transfer problem, stated by them.
 
-4. **A 72 in upright does not share a parent, and a 96 in parent would not hold it.** Usable length is parent − 0.125 in reference kerf − 24 in minimum retained length. On the 120 in select pine that Store One offers, that is 95.875 in. One 72 in upright plus its 0.125 in separating kerf is 72.125 in, so the planner puts each upright on its own parent and leaves a 47.75 in remnant. Two do not fit. A 96 in parent would offer 71.875 in, which is short of 72.125 in. This catalog does not offer that 96 in select 1×8, and the twin does not invent it. The four uprights in the run are four separate 120 in boards.
+This packet asks whether, for ordinary graded stock already on a rack, that cost can leave the yard.
 
-5. **Most of the famous 86 seconds is not cutting, and the rest is not a measurement.** Load plus release is 60 s of the derived 86.519 s. The ±1/32 in screen, the spot depth, and the cycle time are model outputs under registered inputs. Cleanup length, jerk, the retained face, and the real slip rate are still open. `physicalRelease` stays false.
+## What to open
 
-A spot in this cell is a 3/16 in, 118° cone at the registered full-diameter depth. It is not a finished hole. Definitions 2.0 is the vocabulary: modeled is not measured, a refusal has a name, and a feature is not moved to make a job fit.
+| File | What it is for |
+| --- | --- |
+| [Live demo](https://georgeplattdemo.github.io/Scan-to-Build/) | One worked example. A purpose arrives as an executable definition. Change material and size until a gate refuses you. That refusal is the point. |
+| [`FROM_IDEA_TO_INSTALLED_OBJECT.pdf`](FROM_IDEA_TO_INSTALLED_OBJECT.pdf) | The same sequence in two pages. Page 1 is the user. Page 2 is why a yard could touch the job without writing CAM for it. |
+| [`SEVEN_QUESTIONS.pdf`](SEVEN_QUESTIONS.pdf) | How the yard conversation is currently framed. Them first. Mechanism only after they have spoken. Smallest real test at the close. |
 
-## How the model is put together
+Wider architecture, citations, and other open questions:  
+https://github.com/GeorgePlattDemo/scan-to-build-review
 
-- [config/cell.json](config/cell.json) is the station registry. `src/model.ts` refuses a missing citation and refuses to assign a station whose X is null.
-- [src/motion.ts](src/motion.ts) is the trapezoid, plus an S-curve only when jerk is finite.
-- [src/cycle.ts](src/cycle.ts) follows Store One `boardCycle`: load, reference cut, nominal Datum C, edge preparation, spots, separating cuts, release. Pose Y/A/Z carries from one parent to the next, the way that engine does. A new stick reseats C.
-- [src/plan.ts](src/plan.ts) nests a package onto the cheapest, then shortest, offered SKU that can hold it. Parts keep their length. An unknown operation is refused.
-- [src/run.ts](src/run.ts) is the discrete-event pass. One event charges one resource. The other registered resources are idle during that event, not busy in parallel. Unassigned stations are starved for the makespan. Slip, if a sensitivity file is loaded, moves the board relative to the roller. Disagreement past 1/32 in stops the board. Sub-threshold slip can add a correction move whose time is still the motion math. The disagreement itself is not wiped by that correction.
-- Length identity, checked by the tests: part envelope + kerf + remnant + scrap = parent. Scrap is zero on these jobs. Uncut wood stays in the remnant. No part is marked conforming while Datum C is invalid.
+Current research, engineering and implementation homes: [3D Solutions Program](https://github.com/GeorgePlattDemo/3d-solutions-program).
 
-Shift length is 28,800 s, a study definition for parts per shift. It is not Store's 600 productive hours per year.
+Open the demo. Hit a gate. Then decide whether the adjacent increment is this cell, a smaller one, or nothing.
 
-## Dependencies
+---
 
-- `typescript` — strict checking, `noUncheckedIndexedAccess`, no `any`.
-- `tsx` — runs the CLI and the tests without a separate emit step.
-- `@types/node` — types for the file and path calls.
-
-Three.js r170 is loaded by the replay page from a CDN. It is not a package dependency. The cell model does not import a graphics library. The page needs a browser, and a network on first load unless that script is saved beside it.
-
-## Tests
-
-`npm test` asserts the motion identities, the length datum, conservation, no conforming part after a lost Datum C, no resized part, the same seed twice, refusal of an unregistered operation or an angle past 45°, and that `src/` does not contain the published brace seconds. `npm run calibrate` is the gate above.
-
-## Provenance
-
-Built from `3d-solutions-program` (`docs/DEFINITIONS.md`, `SUPERVISED-LABORATORY-CELL-TRIAL.md`, the Charlotte brace table), `store-zero/STORE-ZERO-MASTER.md` §6.9 and §8.2, and the Store One core, catalog, and brace definition. Those repositories are not modified by this branch. Older Scan-to-Build commits stay on `main`. The previous README, `index.html`, and the two PDFs were the placeholder this branch replaces.
+Demonstration case. Not an operating system.

@@ -1,0 +1,16 @@
+{
+  "id": "critical-fit-alcove",
+  "title": "Critical-fit alcove observations, no manufactured definition",
+  "physicalRelease": false,
+  "label": "modeled, not measured",
+  "manufacturingDefinition": "UNRESOLVED",
+  "source": "new-system SYSTEM-MASTER.md section 4.1, as copied in the governing chain. Bow and slope are recorded observations. They are not a Store cut package.",
+  "observations": [
+    "System records 94.5 in floor-to-ceiling, 45.5 in opening, 14.5 in face depth, 45 in mantel, 65 in shelf-top preference, 0.5 in wall bow and 1.2 degree floor slope.",
+    "SYSTEM-MASTER says bow and slope are recorded rather than automatically corrected.",
+    "store-one/20-manufacturing-verification/inquiries.json has MASTER-ALCOVE-ECONOMY and no separate critical-fit manufacturing request.",
+    "This laboratory does not invent slope-compensated part lengths."
+  ],
+  "packages": [],
+  "nonCellItems": []
+}

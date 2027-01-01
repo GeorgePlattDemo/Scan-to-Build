@@ -7,16 +7,31 @@
   "variationOn": false,
   "variationAuthority": null,
   "fault": "slip",
+  "allocationAuthority": "STORE_VERIFIED_PLAN",
+  "evidenceClass": "simulated",
+  "inputClass": "REGISTERED_MODEL",
+  "yieldMeaning": "SIMULATED_COMPLETION_NOT_INSPECTED_YIELD",
+  "configuration": {
+    "id": "REGISTERED_D001_BASELINE",
+    "authority": "STORE_ONE_CREATE_MODEL",
+    "adopted": false
+  },
+  "storeComparison": {
+    "storeMachineSec": 86.51908661063948,
+    "derivedSec": 86.51908661063948,
+    "deltaSec": 0,
+    "evidenceClass": "calculated-reproduction-of-store-ledger"
+  },
   "nominalJobSeconds": 86.51908661063948,
   "occupiedSeconds": 44.35620083747883,
   "boards": [
     {
       "boardIndex": 0,
-      "storeSku": "SPF-2X4-8",
-      "parentIn": 96,
+      "storeSku": "STB-ZERO-SPF-2X4-60-001",
+      "parentIn": 60,
       "partEnvelopeIn": 0,
       "kerfIn": 0.125,
-      "remnantIn": 95.875,
+      "remnantIn": 59.875,
       "scrapIn": 0,
       "seconds": 44.35620083747883,
       "nominalSeconds": 86.51908661063948,
@@ -60,10 +75,13 @@
           "RZ": null
         },
         "rollerContacts": null,
-        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED"
+        "recovery": "REJECTED_REFERENCE_TRAVEL_UNREGISTERED",
+        "evidenceClass": "registered-screen"
       },
       "datumCInvalidProductions": 0,
+      "geometricOneRollerOverlays": 0,
       "oneRollerScreens": 0,
+      "restraintEstablished": false,
       "gaps": [
         "TWO_ROLLER_CONTACT_NOT_ESTABLISHED",
         "RETAINED_FACE_AND_KERF_TRANSFORM_NOT_REGISTERED",
@@ -74,7 +92,7 @@
         {
           "kind": "LOAD_AND_SEAT",
           "seconds": 36,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "LOAD",
           "operationId": "op-0001",
           "resource": "FEED"
@@ -96,7 +114,7 @@
         {
           "kind": "ANGLE_SETTLE",
           "seconds": 0.1,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "INDEX",
           "operationId": "op-0003",
           "resource": "SAW-0"
@@ -104,7 +122,7 @@
         {
           "kind": "CLAMP_ALLOWANCE",
           "seconds": 0.25,
-          "subject": "SPF-2X4-8",
+          "subject": "STB-ZERO-SPF-2X4-60-001",
           "category": "INDEX",
           "operationId": "op-0004",
           "resource": "FEED"
@@ -217,6 +235,7 @@
         "Z": null,
         "RZ": null
       },
+      "featureRecords": [],
       "stockWidthIn": 3.5,
       "stockThicknessIn": 1.5
     }
@@ -276,7 +295,7 @@
       "idleSec": 0,
       "blockedSec": 0,
       "starvedSec": 44.35620083747883,
-      "note": "Historical or non-cutting station. Not an occupancy resource."
+      "note": "Historical or non-cutting station. Not an occupancy resource. Geometric position is not restraint."
     }
   ],
   "shiftSeconds": 28800,
@@ -287,21 +306,26 @@
     "LOST_REFERENCE": 2
   },
   "scrapIn": 0,
-  "remnantIn": 95.875,
+  "remnantIn": 59.875,
   "partsPerShift": 0,
+  "geometricOneRollerOverlays": 0,
   "oneRollerScreens": 0,
+  "restraintEstablished": false,
   "conflicts": [
-    "Store One C3-FOLLOW-ONE-JOB.md states an 18 in cycle of 86.7691 s. The current store-one core.mjs evaluation does not. This twin follows the executable model.",
-    "SUPERVISED-LABORATORY-CELL-TRIAL proposes two saws and up to three routers. store-one core.mjs registers one saw at X=0 and one tool station at X=36. Unregistered positions stay unassigned."
+    "The same request on store-one catalog() base selects SPF-2X4-8 (96 in) at modeled Q 10.31. This plan is the reference-catalog answer: STB-ZERO-SPF-2X4-60-001 at modeled Q 8.62. Machine seconds match. The laboratory does not choose between them.",
+    "Store One C3-FOLLOW-ONE-JOB.md states an 18 in cycle of 86.7691 s. The current store-one core.mjs evaluation does not. The executable model wins.",
+    "SUPERVISED-LABORATORY-CELL-TRIAL proposes two saws and up to three routers. store-one core.mjs registers one saw at X=0 and one tool station at X=36. A candidate coordinate does not adopt a second process."
   ],
   "unknowns": [
     "Cleanup allowance beyond the reference kerf is null.",
-    "Retained-face versus kerf transform is unregistered.",
-    "Jerk limits are unregistered. Motion is trapezoidal.",
-    "Bow, crook, width and slip magnitudes are unregistered. They run only from an explicit sensitivity file.",
+    "Retained-face versus kerf transform is unregistered. A coordinate reset is not that transform.",
+    "Jerk limits are unregistered. Motion is trapezoidal unless a finite jerk is passed as a candidate.",
+    "Bow, crook, width and slip magnitudes are unregistered candidate assumptions. A sensitivity fraction is not production yield.",
+    "Geometric overlap of a roller with the board span is not contact, traction, or restraint. Restraint evidence is unresolved.",
     "Automatic travel back to the saw after a lost Datum C is unregistered, so the twin rejects instead of inventing that move.",
     "Saw stroke is the virtual width/cos(theta) benchmark, not a measured slide.",
-    "Wheel X=30 is a historical nominal station, not an adopted timing input."
+    "Wheel X=30 is a historical nominal station, not an adopted timing input.",
+    "Agreement with a Store ledger is mathematical reproduction of a model, not a measured cycle and not physical validation."
   ],
   "kerfIn": 0.125,
   "stations": [
